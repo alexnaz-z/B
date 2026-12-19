@@ -1,0 +1,382 @@
+// ==========================================
+// 1. CONNECT TO SUPABASE
+// ==========================================
+const supabaseUrl = "https://lclmsrfgjnbrqappaage.supabase.co"
+const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxjbG1zcmZnam5icnFhcHBhYWdlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1MDA2MjQsImV4cCI6MjExMzA3NjYyNH0.thA075CoGTjENSNgZQDZFL8L-YEYrlyqGeTKSgJrt8w"
+
+const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey)
+
+// ==========================================
+// 2. GRAB HTML ELEMENTS
+// ==========================================
+const authSection = document.getElementById("authSection")
+const dashboardSection = document.getElementById("dashboardSection")
+
+const loginPanel = document.querySelector("#authSection .logIn")
+const signupPanel = document.querySelector("#authSection .signUp")
+const showSignupBtn = document.getElementById("showSignupBtn")
+const showLoginBtn = document.getElementById("showLoginBtn")
+
+// Buttons
+const signupBtn = document.getElementById("signupBtn")
+const loginBtn = document.getElementById("loginBtn")
+const logoutBtn = document.getElementById("logoutBtn")
+const openSettingsBtn = document.getElementById("openSettingsBtn")
+const cancelSettingsBtn = document.getElementById("cancelSettingsBtn")
+const saveSettingsBtn = document.getElementById("saveSettingsBtn")
+
+// Settings form & status text
+const settingsForm = document.getElementById("settingsForm")
+const settingsStatusEl = document.getElementById("settingsStatus")
+
+// Dashboard profile display elements
+const profileNameEl = document.getElementById("profileName")
+const handleEl = document.getElementById("profileHandle")
+const emailEl = document.getElementById("profileEmail")
+const roleTextEl = document.getElementById("profileRoleText")
+const avatarEl = document.getElementById("avatarImg")
+const avatarFallbackEl = document.getElementById("avatarFallback")
+const statusEl = document.getElementById("dashboardStatus")
+
+// ==========================================
+// 3. SHARED STATE
+// ==========================================
+let currentUser = null
+let currentProfile = null
+let isSwitchingAuthPanel = false
+
+// ==========================================
+// 4. UI HELPER FUNCTIONS
+// ==========================================
+
+function switchAuthPanel(targetMode) {
+    if (isSwitchingAuthPanel) return
+
+    const outgoing = targetMode === "signup" ? loginPanel : signupPanel
+    const incoming = targetMode === "signup" ? signupPanel : loginPanel
+
+    if (!incoming.hidden && !outgoing.hidden) return
+    if (!incoming.hidden && outgoing.hidden) return
+
+    isSwitchingAuthPanel = true
+
+    const finishSwitch = () => {
+        outgoing.hidden = true
+        outgoing.classList.remove("is-fading")
+
+        incoming.classList.add("is-fading")
+        incoming.hidden = false
+
+        // Force reflow so the browser transitions opacity from 0 -> 1
+        void incoming.offsetWidth
+        incoming.classList.remove("is-fading")
+
+        isSwitchingAuthPanel = false
+    }
+
+    outgoing.classList.add("is-fading")
+
+    const fallbackTimer = setTimeout(finishSwitch, 300)
+    outgoing.addEventListener("transitionend", function onEnd(e) {
+        if (e.propertyName !== "opacity") return
+        outgoing.removeEventListener("transitionend", onEnd)
+        clearTimeout(fallbackTimer)
+        finishSwitch()
+    })
+}
+
+showSignupBtn.addEventListener("click", () => switchAuthPanel("signup"))
+showLoginBtn.addEventListener("click", () => switchAuthPanel("login"))
+
+// Toggle password visibility (text <-> password) and swap the Phosphor eye icon
+document.querySelectorAll(".password-toggle").forEach((toggleBtn) => {
+    toggleBtn.addEventListener("click", () => {
+        const input = document.getElementById(toggleBtn.dataset.target)
+        if (!input) return
+
+        const isHidden = input.type === "password"
+        input.type = isHidden ? "text" : "password"
+
+        toggleBtn.setAttribute("aria-pressed", String(isHidden))
+        toggleBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password")
+
+        const icon = toggleBtn.querySelector("i")
+        if (icon) {
+            icon.classList.toggle("ph-eye-slash", !isHidden)
+            icon.classList.toggle("ph-eye", isHidden)
+        }
+    })
+})
+
+function setViewState(isAuthenticated) {
+    authSection.hidden = isAuthenticated
+    dashboardSection.hidden = !isAuthenticated
+
+    if (!isAuthenticated) {
+        settingsForm.hidden = true
+        loginPanel.hidden = false
+        loginPanel.classList.remove("is-fading")
+        signupPanel.hidden = true
+        signupPanel.classList.remove("is-fading")
+
+        // Reset revealed passwords and eye icons when returning to the auth view
+        document.querySelectorAll(".password-field input").forEach((input) => {
+            input.type = "password"
+        })
+        document.querySelectorAll(".password-toggle").forEach((btn) => {
+            btn.setAttribute("aria-pressed", "false")
+            btn.setAttribute("aria-label", "Show password")
+            const icon = btn.querySelector("i")
+            if (icon) {
+                icon.classList.remove("ph-eye")
+                icon.classList.add("ph-eye-slash")
+            }
+        })
+    }
+}
+
+function pickFirst(...values) {
+    for (const value of values) {
+        if (value) return value
+    }
+    return ""
+}
+
+async function fetchUserProfile(userId) {
+    const { data, error } = await supabaseClient
+        .from("profiles")
+        .select("full_name, username, role, avatar_url")
+        .eq("id", userId)
+        .maybeSingle()
+
+    return { profile: data, error }
+}
+
+function getInitials(name) {
+    const parts = (name || "").trim().split(/\s+/).filter(Boolean)
+    if (parts.length === 0) return "?"
+    if (parts.length === 1) return parts[0][0].toUpperCase()
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+}
+
+function renderAvatar(avatarUrl, fullName) {
+    avatarFallbackEl.innerText = getInitials(fullName)
+
+    if (!avatarUrl) {
+        avatarEl.removeAttribute("src")
+        avatarEl.hidden = true
+        avatarFallbackEl.hidden = false
+        return
+    }
+
+    avatarEl.src = `${avatarUrl}?t=${Date.now()}`
+    avatarEl.hidden = false
+    avatarFallbackEl.hidden = true
+}
+
+async function renderDashboard(user) {
+    currentUser = user
+
+    if (!user) {
+        currentProfile = null
+        setViewState(false)
+        statusEl.innerText = "Logged out."
+        return
+    }
+
+    setViewState(true)
+    statusEl.innerText = "Loading profile..."
+
+    const { profile, error } = await fetchUserProfile(user.id)
+    currentProfile = profile
+
+    const metadata = user.user_metadata || {}
+    const fullName = pickFirst(profile?.full_name, metadata.full_name, "Member")
+    const username = pickFirst(profile?.username, metadata.username)
+    const role = pickFirst(profile?.role, "user")
+
+    profileNameEl.innerText = fullName
+    handleEl.innerText = username ? `@${username}` : ""
+    emailEl.innerText = user.email || ""
+    roleTextEl.innerText = role
+
+    renderAvatar(profile?.avatar_url, fullName)
+
+    if (error) {
+        statusEl.innerText = error.message
+    } else if (!profile) {
+        statusEl.innerText = "Profile row not found yet - open Settings and click Save Changes to create it."
+    } else {
+        statusEl.innerText = ""
+    }
+}
+
+// ==========================================
+// 5. SETTINGS PANEL
+// ==========================================
+
+openSettingsBtn.addEventListener("click", () => {
+    if (!currentUser) return
+
+    const metadata = currentUser.user_metadata || {}
+    document.getElementById("editFullName").value = pickFirst(currentProfile?.full_name, metadata.full_name)
+    document.getElementById("editUsername").value = pickFirst(currentProfile?.username, metadata.username)
+    document.getElementById("editAvatar").value = ""
+    document.getElementById("editPassword").value = ""
+
+    settingsStatusEl.innerText = ""
+    settingsForm.hidden = false
+})
+
+cancelSettingsBtn.addEventListener("click", () => {
+    settingsForm.hidden = true
+})
+
+async function uploadAvatarIfSelected(userId, file) {
+    if (!file) {
+        return currentProfile?.avatar_url || null
+    }
+
+    const fileExtension = (file.name.split(".").pop() || "jpg").toLowerCase()
+    const filePath = `${userId}/avatar.${fileExtension}`
+
+    const { error: uploadError } = await supabaseClient.storage
+        .from("avatars")
+        .upload(filePath, file, {
+            upsert: true,
+            contentType: file.type
+        })
+
+    if (uploadError) {
+        throw uploadError
+    }
+
+    const { data: publicData } = supabaseClient.storage
+        .from("avatars")
+        .getPublicUrl(filePath)
+
+    return publicData.publicUrl
+}
+
+settingsForm.addEventListener("submit", async (event) => {
+    event.preventDefault()
+    if (!currentUser) return
+
+    const fullName = document.getElementById("editFullName").value.trim()
+    const username = document.getElementById("editUsername").value.trim().toLowerCase()
+    const file = document.getElementById("editAvatar").files?.[0]
+    const newPassword = document.getElementById("editPassword").value
+
+    saveSettingsBtn.disabled = true
+    settingsStatusEl.innerText = "Saving..."
+
+    try {
+        const avatarUrl = await uploadAvatarIfSelected(currentUser.id, file)
+
+        const profilePayload = {
+            id: currentUser.id,
+            full_name: fullName,
+            username: username,
+            avatar_url: avatarUrl,
+            updated_at: new Date().toISOString()
+        }
+
+        if (currentProfile?.role) {
+            profilePayload.role = currentProfile.role
+        }
+
+        const { error: profileError } = await supabaseClient
+            .from("profiles")
+            .upsert(profilePayload, { onConflict: "id" })
+
+        if (profileError) throw profileError
+
+        const authUpdates = {
+            data: { full_name: fullName, username: username }
+        }
+        if (newPassword) {
+            authUpdates.password = newPassword
+        }
+
+        const { error: authError } = await supabaseClient.auth.updateUser(authUpdates)
+        if (authError) throw authError
+
+        settingsForm.hidden = true
+        await renderDashboard(currentUser)
+        alert("Settings updated!")
+    } catch (err) {
+        settingsStatusEl.innerText = err.message || "Failed to update settings."
+    } finally {
+        saveSettingsBtn.disabled = false
+    }
+})
+
+// ==========================================
+// 6. AUTH ACTIONS
+// ==========================================
+
+loginBtn.addEventListener("click", async () => {
+    const email = document.getElementById("loginEmail").value.trim()
+    const password = document.getElementById("loginPassword").value
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password })
+
+    if (error) {
+        alert(error.message)
+        return
+    }
+
+    await renderDashboard(data.user)
+})
+
+signupBtn.addEventListener("click", async () => {
+    const fullName = document.getElementById("signupName").value.trim()
+    const username = document.getElementById("signupUsername").value.trim().toLowerCase()
+    const email = document.getElementById("signupEmail").value.trim()
+    const password = document.getElementById("signupPassword").value
+
+    const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+            data: { full_name: fullName, username: username }
+        }
+    })
+
+    if (error) {
+        alert(error.message)
+        return
+    }
+
+    if (data.session) {
+        await renderDashboard(data.user)
+    } else {
+        alert("User registered successfully! Check your email to confirm your account.")
+    }
+})
+
+logoutBtn.addEventListener("click", async () => {
+    const { error } = await supabaseClient.auth.signOut()
+
+    if (error) {
+        alert(error.message)
+        return
+    }
+
+    await renderDashboard(null)
+})
+
+// ==========================================
+// 7. SESSION SYNC ON PAGE LOAD / REFRESH
+// ==========================================
+
+supabaseClient.auth.onAuthStateChange((_event, session) => {
+    renderDashboard(session?.user ?? null)
+})
+
+async function checkSession() {
+    const { data: { session } } = await supabaseClient.auth.getSession()
+    await renderDashboard(session?.user ?? null)
+}
+
+checkSession()

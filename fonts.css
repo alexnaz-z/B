@@ -1,0 +1,33 @@
+/* ========================================
+   FONTS
+======================================== */
+
+@font-face {
+    font-family: 'Amarante';
+    src: url(fonts/Amarante-Regular.ttf);
+}
+
+@font-face {
+    font-family: 'Lexend';
+    src: url(fonts/Lexend-VariableFont_wght.ttf);
+}
+
+@font-face {
+    font-family: 'Gothic Outline';
+    src: url(fonts/Gothic\ Outline\ Title\ D\ OT\ Regular.otf);
+}
+
+@font-face {
+    font-family: 'Amber';
+    src: url(fonts/CursiveAmber-E4m1j.ttf);
+}
+
+@font-face {
+    font-family: 'Geist';
+    src: url(fonts/Geist-VariableFont_wght.ttf);
+}
+
+@font-face {
+    font-family: 'GeistMono';
+    src: url(fonts/GeistMono-VariableFont_wght.ttf);
+}
