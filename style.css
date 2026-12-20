@@ -266,6 +266,13 @@ nav ul {
     li a {
         width: 250px;
     }
+
+    li i {
+        /* background-color: grey; */
+        padding: 0.08rem;
+        display: inline-block;
+        transform: scale(1.4) translateY(0.4px);
+    }
 }
 
 nav a {
@@ -349,13 +356,49 @@ nav a {
 ======================================== */
 
 .burger {
-    display: none;
+    display: flex;
+    align-items: center;
     z-index: 150;
-    width: 26px;
-    height: 24px;
-    position: relative;
     cursor: pointer;
+    gap: 10px;
+
     /* background-color: #3d4328; */
+
+
+    .bgLine {
+        /* width: 26px; */
+        width: 26px;
+        height: 24px;
+        position: relative;
+        display: none;
+
+        /* background-color: #4e0505; */
+
+    }
+
+    .nav-avatar {
+        position: relative;
+        width: 2.2rem;
+        height: 2.2rem;
+        border-radius: 50%;
+        overflow: hidden;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        background: #b4a99a;
+
+        #navAvatarImg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #navAvatarFallback {
+            font-family: Amarante;
+            font-size: 0.8rem;
+            color: #2b211b93;
+        }
+    }
 }
 
 .line {
@@ -504,7 +547,7 @@ nav a {
     top: 72px;
     right: 0;
     margin: 0;
-    padding: 25px 20px;
+    padding: 25px 25px;
 
     border-radius: 40px 10px 10px 10px;
     border: 1px solid rgba(33, 34, 34, 0.855);
@@ -669,7 +712,10 @@ nav a {
     }
 
     .burger {
-        display: flex;
+
+        .bgLine {
+            display: flex;
+        }
     }
 
     .hero-container {

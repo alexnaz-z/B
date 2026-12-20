@@ -27,27 +27,29 @@
             <h2 class="logo">SUPABASE<span>.</span></h2>
         </a>
 
-        <!-- <img href="#home" src="https://lh3.googleusercontent.com/d/1lvTHDM6HuXFu2ez_KNPAUNQ511_7EjWG" alt="Certificate 3"> -->
-
         <ul>
             <!-- <li><a href="#home" class="active">Home</a></li> -->
             <li><a href="#home">01<span>Home</span></a></li>
             <li><a href="#about">02<span>About</span></a></li>
-            <li><a href="#contact">03<span></span></a></li>
+            <li><a href="#contact">03<span>Contact</span></a></li>
         </ul>
 
         <div class="burger" id="menuTogglebg" aria-label="Open menu" aria-expanded="false" role="button" tabindex="0">
-            <span class="line line1"></span>
-            <span class="line line2"></span>
+            <div class="bgLine">
+                <span class="line line1"></span>
+                <span class="line line2"></span>
+            </div>
+
+            <div class="nav-avatar">
+                <img id="navAvatarImg" alt="Navbar avatar" hidden>
+                <span id="navAvatarFallback">?</span>
+            </div>
+
         </div>
 
 
 
-        <!-- Inside your navbar -->
-        <div class="nav-avatar">
-            <img id="navAvatarImg" alt="Navbar avatar" hidden>
-            <span id="navAvatarFallback">?</span>
-        </div>
+
 
         <!-- MOBILE FULLSCREEN MENU -->
         <div class="mobile-overlay" id="mobileOverlay">
@@ -87,8 +89,8 @@
 
             <ul>
                 <li><a href="#home">01<span>Home</span></a></li>
-                <li><a href="#about">02<span>About</span></a></li>
-                <li><a href="#Settings"><i class="ph ph-gear-six"></i><span>Contact</span></a></li>
+                <li><a href="#about">02<span>Security and Authentication</span></a></li>
+                <li><a href="#contact"><i class="ph ph-gear-six"></i><span>Account Settings</span></a></li>
             </ul>
         </div>
     </nav>
