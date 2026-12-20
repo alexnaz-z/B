@@ -11,7 +11,11 @@ html {
 }
 
 body {
-    background-color: none;
+    /* background-color: none; */
+    background: linear-gradient(135deg, #22280a 0%, #515127 100%);
+    /* background: linear-gradient(45deg, #eab76a, #fde2ba); */
+
+
 }
 
 /* /////////////////////////////////////////////////
@@ -199,7 +203,7 @@ nav {
     margin: 0 auto;
     width: calc(100% - 60px);
     max-width: 1280px;
-    z-index: 100;
+    z-index: 1000;
     height: 60px;
     background-color: rgba(33, 34, 34, 0.65);
     backdrop-filter: blur(8px);
@@ -243,7 +247,7 @@ nav img {
 
 nav ul,
 .mobile-overlay ul {
-    font-family: GeistMono;
+    font-family: geistmono;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -254,26 +258,25 @@ nav ul,
 nav ul {
     display: flex;
     gap: 35px;
+
+    li a{
+        padding-bottom: 6px; 
+    }
 }
 
 /* Keep mobile overlay list vertical */
 .mobile-overlay ul {
     display: flex;
     flex-direction: column;
-    align-items: start;
-    /* gap: 1.2rem; */
-    border-top: 2px dotted grey;
-    padding-top: 20px;
-
-
-    /* background-color: #fff; */
+    gap: 0.4rem;
+    border-top: 2px dotted rgb(55, 55, 55);
+    padding-top: 16px;
+    width: 100%;
 
     li a {
-        width: 204px;
         cursor: pointer;
-
-        /* border: 1px solid pink; */
-
+        width: 100%;
+        padding-bottom: 12px;
     }
 
     li i {
@@ -290,7 +293,7 @@ nav a {
 
 /* Shared base & span styles for both navbars */
 :is(nav, .mobile-overlay) ul li a {
-    color: #a1a1a1;
+    color: #777777;
     font-size: 0.75rem;
     text-decoration: none;
     transition: color 0.3s ease;
@@ -298,7 +301,7 @@ nav a {
 
     position: relative;
     display: inline-block;
-    padding-bottom: 12px;
+    /* padding-bottom: 10px;  -distance between link and underline- */
 
     &::after {
         content: "";
@@ -307,14 +310,14 @@ nav a {
         bottom: 0;
         width: 100%;
         height: 1px;
-        background-color: #e87547;
+        background-color: #505a29;
         transform: scaleX(0);
         transform-origin: center;
         transition: transform 0.3s ease;
     }
 
     span {
-        color: #aaa;
+        color: #777777;
         display: inline-block;
         transition: transform 0.3s ease, color 0.3s ease;
         text-decoration: none;
@@ -540,7 +543,7 @@ nav a {
 
 
 /* ========================================
-   NAV - BURGER MENU BOX
+   NAV - OVERLAY
 ======================================== */
 
 .mobile-overlay {
@@ -556,9 +559,10 @@ nav a {
     top: 72px;
     right: 0;
     margin: 0;
-    padding: 16px 16px 22px;
+    padding: 16px 16px;
+    /* gap: 16px; */
 
-    border-radius: 40px 10px 10px 10px;
+    border-radius: 35px 10px 10px 10px;
     border: 1px solid rgba(33, 34, 34, 0.855);
     z-index: 104;
 
@@ -603,7 +607,8 @@ nav a {
             #avatarImg {
                 width: 100%;
                 height: 100%;
-                object-fit: cover;
+                object-fit: fill;
+
             }
 
             #avatarFallback {
@@ -646,32 +651,35 @@ nav a {
             }
         }
     }
+
+    .profile-meta {
+        display: grid;
+        gap: 8px;
+        margin: 16px 0;
+        color: beige;
+        font-family: lexend;
+
+        /* background-color: rgb(87, 13, 25); */
+
+        dt {
+            font-size: 0.7rem;
+            opacity: 0.4;
+            font-weight: 400;
+        }
+
+        dd {
+            font-size: 0.8rem;
+            opacity: 0.6;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
 }
 
 
 
-.profile-meta {
-    display: grid;
-    gap: 8px;
-    margin: 16px 0;
-    color: beige;
-    font-family: lexend;
 
-
-    dt {
-        font-size: 0.7rem;
-        opacity: 0.3;
-        font-weight: 300;
-    }
-
-    dd {
-        font-size: 0.8rem;
-        opacity: 0.6;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-}
 
 /* OPEN OVERLAY */
 .mobile-overlay.active {
@@ -698,7 +706,7 @@ nav a {
 
     nav ul {
         display: none;
-        gap: 10px;
+        /* gap: 10px; */
     }
 
     .mobile-overlay {
@@ -868,4 +876,43 @@ nav a {
 
 [hidden] {
     display: none !important;
+}
+
+
+
+img {
+    -webkit-user-select: none;
+    user-select: none;
+
+    -webkit-touch-callout: none;
+
+    -webkit-user-drag: none;
+
+    pointer-events: auto;
+}
+
+/* remove blue transparent block on clickables for mobile*/
+.logo-link,
+nav img,
+
+
+.burger,
+nav ul li a,
+.mobile-overlay ul li a,
+.authBtn,
+.auth-switch,
+.password-toggle,
+#saveSettingsBtn,
+#cancelSettingsBtn,
+
+
+
+.btn,
+.resume,
+#about .certificate-card,
+.postcard-form button,
+.toast-close,
+#dirMail,
+.linkedin-link {
+    -webkit-tap-highlight-color: transparent;
 }
