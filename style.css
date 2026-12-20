@@ -262,6 +262,10 @@ nav ul {
     flex-direction: column;
     align-items: start;
     gap: 1.2rem;
+    border-top: 1px dotted grey;
+    padding-top: 20px;
+
+    /* background-color: #fff; */
 
     li a {
         width: 250px;
@@ -271,7 +275,7 @@ nav ul {
         /* background-color: grey; */
         padding: 0.08rem;
         display: inline-block;
-        transform: scale(1.4) translateY(0.4px);
+        transform: scale(1.4) translateY(0.4px); 
     }
 }
 
@@ -547,7 +551,7 @@ nav a {
     top: 72px;
     right: 0;
     margin: 0;
-    padding: 12px 12px 20px;
+    padding: 16px 16px 22px;
 
     border-radius: 40px 10px 10px 10px;
     border: 1px solid rgba(33, 34, 34, 0.855);
@@ -640,24 +644,6 @@ nav a {
 }
 
 
-.dashboard-actions {
-    background-color: #e8e4d6;
-    /* position: absolute; */
-    top: 1rem;
-    right: 1rem;
-
-    button {
-        padding: 0.8rem;
-        border: none;
-        background: none;
-        color: rgb(49, 49, 0);
-
-        i {
-            display: inline-block;
-            transform: scale(1.6);
-        }
-    }
-}
 
 .profile-meta {
     display: grid;

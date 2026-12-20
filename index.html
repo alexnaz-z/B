@@ -81,16 +81,18 @@
 
             <p id="dashboardStatus" role="status"></p>
 
-            <div class="dashboard-actions">
-                <button id="openSettingsBtn" type="button"><i class="ph ph-gear-six"></i></button>
+            <!-- <div class="dashboard-actions">
                 <button id="logoutBtn" type="button"><i class="ph ph-sign-out"></i></button>
-            </div>
+            </div> -->
 
 
             <ul>
-                <li><a href="#home">01<span>Home</span></a></li>
-                <li><a href="#about">02<span>Security and Authentication</span></a></li>
-                <li><a href="#contact"><i class="ph ph-gear-six"></i><span>Account Settings</span></a></li>
+                <li><a href="#home"><i class="ph ph-house-simple"></i> <span>Home</span></a></li>
+                <li><a id="openSettingsBtn"><i class="ph ph-user"></i> <span>Account</span></a></li>
+                <li><a id="logoutBtn"><i class="ph ph-sign-out"></i> <span>Logout</span></a></li>
+                
+                <!-- <button id="openSettingsBtn" type="button"><i class="ph ph-gear-six"></i></button> -->
+
             </ul>
         </div>
     </nav>
