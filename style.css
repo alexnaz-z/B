@@ -262,14 +262,14 @@ nav ul {
     flex-direction: column;
     align-items: start;
     /* gap: 1.2rem; */
-    border-top: 1px dotted grey;
+    border-top: 2px dotted grey;
     padding-top: 20px;
 
 
     /* background-color: #fff; */
 
     li a {
-        width: 250px;
+        width: 204px;
         cursor: pointer;
 
         /* border: 1px solid pink; */
@@ -589,8 +589,8 @@ nav a {
 
         .avatar-circle {
             position: relative;
-            width: 4rem;
-            height: 4rem;
+            width: 3rem;
+            height: 3rem;
             border-radius: 50%;
             overflow: hidden;
             flex-shrink: 0;
@@ -616,7 +616,7 @@ nav a {
         .dashboard-greeting {
             display: flex;
             flex-direction: column;
-            width: 12rem;
+            width: 9rem;
             max-width: 100%;
 
             /* .welcome-label {
@@ -667,6 +667,9 @@ nav a {
     dd {
         font-size: 0.8rem;
         opacity: 0.6;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 }
 
@@ -695,7 +698,7 @@ nav a {
 
     nav ul {
         display: none;
-        gap: 20px;
+        gap: 10px;
     }
 
     .mobile-overlay {
