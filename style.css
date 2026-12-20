@@ -547,7 +547,7 @@ nav a {
     top: 72px;
     right: 0;
     margin: 0;
-    padding: 25px 25px;
+    padding: 12px 12px 20px;
 
     border-radius: 40px 10px 10px 10px;
     border: 1px solid rgba(33, 34, 34, 0.855);
@@ -580,8 +580,8 @@ nav a {
 
         .avatar-circle {
             position: relative;
-            width: 3rem;
-            height: 3rem;
+            width: 4rem;
+            height: 4rem;
             border-radius: 50%;
             overflow: hidden;
             flex-shrink: 0;
