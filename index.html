@@ -22,7 +22,76 @@
 
     <!-- /////////////// LOGIN/SIGNUP SECTION /////////////// -->
 
-    <nav></nav>
+    <nav>
+        <a href="#home" class="logo-link">
+            <h2 class="logo">SUPABASE<span>.</span></h2>
+        </a>
+
+        <!-- <img href="#home" src="https://lh3.googleusercontent.com/d/1lvTHDM6HuXFu2ez_KNPAUNQ511_7EjWG" alt="Certificate 3"> -->
+
+        <ul>
+            <!-- <li><a href="#home" class="active">Home</a></li> -->
+            <li><a href="#home">01<span>Home</span></a></li>
+            <li><a href="#about">02<span>About</span></a></li>
+            <li><a href="#contact">03<span>Contact</span></a></li>
+        </ul>
+
+        <div class="burger" id="menuTogglebg" aria-label="Open menu" aria-expanded="false" role="button" tabindex="0">
+            <span class="line line1"></span>
+            <span class="line line2"></span>
+        </div>
+
+
+
+        <!-- Inside your navbar -->
+        <div class="nav-avatar">
+            <img id="navAvatarImg" alt="Navbar avatar" hidden>
+            <span id="navAvatarFallback">?</span>
+        </div>
+
+        <!-- MOBILE FULLSCREEN MENU -->
+        <div class="mobile-overlay" id="mobileOverlay">
+
+            <!-- profile header -->
+            <div class="dashboard-header">
+                <div class="avatar-circle" aria-hidden="true">
+                    <img id="avatarImg" alt="Profile avatar" hidden>
+                    <span id="avatarFallback">?</span>
+                </div>
+
+                <div class="dashboard-greeting">
+                    <!-- <p class="welcome-label">Welcome back,</p> -->
+                    <h2 id="profileName" class="profile-name">Dashboard</h2>
+                    <p id="profileHandle"></p>
+                </div>
+            </div>
+
+            <dl class="profile-meta">
+                <div>
+                    <dt>Email</dt>
+                    <dd id="profileEmail"></dd>
+                </div>
+                <div>
+                    <dt>Role</dt>
+                    <dd id="profileRoleText"></dd>
+                </div>
+            </dl>
+
+            <p id="dashboardStatus" role="status"></p>
+
+            <div class="dashboard-actions">
+                <button id="openSettingsBtn" type="button"><i class="ph ph-gear-six"></i></button>
+                <button id="logoutBtn" type="button"><i class="ph ph-sign-out"></i></button>
+            </div>
+
+
+            <ul>
+                <li><a href="#home">01<span>Home</span></a></li>
+                <li><a href="#about">02<span>About</span></a></li>
+                <li><a href="#contact"><i class="ph ph-gear-six"></i><span>Contact</span></a></li>
+            </ul>
+        </div>
+    </nav>
 
     <section id="authSection">
 
@@ -78,41 +147,11 @@
     <!-- /////////////// DASHBOARD SECTION /////////////// -->
 
     <section id="dashboardSection" hidden>
-        <h1 class="title">Profile</h1>
+        <!-- <h1 class="title">Profile</h1> -->
 
         <div class="ProfileCard">
 
-            <!-- profile header -->
-            <div class="dashboard-header">
-                <div class="avatar-circle" aria-hidden="true">
-                    <img id="avatarImg" alt="Profile avatar" hidden>
-                    <span id="avatarFallback">?</span>
-                </div>
 
-                <div class="dashboard-greeting">
-                    <p class="welcome-label">Welcome back,</p>
-                    <h2 id="profileName" class="profile-name">Dashboard</h2>
-                    <p id="profileHandle"></p>
-                </div>
-            </div>
-
-            <dl class="profile-meta">
-                <div>
-                    <dt>Email</dt>
-                    <dd id="profileEmail"></dd>
-                </div>
-                <div>
-                    <dt>Role</dt>
-                    <dd id="profileRoleText"></dd>
-                </div>
-            </dl>
-
-            <p id="dashboardStatus" role="status"></p>
-
-            <div class="dashboard-actions">
-                <button id="openSettingsBtn" type="button"><i class="ph ph-gear-six"></i></button>
-                <button id="logoutBtn" type="button"><i class="ph ph-sign-out"></i></button>
-            </div>
 
             <!-- /////////////// Profile Settings /////////////// -->
 

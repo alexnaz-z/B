@@ -38,6 +38,16 @@ const avatarEl = document.getElementById("avatarImg")
 const avatarFallbackEl = document.getElementById("avatarFallback")
 const statusEl = document.getElementById("dashboardStatus")
 
+// Nav avatar elements (separate IDs so navbar and profile/dropdown can be styled independently)
+const navAvatarEl = document.getElementById("navAvatarImg")
+const navAvatarFallbackEl = document.getElementById("navAvatarFallback")
+
+// Both avatar slots updated together in renderAvatar()
+const avatarTargets = [
+    { img: avatarEl, fallback: avatarFallbackEl },
+    { img: navAvatarEl, fallback: navAvatarFallbackEl }
+]
+
 // ==========================================
 // 3. SHARED STATE
 // ==========================================
@@ -159,19 +169,31 @@ function getInitials(name) {
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
 }
 
-function renderAvatar(avatarUrl, fullName) {
-    avatarFallbackEl.innerText = getInitials(fullName)
+// Render a single avatar slot (profile card or navbar) using shared cache-busting
+function renderAvatarSlot(imgEl, fallbackEl, avatarUrl, initials, cacheBust) {
+    if (!imgEl || !fallbackEl) return
+
+    fallbackEl.innerText = initials
 
     if (!avatarUrl) {
-        avatarEl.removeAttribute("src")
-        avatarEl.hidden = true
-        avatarFallbackEl.hidden = false
+        imgEl.removeAttribute("src")
+        imgEl.hidden = true
+        fallbackEl.hidden = false
         return
     }
 
-    avatarEl.src = `${avatarUrl}?t=${Date.now()}`
-    avatarEl.hidden = false
-    avatarFallbackEl.hidden = true
+    imgEl.src = `${avatarUrl}?t=${cacheBust}`
+    imgEl.hidden = false
+    fallbackEl.hidden = true
+}
+
+function renderAvatar(avatarUrl, fullName) {
+    const initials = getInitials(fullName)
+    const cacheBust = Date.now()
+
+    for (const { img, fallback } of avatarTargets) {
+        renderAvatarSlot(img, fallback, avatarUrl, initials, cacheBust)
+    }
 }
 
 async function renderDashboard(user) {
@@ -380,3 +402,95 @@ async function checkSession() {
 }
 
 checkSession()
+
+
+
+
+
+// EXISTING MENU TOGGLE
+// (Keep this if it controls a DIFFERENT menu element)
+
+const menuToggle = document.getElementById("menuToggle");
+
+if (menuToggle) {
+    menuToggle.addEventListener("click", () => {
+        menuToggle.classList.toggle("active");
+
+        const isOpen = menuToggle.classList.contains("active");
+
+        menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    });
+}
+
+// BURGER MENU + FULLSCREEN OVERLAY
+
+const menuTogglebg = document.getElementById("menuTogglebg");
+const mobileOverlay = document.getElementById("mobileOverlay");
+
+let isAnimating = false;
+
+function closeMobileMenu() {
+
+    if (!menuTogglebg.classList.contains("active")) return;
+
+    menuTogglebg.classList.remove("active");
+    menuTogglebg.classList.add("closing");
+
+    mobileOverlay.classList.remove("active");
+
+    menuTogglebg.setAttribute("aria-expanded", "false");
+    menuTogglebg.setAttribute("aria-label", "Open menu");
+
+    isAnimating = true;
+
+    setTimeout(() => {
+        menuTogglebg.classList.remove("closing");
+        isAnimating = false;
+    }, 160);
+}
+
+
+// BURGER CLICK
+
+menuTogglebg.addEventListener("click", () => {
+
+    if (isAnimating) return;
+
+    isAnimating = true;
+
+    const isOpening = !menuTogglebg.classList.contains("active");
+
+    if (isOpening) {
+
+        menuTogglebg.classList.add("active");
+        mobileOverlay.classList.add("active");
+
+        menuTogglebg.setAttribute("aria-expanded", "true");
+        menuTogglebg.setAttribute("aria-label", "Close menu");
+
+    } else {
+
+        closeMobileMenu();
+        return;
+
+    }
+
+    setTimeout(() => {
+        isAnimating = false;
+    }, 160);
+
+});
+
+
+// CLOSE OVERLAY WHEN A NAVIGATION LINK IS CLICKED
+
+const mobileLinks = mobileOverlay.querySelectorAll("ul a");
+
+mobileLinks.forEach(link => {
+
+    link.addEventListener("click", () => {
+        closeMobileMenu();
+    });
+
+});
