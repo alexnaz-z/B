@@ -12,8 +12,8 @@ const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey)
 // Top-level route sections (paired with [hidden] { display: none !important; } in CSS)
 const authSection = document.getElementById("authentication")
 const dashboardSection = document.getElementById("dashboard")
-const contactSection = document.getElementById("Contact")
-const newSection = document.getElementById("newSection")
+const feedbackSection = document.getElementById("feedback")
+const settings_accountSection = document.getElementById("settings_account")
 
 // Auth panels & switch buttons
 const loginPanel = document.querySelector("#authentication .logIn")
@@ -25,7 +25,7 @@ const showLoginBtn = document.getElementById("showLoginBtn")
 const signupBtn = document.getElementById("signupBtn")
 const loginBtn = document.getElementById("loginBtn")
 const logoutBtn = document.getElementById("logoutBtn")
-const openSettingsBtn = document.getElementById("openSettingsBtn")
+// const openSettingsBtn = document.getElementById("openSettingsBtn")
 const cancelSettingsBtn = document.getElementById("cancelSettingsBtn")
 const saveSettingsBtn = document.getElementById("saveSettingsBtn")
 
@@ -58,23 +58,23 @@ const avatarTargets = [
 const ROUTE_SECTIONS = {
     "#authentication": authSection,
     "#dashboard": dashboardSection,
-    "#contact": contactSection,
-    "#newsection": newSection
+    "#feedback": feedbackSection,
+    "#settings_account": settings_accountSection
 }
 
 let currentUser = null
 let currentProfile = null
 let isSwitchingAuthPanel = false
 
-// Extracts the primary hash (e.g. "#contact") and applies auth rules
+// Extracts the primary hash (e.g. "#feedback") and applies auth rules
 function getAllowedHash() {
     const raw = (window.location.hash || "").toLowerCase()
     const baseHash = raw.split("#").filter(Boolean)[0]
     const normalized = baseHash ? `#${baseHash}` : ""
 
-    // Allow #contact whether signed in or out; guard #dashboard behind auth
+    // Allow #feedback whether signed in or out; guard #dashboard behind auth
     if (!currentUser) {
-        return normalized === "#contact" ? "#contact" : "#authentication"
+        return normalized === "#feedback" ? "#feedback" : "#authentication"
     }
 
     if (ROUTE_SECTIONS[normalized]) {
@@ -96,6 +96,11 @@ function renderRoute() {
     // Reset auth form state whenever returning to #authentication
     if (activeHash === "#authentication") {
         resetAuthFormState()
+    }
+
+    // Section 3: inside renderRoute()
+    if (activeHash === "#settings_account") {
+        populateSettingsForm()
     }
 }
 
@@ -243,7 +248,7 @@ function renderAvatar(avatarUrl, fullName) {
     }
 }
 
-// Syncs user profile data and renders the active route without overwriting #contact
+// Syncs user profile data and renders the active route without overwriting #contact (feedback section?)
 async function renderDashboard(user) {
     currentUser = user
 
@@ -259,6 +264,11 @@ async function renderDashboard(user) {
 
     const { profile, error } = await fetchUserProfile(user.id)
     currentProfile = profile
+
+    // Section 4: inside renderDashboard(user), right after currentProfile = profile
+    if (window.location.hash.toLowerCase() === "#settings_account") {
+        populateSettingsForm()
+    }
 
     const metadata = user.user_metadata || {}
     const fullName = pickFirst(profile?.full_name, metadata.full_name, "Member")
@@ -289,8 +299,23 @@ window.addEventListener("DOMContentLoaded", renderRoute)
 // 5. SETTINGS PANEL
 // ==========================================
 
-openSettingsBtn.addEventListener("click", (event) => {
-    event.preventDefault()
+// openSettingsBtn.addEventListener("click", (event) => {
+//     event.preventDefault()
+//     if (!currentUser) return
+
+//     const metadata = currentUser.user_metadata || {}
+//     document.getElementById("editFullName").value = pickFirst(currentProfile?.full_name, metadata.full_name)
+//     document.getElementById("editUsername").value = pickFirst(currentProfile?.username, metadata.username)
+//     document.getElementById("editAvatar").value = ""
+//     document.getElementById("editPassword").value = ""
+
+//     settingsStatusEl.innerText = ""
+//     navigateToHash("#dashboard")
+//     settingsForm.hidden = false
+// })
+
+// Section 5: helper to prefill inputs from currentProfile / metadata
+function populateSettingsForm() {
     if (!currentUser) return
 
     const metadata = currentUser.user_metadata || {}
@@ -298,11 +323,8 @@ openSettingsBtn.addEventListener("click", (event) => {
     document.getElementById("editUsername").value = pickFirst(currentProfile?.username, metadata.username)
     document.getElementById("editAvatar").value = ""
     document.getElementById("editPassword").value = ""
-
     settingsStatusEl.innerText = ""
-    navigateToHash("#dashboard")
-    settingsForm.hidden = false
-})
+}
 
 cancelSettingsBtn.addEventListener("click", () => {
     settingsForm.hidden = true

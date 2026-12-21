@@ -32,8 +32,8 @@
         <ul>
             <!-- <li><a href="#home" class="active">Home</a></li> -->
             <li><a href="#dashboard">01<span>Dashboard</span></a></li>
-            <li><a href="#newSection">02<span>About</span></a></li>
-            <li><a href="#contact">03<span>Contact</span></a></li>
+            <li><a href="#settings_account">02<span>Account</span></a></li>
+            <li><a href="#feedback">03<span>Send Feedback</span></a></li>
         </ul>
 
         <div class="burger" id="menuTogglebg" aria-label="Open menu" aria-expanded="false" role="button" tabindex="0">
@@ -90,8 +90,9 @@
 
 
             <ul>
-                <li><a id="openSettingsBtn"><i class="ph ph-user"></i> <span>Account</span></a></li>
-                <li><a href="#contact"><i class="ph ph-chat"></i> <span> Send Feedback</span></a></li>
+                <li><a href="#dashboard"><i class="ph ph-browser"></i> <span>Dashboard</span></a></li>
+                <li><a href="#settings_account"><i class="ph ph-user"></i> <span>Account</span></a></li>
+                <li><a href="#feedback"><i class="ph ph-chat"></i> <span> Send Feedback</span></a></li>
                 <li><a id="logoutBtn"><i class="ph ph-sign-out"></i> <span>Log out</span></a></li>
 
                 <!-- <button id="openSettingsBtn" type="button"><i class="ph ph-gear-six"></i></button> -->
@@ -162,42 +163,50 @@
 
     <section id="dashboard" hidden>
 
+
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- FEEDBACK SECTION -->
+    <!-- ============================================================= -->
+    <section id="feedback" hidden>
+    </section>
+
+
+    <!-- ============================================================= -->
+    <!-- SETTINGS_ACCOUNT SECTION -->gyugghkhkgi
+    <!-- ============================================================= -->
+    <section id="settings_account" hidden>
+
         <!-- /////////////// Account Settings /////////////// -->
-        <form id="settingsForm" class="settings-panel" hidden>
+        <form id="settingsForm" class="settings-panel">
 
-            <div class="card">
-                <button id="cancelSettingsBtn" class="settingOption-back" type="button"><i
-                        class="ph ph-arrow-left"></i>Account Settings</button>
+            <button id="cancelSettingsBtn" class="settingOption-back" type="button"><i
+                    class="ph ph-arrow-left"></i>Account Settings</button>
 
-                <label for="editFullName">Full Name</label>
-                <input id="editFullName" type="text" required>
+            <label for="editFullName">Full Name</label>
+            <input id="editFullName" type="text" required>
 
-                <label for="editUsername">Username</label>
-                <input id="editUsername" type="text" required>
+            <label for="editUsername">Username</label>
+            <input id="editUsername" type="text" required>
 
-                <label for="editAvatar">Profile Image</label>
-                <input id="editAvatar" type="file" accept="image/png,image/jpeg,image/webp,image/avif">
+            <label for="editAvatar">Profile Image</label>
+            <input id="editAvatar" type="file" accept="image/png,image/jpeg,image/webp,image/avif">
 
-                <label for="editPassword">New Password (optional)</label>
-                <input id="editPassword" type="password" minlength="6"
-                    placeholder="Leave blank to keep current password">
+            <label for="editPassword">New Password (optional)</label>
+            <input id="editPassword" type="password" minlength="6" placeholder="Leave blank to keep current password">
 
-                <button id="saveSettingsBtn" class="saveBtn" type="submit">Save Changes</button>
+            <button id="saveSettingsBtn" class="saveBtn" type="submit">Save Changes</button>
 
-                <p id="settingsStatus" role="status"></p>
+            <p id="settingsStatus" role="status"></p>
+
             </div>
         </form>
     </section>
 
-    <section id="Contact" hidden>
-    </section>
-
-    <section id="newSection" hidden>
-    </section>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="app.js"></script>
-
 </body>
 
 </html>

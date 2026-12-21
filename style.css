@@ -772,114 +772,114 @@ nav a {
 //////////////////////////////////////////////// */
 
 
-
-
-.settings-panel {
+#settings_account {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
     display: flex;
     justify-content: center;
     align-items: top;
-    padding: 10px;
+    padding: 90px 15px 24px;
+    /* background: linear-gradient(135deg, #22280a 0%, #515127 100%); */
+    background: radial-gradient(circle at 50% 50%, #3a431b, #c81170);
+    overflow-y: auto;
+
+    display: flex;
     border: 1px dotted #151515;
     gap: 4px;
 
-    background: linear-gradient(135deg, #22280a 0%, #515127 100%);
 
-    padding-top: 120px;
-    /* background-color: #e8e4d6; */
-    width: 100%;
-    height: 100vh;
-    position: fixed;
-    inset: 0;
+}
 
-    .card {
-        width: 365px;
-        height: max-content;
-        padding: 30px;
-        gap: 6px;
-        border-radius: 12px;
-        border: 1px solid #77734e;
-        background-color: #e8e4d6;
+.settings-panel {
+    width: 365px;
+    height: max-content;
+    padding: 30px;
+    gap: 6px;
+    border-radius: 12px;
+    border: 1px solid #77734e;
+    background-color: #e8e4d6;
 
-        display: flex;
-        flex-direction: column;
-        align-items: start;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
 
-        /* Back BTN */
-        .settingOption-back {
-            background-color: inherit;
-            border: none;
-            padding: 6px;
 
-            margin-bottom: 16px;
+    /* Back BTN */
+    .settingOption-back {
+        background-color: inherit;
+        border: none;
+        padding: 6px;
 
+        margin-bottom: 16px;
+
+        display: inline-block;
+
+        font-family: amarante;
+        font-size: 1.2rem;
+        font-weight: 600;
+
+        i {
             display: inline-block;
+            transform: scale(1.4) translateY(1px);
+            transition: transform 0.3s ease;
 
-            font-family: amarante;
-            font-size: 1.2rem;
-            font-weight: 600;
-
-            i {
-                display: inline-block;
-                transform: scale(1.4) translateY(1px);
-                transition: transform 0.3s ease;
-
-                margin-right: 15px;
+            margin-right: 15px;
 
 
-            }
-
-            @media (hover: hover) and (pointer: fine) {
-                &:hover i {
-                    transform: scale(1.4) translateY(1px) translateX(-4px);
-                }
-            }
         }
 
-
-        label {
-            font-family: "Amarante";
-            font-size: 12px;
-        }
-
-        input,
-        textarea {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #c9b99f;
-            border-radius: 6px;
-            box-sizing: border-box;
-            font-family: "Amarante";
-            margin-bottom: 6px;
-            background-color: #e8e4d6;
-            border-color: #676767;
-            caret-color: rgb(118, 101, 9);
-
-            &:focus {
-                outline: 2px solid rgb(118, 101, 9);
-                outline-offset: 2px;
-            }
-
-            &:is(:-webkit-autofill, :-webkit-autofill:hover, :-webkit-autofill:focus, :-webkit-autofill:active) {
-                -webkit-box-shadow: 0 0 0 1000px #e8e4d6 inset !important;
-                box-shadow: 0 0 0 1000px #e8e4d6 inset !important;
-                -webkit-text-fill-color: #2b261d !important;
+        @media (hover: hover) and (pointer: fine) {
+            &:hover i {
+                transform: scale(1.4) translateY(1px) translateX(-4px);
             }
         }
+    }
 
-        .saveBtn {
-            margin-top: 6px;
-            padding: 10px 20px;
-            border-radius: 20px;
-            border: 1px solid #505a29;
-            width: max-content;
-            font-family: amarante;
-            background: linear-gradient(45deg, #242817, #6f6e40);
-            color: #ded9c7;
 
-            i {
-                display: inline-block;
-                transform: scale(1.2) translateY(0.7px) translateX(-4px);
-            }
+    label {
+        font-family: "Amarante";
+        font-size: 12px;
+    }
+
+    input,
+    textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #c9b99f;
+        border-radius: 6px;
+        box-sizing: border-box;
+        font-family: "Amarante";
+        margin-bottom: 6px;
+        background-color: #e8e4d6;
+        border-color: #676767;
+        caret-color: rgb(118, 101, 9);
+
+        &:focus {
+            outline: 2px solid rgb(118, 101, 9);
+            outline-offset: 2px;
+        }
+
+        &:is(:-webkit-autofill, :-webkit-autofill:hover, :-webkit-autofill:focus, :-webkit-autofill:active) {
+            -webkit-box-shadow: 0 0 0 1000px #e8e4d6 inset !important;
+            box-shadow: 0 0 0 1000px #e8e4d6 inset !important;
+            -webkit-text-fill-color: #2b261d !important;
+        }
+    }
+
+    .saveBtn {
+        margin-top: 6px;
+        padding: 10px 20px;
+        border-radius: 20px;
+        border: 1px solid #505a29;
+        width: max-content;
+        font-family: amarante;
+        background: linear-gradient(45deg, #242817, #6f6e40);
+        color: #ded9c7;
+
+        i {
+            display: inline-block;
+            transform: scale(1.2) translateY(0.7px) translateX(-4px);
         }
     }
 }
@@ -937,8 +937,8 @@ nav ul li a,
 
 
 
-/* Full-screen Contact route; [hidden] keeps it off-screen until #contact is active */
-#Contact {
+/* Full-screen Feedback route; [hidden] keeps it off-screen until #feedback is active */
+#feedback {
     position: fixed;
     inset: 0;
     z-index: 500;
@@ -947,17 +947,5 @@ nav ul li a,
     align-items: center;
     padding: 90px 16px 24px;
     background: radial-gradient(circle at 50% 50%, #3a431b, #c81111);
-    overflow-y: auto;
-}
-
-#newSection {
-    position: fixed;
-    inset: 0;
-    z-index: 500;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 90px 16px 24px;
-    background: radial-gradient(circle at 50% 50%, #3a431b, #c81170);
     overflow-y: auto;
 }
