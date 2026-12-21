@@ -25,6 +25,7 @@ const showLoginBtn = document.getElementById("showLoginBtn")
 const signupBtn = document.getElementById("signupBtn")
 const loginBtn = document.getElementById("loginBtn")
 const logoutBtn = document.getElementById("logoutBtn")
+const closeLogoutDialog = document.getElementById("logoutDialog")
 // const openSettingsBtn = document.getElementById("openSettingsBtn")
 const cancelSettingsBtn = document.getElementById("cancelSettingsBtn")
 const saveSettingsBtn = document.getElementById("saveSettingsBtn")
@@ -455,7 +456,10 @@ signupBtn.addEventListener("click", async () => {
     }
 })
 
+// LOGOUT BUTTON EVENTS
 logoutBtn.addEventListener("click", async () => {
+    closeLogoutDialog.close()
+
     const { error } = await supabaseClient.auth.signOut()
 
     if (error) {
