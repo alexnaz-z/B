@@ -21,7 +21,7 @@ body {
 //////////////////    LOGIN    ////////////////////
 //////////////////////////////////////////////// */
 
-#authSection {
+#authentication {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -933,4 +933,31 @@ nav ul li a,
 #dirMail,
 .linkedin-link {
     -webkit-tap-highlight-color: transparent;
+}
+
+
+
+/* Full-screen Contact route; [hidden] keeps it off-screen until #contact is active */
+#Contact {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 90px 16px 24px;
+    background: radial-gradient(circle at 50% 50%, #3a431b, #c81111);
+    overflow-y: auto;
+}
+
+#newSection {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 90px 16px 24px;
+    background: radial-gradient(circle at 50% 50%, #3a431b, #c81170);
+    overflow-y: auto;
 }

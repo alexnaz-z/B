@@ -9,15 +9,19 @@ const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey)
 // ==========================================
 // 2. GRAB HTML ELEMENTS
 // ==========================================
-const authSection = document.getElementById("authSection")
-const dashboardSection = document.getElementById("dashboardSection")
+// Top-level route sections (paired with [hidden] { display: none !important; } in CSS)
+const authSection = document.getElementById("authentication")
+const dashboardSection = document.getElementById("dashboard")
+const contactSection = document.getElementById("Contact")
+const newSection = document.getElementById("newSection")
 
-const loginPanel = document.querySelector("#authSection .logIn")
-const signupPanel = document.querySelector("#authSection .signUp")
+// Auth panels & switch buttons
+const loginPanel = document.querySelector("#authentication .logIn")
+const signupPanel = document.querySelector("#authentication .signUp")
 const showSignupBtn = document.getElementById("showSignupBtn")
 const showLoginBtn = document.getElementById("showLoginBtn")
 
-// Buttons
+// Action buttons
 const signupBtn = document.getElementById("signupBtn")
 const loginBtn = document.getElementById("loginBtn")
 const logoutBtn = document.getElementById("logoutBtn")
@@ -38,22 +42,71 @@ const avatarEl = document.getElementById("avatarImg")
 const avatarFallbackEl = document.getElementById("avatarFallback")
 const statusEl = document.getElementById("dashboardStatus")
 
-// Nav avatar elements (separate IDs so navbar and profile/dropdown can be styled independently)
+// Navbar avatar elements
 const navAvatarEl = document.getElementById("navAvatarImg")
 const navAvatarFallbackEl = document.getElementById("navAvatarFallback")
 
-// Both avatar slots updated together in renderAvatar()
 const avatarTargets = [
     { img: avatarEl, fallback: avatarFallbackEl },
     { img: navAvatarEl, fallback: navAvatarFallbackEl }
 ]
 
 // ==========================================
-// 3. SHARED STATE
+// 3. SHARED STATE & SINGLE-FILE HASH ROUTER
 // ==========================================
+// Maps each URL hash to its <section> element so only one view is active at a time
+const ROUTE_SECTIONS = {
+    "#authentication": authSection,
+    "#dashboard": dashboardSection,
+    "#contact": contactSection,
+    "#newsection": newSection
+}
+
 let currentUser = null
 let currentProfile = null
 let isSwitchingAuthPanel = false
+
+// Extracts the primary hash (e.g. "#contact") and applies auth rules
+function getAllowedHash() {
+    const raw = (window.location.hash || "").toLowerCase()
+    const baseHash = raw.split("#").filter(Boolean)[0]
+    const normalized = baseHash ? `#${baseHash}` : ""
+
+    // Allow #contact whether signed in or out; guard #dashboard behind auth
+    if (!currentUser) {
+        return normalized === "#contact" ? "#contact" : "#authentication"
+    }
+
+    if (ROUTE_SECTIONS[normalized]) {
+        return normalized
+    }
+
+    return "#dashboard"
+}
+
+// Hides EVERY route section first, then unhides ONLY the active one (Back/Forward safe)
+function renderRoute() {
+    const activeHash = getAllowedHash()
+
+    Object.entries(ROUTE_SECTIONS).forEach(([hash, sectionEl]) => {
+        if (!sectionEl) return
+        sectionEl.hidden = hash !== activeHash
+    })
+
+    // Reset auth form state whenever returning to #authentication
+    if (activeHash === "#authentication") {
+        resetAuthFormState()
+    }
+}
+
+// Keeps the URL hash in sync without replacing history when switching views via code
+function navigateToHash(targetHash) {
+    if (window.location.hash.toLowerCase() === targetHash) {
+        renderRoute()
+        return
+    }
+    window.location.hash = targetHash
+}
 
 // ==========================================
 // 4. UI HELPER FUNCTIONS
@@ -77,7 +130,7 @@ function switchAuthPanel(targetMode) {
         incoming.classList.add("is-fading")
         incoming.hidden = false
 
-        // Force reflow so the browser transitions opacity from 0 -> 1
+        // Force reflow so CSS opacity transitions from 0 -> 1
         void incoming.offsetWidth
         incoming.classList.remove("is-fading")
 
@@ -98,7 +151,7 @@ function switchAuthPanel(targetMode) {
 showSignupBtn.addEventListener("click", () => switchAuthPanel("signup"))
 showLoginBtn.addEventListener("click", () => switchAuthPanel("login"))
 
-// Toggle password visibility (text <-> password) and swap the Phosphor eye icon
+// Toggle password visibility (text <-> password) and swap Phosphor eye icon
 document.querySelectorAll(".password-toggle").forEach((toggleBtn) => {
     toggleBtn.addEventListener("click", () => {
         const input = document.getElementById(toggleBtn.dataset.target)
@@ -118,31 +171,26 @@ document.querySelectorAll(".password-toggle").forEach((toggleBtn) => {
     })
 })
 
-function setViewState(isAuthenticated) {
-    authSection.hidden = isAuthenticated
-    dashboardSection.hidden = !isAuthenticated
+// Resets panels and password fields when leaving the logged-in views for #authentication
+function resetAuthFormState() {
+    settingsForm.hidden = true
+    loginPanel.hidden = false
+    loginPanel.classList.remove("is-fading")
+    signupPanel.hidden = true
+    signupPanel.classList.remove("is-fading")
 
-    if (!isAuthenticated) {
-        settingsForm.hidden = true
-        loginPanel.hidden = false
-        loginPanel.classList.remove("is-fading")
-        signupPanel.hidden = true
-        signupPanel.classList.remove("is-fading")
-
-        // Reset revealed passwords and eye icons when returning to the auth view
-        document.querySelectorAll(".password-field input").forEach((input) => {
-            input.type = "password"
-        })
-        document.querySelectorAll(".password-toggle").forEach((btn) => {
-            btn.setAttribute("aria-pressed", "false")
-            btn.setAttribute("aria-label", "Show password")
-            const icon = btn.querySelector("i")
-            if (icon) {
-                icon.classList.remove("ph-eye")
-                icon.classList.add("ph-eye-slash")
-            }
-        })
-    }
+    document.querySelectorAll(".password-field input").forEach((input) => {
+        input.type = "password"
+    })
+    document.querySelectorAll(".password-toggle").forEach((btn) => {
+        btn.setAttribute("aria-pressed", "false")
+        btn.setAttribute("aria-label", "Show password")
+        const icon = btn.querySelector("i")
+        if (icon) {
+            icon.classList.remove("ph-eye")
+            icon.classList.add("ph-eye-slash")
+        }
+    })
 }
 
 function pickFirst(...values) {
@@ -169,7 +217,6 @@ function getInitials(name) {
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
 }
 
-// Render a single avatar slot (profile card or navbar) using shared cache-busting
 function renderAvatarSlot(imgEl, fallbackEl, avatarUrl, initials, cacheBust) {
     if (!imgEl || !fallbackEl) return
 
@@ -196,18 +243,19 @@ function renderAvatar(avatarUrl, fullName) {
     }
 }
 
+// Syncs user profile data and renders the active route without overwriting #contact
 async function renderDashboard(user) {
     currentUser = user
 
     if (!user) {
         currentProfile = null
-        setViewState(false)
         statusEl.innerText = "Logged out."
+        renderRoute()
         return
     }
 
-    setViewState(true)
     statusEl.innerText = "Loading profile..."
+    renderRoute()
 
     const { profile, error } = await fetchUserProfile(user.id)
     currentProfile = profile
@@ -233,11 +281,16 @@ async function renderDashboard(user) {
     }
 }
 
+// Re-render sections on manual hash edits or browser Back/Forward buttons
+window.addEventListener("hashchange", renderRoute)
+window.addEventListener("DOMContentLoaded", renderRoute)
+
 // ==========================================
 // 5. SETTINGS PANEL
 // ==========================================
 
-openSettingsBtn.addEventListener("click", () => {
+openSettingsBtn.addEventListener("click", (event) => {
+    event.preventDefault()
     if (!currentUser) return
 
     const metadata = currentUser.user_metadata || {}
@@ -247,6 +300,7 @@ openSettingsBtn.addEventListener("click", () => {
     document.getElementById("editPassword").value = ""
 
     settingsStatusEl.innerText = ""
+    navigateToHash("#dashboard")
     settingsForm.hidden = false
 })
 
@@ -348,6 +402,7 @@ loginBtn.addEventListener("click", async () => {
         return
     }
 
+    navigateToHash("#dashboard")
     await renderDashboard(data.user)
 })
 
@@ -371,6 +426,7 @@ signupBtn.addEventListener("click", async () => {
     }
 
     if (data.session) {
+        navigateToHash("#dashboard")
         await renderDashboard(data.user)
     } else {
         alert("User registered successfully! Check your email to confirm your account.")
@@ -385,6 +441,7 @@ logoutBtn.addEventListener("click", async () => {
         return
     }
 
+    navigateToHash("#authentication")
     await renderDashboard(null)
 })
 
@@ -403,94 +460,72 @@ async function checkSession() {
 
 checkSession()
 
-
-
-
-
-// EXISTING MENU TOGGLE
-// (Keep this if it controls a DIFFERENT menu element)
-
-const menuToggle = document.getElementById("menuToggle");
+// ==========================================
+// 8. NAVBAR & MOBILE OVERLAY CONTROLS
+// ==========================================
+const menuToggle = document.getElementById("menuToggle")
 
 if (menuToggle) {
     menuToggle.addEventListener("click", () => {
-        menuToggle.classList.toggle("active");
+        menuToggle.classList.toggle("active")
 
-        const isOpen = menuToggle.classList.contains("active");
-
-        menuToggle.setAttribute("aria-expanded", isOpen);
-        menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
-    });
+        const isOpen = menuToggle.classList.contains("active")
+        menuToggle.setAttribute("aria-expanded", isOpen)
+        menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu")
+    })
 }
 
-// BURGER MENU + FULLSCREEN OVERLAY
+const menuTogglebg = document.getElementById("menuTogglebg")
+const mobileOverlay = document.getElementById("mobileOverlay")
 
-const menuTogglebg = document.getElementById("menuTogglebg");
-const mobileOverlay = document.getElementById("mobileOverlay");
-
-let isAnimating = false;
+let isAnimating = false
 
 function closeMobileMenu() {
+    if (!menuTogglebg.classList.contains("active")) return
 
-    if (!menuTogglebg.classList.contains("active")) return;
+    menuTogglebg.classList.remove("active")
+    menuTogglebg.classList.add("closing")
 
-    menuTogglebg.classList.remove("active");
-    menuTogglebg.classList.add("closing");
+    mobileOverlay.classList.remove("active")
 
-    mobileOverlay.classList.remove("active");
+    menuTogglebg.setAttribute("aria-expanded", "false")
+    menuTogglebg.setAttribute("aria-label", "Open menu")
 
-    menuTogglebg.setAttribute("aria-expanded", "false");
-    menuTogglebg.setAttribute("aria-label", "Open menu");
-
-    isAnimating = true;
+    isAnimating = true
 
     setTimeout(() => {
-        menuTogglebg.classList.remove("closing");
-        isAnimating = false;
-    }, 160);
+        menuTogglebg.classList.remove("closing")
+        isAnimating = false
+    }, 160)
 }
 
-
-// BURGER CLICK
-
 menuTogglebg.addEventListener("click", () => {
+    if (isAnimating) return
 
-    if (isAnimating) return;
+    isAnimating = true
 
-    isAnimating = true;
-
-    const isOpening = !menuTogglebg.classList.contains("active");
+    const isOpening = !menuTogglebg.classList.contains("active")
 
     if (isOpening) {
+        menuTogglebg.classList.add("active")
+        mobileOverlay.classList.add("active")
 
-        menuTogglebg.classList.add("active");
-        mobileOverlay.classList.add("active");
-
-        menuTogglebg.setAttribute("aria-expanded", "true");
-        menuTogglebg.setAttribute("aria-label", "Close menu");
-
+        menuTogglebg.setAttribute("aria-expanded", "true")
+        menuTogglebg.setAttribute("aria-label", "Close menu")
     } else {
-
-        closeMobileMenu();
-        return;
-
+        closeMobileMenu()
+        return
     }
 
     setTimeout(() => {
-        isAnimating = false;
-    }, 160);
+        isAnimating = false
+    }, 160)
+})
 
-});
+const mobileLinks = mobileOverlay.querySelectorAll("ul a")
 
-
-// CLOSE OVERLAY WHEN A NAVIGATION LINK IS CLICKED
-
-const mobileLinks = mobileOverlay.querySelectorAll("ul a");
-
-mobileLinks.forEach(link => {
-
+mobileLinks.forEach((link) => {
     link.addEventListener("click", () => {
-        closeMobileMenu();
-    });
-
-});
+        closeMobileMenu()
+    })
+})

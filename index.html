@@ -20,17 +20,19 @@
 
 <body>
 
-    <!-- /////////////// NAV /////////////// -->
+    <!-- ============================================================= -->
+    <!-- NAVIGATION BAR -->
+    <!-- ============================================================= -->
 
     <nav>
-        <a href="#home" class="logo-link">
+        <a href="#dashboard" class="logo-link">
             <h2 class="logo">SUPABASE<span>.</span></h2>
         </a>
 
         <ul>
             <!-- <li><a href="#home" class="active">Home</a></li> -->
-            <li><a href="#home">01<span>Home</span></a></li>
-            <li><a href="#about">02<span>About</span></a></li>
+            <li><a href="#dashboard">01<span>Dashboard</span></a></li>
+            <li><a href="#newSection">02<span>About</span></a></li>
             <li><a href="#contact">03<span>Contact</span></a></li>
         </ul>
 
@@ -82,27 +84,28 @@
 
 
 
-            <!-- <div class="dashboard-actions">
+            <!-- <div class=F"dashboard-actions">
                 <button id="logoutBtn" type="button"><i class="ph ph-sign-out"></i></button>
             </div> -->
 
 
             <ul>
                 <li><a id="openSettingsBtn"><i class="ph ph-user"></i> <span>Account</span></a></li>
-                <li><a href="#home"><i class="ph ph-chat"></i> <span> Send Feedback</span></a></li>
+                <li><a href="#contact"><i class="ph ph-chat"></i> <span> Send Feedback</span></a></li>
                 <li><a id="logoutBtn"><i class="ph ph-sign-out"></i> <span>Log out</span></a></li>
 
                 <!-- <button id="openSettingsBtn" type="button"><i class="ph ph-gear-six"></i></button> -->
-
             </ul>
 
 
         </div>
     </nav>
 
-    <!-- /////////////// LOGIN/SIGNUP SECTION /////////////// -->
+    <!-- ============================================================= -->
+    <!-- LOGIN/SIGNUP SECTION (#authentication) -->
+    <!-- ============================================================= -->
 
-    <section id="authSection">
+    <section id="authentication">
 
         <!-- ///// LOGIN ///// -->
         <div class="logIn auth-panel">
@@ -153,18 +156,13 @@
         </div>
     </section>
 
-    <!-- /////////////// DASHBOARD SECTION /////////////// -->
+    <!-- ============================================================= -->
+    <!-- DASHBOARD SECTION (#dashboard) -->
+    <!-- ============================================================= -->
 
-    <section id="dashboardSection" hidden>
-        <!-- <h1 class="title">Profile</h1> -->
-        '
+    <section id="dashboard" hidden>
 
         <!-- /////////////// Account Settings /////////////// -->
-
-
-
-        </div>
-
         <form id="settingsForm" class="settings-panel" hidden>
 
             <div class="card">
@@ -189,8 +187,12 @@
                 <p id="settingsStatus" role="status"></p>
             </div>
         </form>
+    </section>
 
+    <section id="Contact" hidden>
+    </section>
 
+    <section id="newSection" hidden>
     </section>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
