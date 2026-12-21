@@ -96,7 +96,7 @@
 
             </ul>
 
-            
+
         </div>
     </nav>
 
@@ -157,20 +157,19 @@
 
     <section id="dashboardSection" hidden>
         <!-- <h1 class="title">Profile</h1> -->
+        '
 
-        <div class="ProfileCard">
+        <!-- /////////////// Account Settings /////////////// -->
 
 
 
-            <!-- /////////////// Profile Settings /////////////// -->
+        </div>
 
-            <form id="settingsForm" class="settings-panel" hidden>
+        <form id="settingsForm" class="settings-panel" hidden>
 
-                <div>
-                    <button id="cancelSettingsBtn" class="settingOption-back" type="button"><i
-                            class="ph ph-arrow-left"></i></button>
-                    <h3>Account Settings</h3>
-                </div>
+            <div class="card">
+                <button id="cancelSettingsBtn" class="settingOption-back" type="button"><i
+                        class="ph ph-arrow-left"></i>Account Settings</button>
 
                 <label for="editFullName">Full Name</label>
                 <input id="editFullName" type="text" required>
@@ -188,8 +187,10 @@
                 <button id="saveSettingsBtn" class="saveBtn" type="submit">Save Changes</button>
 
                 <p id="settingsStatus" role="status"></p>
-            </form>
-        </div>
+            </div>
+        </form>
+
+
     </section>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

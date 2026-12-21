@@ -11,8 +11,7 @@ html {
 }
 
 body {
-    /* background-color: none; */
-    background: linear-gradient(135deg, #22280a 0%, #515127 100%);
+    background-color: #151515;
     /* background: linear-gradient(45deg, #eab76a, #fde2ba); */
 
 
@@ -251,16 +250,18 @@ nav ul,
     list-style: none;
     margin: 0;
     padding: 0;
-    transform: translateY(1.6px);
+
+
 }
 
 /* Keep desktop list layout horizontal */
 nav ul {
     display: flex;
     gap: 35px;
+    transform: translateY(1.6px);
 
-    li a{
-        padding-bottom: 6px; 
+    li a {
+        padding-bottom: 6px;
     }
 }
 
@@ -273,17 +274,19 @@ nav ul {
     padding-top: 16px;
     width: 100%;
 
+
     li a {
         cursor: pointer;
         width: 100%;
-        padding-bottom: 12px;
+        padding-bottom: 11px;
+
     }
 
     li i {
-        /* background-color: grey; */
         padding: 0.08rem;
         display: inline-block;
         transform: scale(1.4) translateY(0.4px);
+        margin-right: 6px;
     }
 }
 
@@ -560,10 +563,9 @@ nav a {
     right: 0;
     margin: 0;
     padding: 16px 16px;
-    /* gap: 16px; */
 
     border-radius: 35px 10px 10px 10px;
-    border: 1px solid rgba(33, 34, 34, 0.855);
+    border: 1px solid rgb(83, 89, 62);
     z-index: 104;
 
     background-color: rgb(33, 34, 34);
@@ -658,6 +660,7 @@ nav a {
         margin: 16px 0;
         color: beige;
         font-family: lexend;
+        position: relative;
 
         /* background-color: rgb(87, 13, 25); */
 
@@ -673,6 +676,15 @@ nav a {
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+        }
+
+        p {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            font-family: geistmono;
+            font-size: 0.8rem;
+            opacity: 0.4;
         }
     }
 }
@@ -756,121 +768,127 @@ nav a {
 
 
 /* /////////////////////////////////////////////////
-/////////////////    PROFILE    ///////////////////
+/////////////    ACCOUNT SETTINGS    ///////////////
 //////////////////////////////////////////////// */
 
-.ProfileCard {
-    border: 1px solid #151515;
-    border-radius: 20px;
-    padding: 0.6rem;
-    /* background-color: #e8e4d6; */
-    width: 100%;
-    max-width: 360px;
-    position: relative;
-    max-height: max-content;
 
 
-}
-
-/* /////////////////////////////////////////////////
-////////////////    SETTINGS    //////////////////
-//////////////////////////////////////////////// */
 
 .settings-panel {
     display: flex;
-    flex-direction: column;
+    justify-content: center;
+    align-items: top;
     padding: 10px;
     border: 1px dotted #151515;
-    border-radius: 10px;
     gap: 4px;
 
-    h2 {
-        margin: 0;
-        color: rgb(49, 49, 0);
-        font-family: Amarante;
-    }
+    background: linear-gradient(135deg, #22280a 0%, #515127 100%);
 
-    /* Back BTN */
-    div {
-        display: flex;
-        align-items: center;
+    padding-top: 120px;
+    /* background-color: #e8e4d6; */
+    width: 100%;
+    height: 100vh;
+    position: fixed;
+    inset: 0;
+
+    .card {
+        width: 365px;
+        height: max-content;
+        padding: 30px;
         gap: 6px;
-        margin-bottom: 12px;
+        border-radius: 12px;
+        border: 1px solid #77734e;
+        background-color: #e8e4d6;
 
-        h3 {
-            display: inline-block;
-            font-family: amarante;
-            padding: 0;
-            height: max-content;
-        }
+        display: flex;
+        flex-direction: column;
+        align-items: start;
 
+        /* Back BTN */
         .settingOption-back {
             background-color: inherit;
             border: none;
             padding: 6px;
 
+            margin-bottom: 16px;
+
             display: inline-block;
+
+            font-family: amarante;
+            font-size: 1.2rem;
+            font-weight: 600;
 
             i {
                 display: inline-block;
                 transform: scale(1.4) translateY(1px);
                 transition: transform 0.3s ease;
 
-                @media (hover: hover) and (pointer: fine) {
-                    &:hover {
-                        transform: scale(1.4) translateY(1px) translateX(-4px);
-                    }
+                margin-right: 15px;
+
+
+            }
+
+            @media (hover: hover) and (pointer: fine) {
+                &:hover i {
+                    transform: scale(1.4) translateY(1px) translateX(-4px);
                 }
             }
         }
-    }
 
-    label {
-        font-family: "Amarante";
-        font-size: 12px;
-    }
 
-    input,
-    textarea {
-        width: 100%;
-        padding: 10px 12px;
-        border: 1px solid #c9b99f;
-        border-radius: 6px;
-        box-sizing: border-box;
-        font-family: "Amarante";
-        margin-bottom: 6px;
-        background-color: #e8e4d6;
-        border-color: #676767;
-        caret-color: rgb(118, 101, 9);
-
-        &:focus {
-            outline: 2px solid rgb(118, 101, 9);
-            outline-offset: 2px;
+        label {
+            font-family: "Amarante";
+            font-size: 12px;
         }
 
-        &:is(:-webkit-autofill, :-webkit-autofill:hover, :-webkit-autofill:focus, :-webkit-autofill:active) {
-            -webkit-box-shadow: 0 0 0 1000px #e8e4d6 inset !important;
-            box-shadow: 0 0 0 1000px #e8e4d6 inset !important;
-            -webkit-text-fill-color: #2b261d !important;
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #c9b99f;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-family: "Amarante";
+            margin-bottom: 6px;
+            background-color: #e8e4d6;
+            border-color: #676767;
+            caret-color: rgb(118, 101, 9);
+
+            &:focus {
+                outline: 2px solid rgb(118, 101, 9);
+                outline-offset: 2px;
+            }
+
+            &:is(:-webkit-autofill, :-webkit-autofill:hover, :-webkit-autofill:focus, :-webkit-autofill:active) {
+                -webkit-box-shadow: 0 0 0 1000px #e8e4d6 inset !important;
+                box-shadow: 0 0 0 1000px #e8e4d6 inset !important;
+                -webkit-text-fill-color: #2b261d !important;
+            }
         }
-    }
 
-    .saveBtn {
-        margin-top: 6px;
-        padding: 10px 20px;
-        border-radius: 20px;
-        border: 1px solid #505a29;
-        width: max-content;
-        font-family: amarante;
-        background: linear-gradient(45deg, #242817, #6f6e40);
-        color: #ded9c7;
+        .saveBtn {
+            margin-top: 6px;
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: 1px solid #505a29;
+            width: max-content;
+            font-family: amarante;
+            background: linear-gradient(45deg, #242817, #6f6e40);
+            color: #ded9c7;
 
-        i {
-            display: inline-block;
-            transform: scale(1.2) translateY(0.7px) translateX(-4px);
+            i {
+                display: inline-block;
+                transform: scale(1.2) translateY(0.7px) translateX(-4px);
+            }
         }
     }
 }
+
+/* /////////////////////////////////////////////////
+////////////////    -    //////////////////
+//////////////////////////////////////////////// */
+
+
 
 
 
