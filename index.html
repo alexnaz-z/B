@@ -24,11 +24,11 @@
     <dialog id="logoutDialog">
         <div class="wrapper">
 
-            <p><i class="ph ph-seal-question"></i><br>Are you sure you want to Log Out?</p>
+            <p><i class="ph-thin ph-seal-question"></i><br>Are you sure you want to log out?</p>
 
-            <button onclick="logout()" id="logoutBtn">Yes, Log Out</button>
+            <button onclick="logout()" id="logoutBtn"><i class="ph ph-check"></i>Yes, log out</button>
 
-            <button onclick="showLogoutDialog(false)" type="button">Cancel</button>
+            <button onclick="showLogoutDialog(false)" type="button"><i class="ph ph-x"></i>No, go back</button>
         </div>
     </dialog>
 
@@ -58,10 +58,10 @@
             border: none;
 
             .wrapper {
-                padding: 26px;
+                padding: 22px;
                 background-color: rgb(33, 34, 34);
                 border-radius: 12px;
-                border: 1px solid rgb(114, 11, 11);
+                border: 1px solid rgb(69, 69, 69);
                 box-shadow: 0px 2px 10px #3c3c3ce0;
             }
 
@@ -71,12 +71,10 @@
                 -webkit-backdrop-filter: blur(6px);
             }
 
-
-
             p {
                 color: rgb(180, 161, 124);
                 font-family: geistmono;
-                font-size: 0.7rem;
+                font-size: 0.8rem;
                 text-align: center;
                 margin-bottom: 24px;
 
@@ -93,11 +91,27 @@
                 background-color: rgb(114, 11, 11);
                 font-family: lexend;
                 font-size: 0.7rem;
-                padding: 8px 16px;
-                width: 7rem;
+                padding-block: 10px;
+                width: 8rem;
                 border-radius: 6px;
                 border: 1px solid rgb(67, 5, 5);
                 color: wheat;
+                transition: transform 0.3s ease, filter 0.3s ease;
+
+                i {
+                    display: inline-block;
+                    transform: scale(1.2) translateY(0.8px);
+                    margin-right: 8px;
+
+                }
+
+                @media (hover: hover) and (pointer: fine) {
+                    &:hover {
+                        transform: translateY(-5px);
+                        filter: brightness(1.6);
+                    }
+                }
+
             }
 
             button:nth-of-type(2) {
@@ -176,13 +190,18 @@
                 <button id="logoutBtn" type="button"><i class="ph ph-sign-out"></i></button>
             </div> -->
 
+            <ul>
+                <li><a href="#dashboard"><i class="ph ph-house-simple"></i><span>Dashboard</span></a></li>
+                <li><a href="#dashboard"><i class="ph ph-calendar-blank"></i><span>Appointments</span></a></li>
+            </ul>
+
 
             <ul>
-                <li><a href="#dashboard"><i class="ph ph-browser"></i> <span>Dashboard</span></a></li>
-                <li><a href="#settings_account"><i class="ph ph-user"></i> <span>Account Settings</span></a></li>
-                <li><a href="#feedback"><i class="ph ph-chat"></i> <span> Send Feedback</span></a></li>
+
+                <li><a href="#settings_account"><i class="ph ph-user"></i><span>Account Settings</span></a></li>
+                <li><a href="#feedback"><i class="ph ph-chat"></i><span> Send Feedback</span></a></li>
                 <!-- <button onclick="showLogoutDialog(true)"><i class="ph ph-sign-out"></i> Log Out</button> -->
-                <li><a onclick="showLogoutDialog(true)"><i class="ph ph-sign-out"></i> <span>Log out</span></a></li>
+                <li><a onclick="showLogoutDialog(true)"><i class="ph ph-sign-out"></i><span>Log out</span></a></li>
 
 
 
@@ -202,7 +221,7 @@
 
         <!-- ///// LOGIN ///// -->
         <div class="logIn auth-panel">
-            <h1>Log In</h1>
+            <h1>WELCOME BACK</h1>
             <!-- input email -->
             <label for="loginEmail">Email</label>
             <input id="loginEmail" type="email" placeholder="you@example.com">
@@ -215,15 +234,15 @@
                 </button>
             </div>
             <!-- login btn -->
-            <button id="loginBtn" class="authBtn" type="button"><i class="ph ph-sign-in"></i>Log in</button>
+            <button id="loginBtn" class="authBtn" type="button"><i class="ph ph-sign-in"></i>LOG IN</button>
             <!-- show sign up btn -->
-            <button id="showSignupBtn" class="auth-switch" type="button">Don't have an account? <span>Sign
-                    Up</span></button>
+            <button id="showSignupBtn" class="auth-switch" type="button">Don't have an account?
+                <span>Sign up</span></button>
         </div>
 
         <!-- ///// SIGN UP ///// -->
         <div class="signUp auth-panel" hidden>
-            <h1>Sign Up</h1>
+            <h1>CREATE ACCOUNT</h1>
             <!-- input name -->
             <label for="signupName">Full Name</label>
             <input id="signupName" type="text" placeholder="Your full Name..." required>
@@ -242,7 +261,7 @@
                 </button>
             </div>
             <!-- sign up btn -->
-            <button id="signupBtn" class="authBtn" type="button"><i class="ph ph-sign-in"></i>Sign Up</button>
+            <button id="signupBtn" class="authBtn" type="button"><i class="ph ph-sign-in"></i>SIGN UP</button>
             <!-- show login btn -->
             <button id="showLoginBtn" class="auth-switch" type="button">Already have an account?
                 <span>Log in</span></button>
