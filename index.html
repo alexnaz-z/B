@@ -22,7 +22,7 @@
 
 
     <dialog id="logoutDialog">
-        <div class="wrapper">
+        <div class="logoutDialogWrapper">
 
             <p><i class="ph-thin ph-seal-question"></i><br>Are you sure you want to log out?</p>
 
@@ -34,15 +34,14 @@
 
     <script>
         const logoutDialog = document.getElementById("logoutDialog")
-        const wrapper = document.querySelector(".wrapper")
+        const wrapper = document.querySelector(".logoutDialogWrapper")
 
         const showLogoutDialog = (show) => show ? logoutDialog.showModal() : logoutDialog.close()
         logoutDialog.addEventListener("click", (e) => !wrapper.contains(e.target) && logoutDialog.close())
-
-
     </script>
 
     <style>
+        /* FOR ALL DIALOGS */
         dialog[open] {
             border-radius: 8px;
             display: flex;
@@ -56,20 +55,26 @@
             padding: 0;
             background: transparent;
             border: none;
+            cursor: pointer;
+            /* set cursor: default on all wrappers */
 
-            .wrapper {
-                padding: 22px;
-                background-color: rgb(33, 34, 34);
-                border-radius: 12px;
-                border: 1px solid rgb(69, 69, 69);
-                box-shadow: 0px 2px 10px #3c3c3ce0;
-            }
 
             &::backdrop {
                 background-color: rgba(0, 0, 0, 0.45);
                 backdrop-filter: blur(6px);
                 -webkit-backdrop-filter: blur(6px);
             }
+        }
+
+        /* LOGOUT DIALOG WRAPPER ( ONLY ) */
+        .logoutDialogWrapper,
+        .wrapperTest {
+            padding: 22px;
+            background-color: rgb(33, 34, 34);
+            border-radius: 12px;
+            border: 1px solid rgb(69, 69, 69);
+            box-shadow: 0px 2px 10px #3c3c3ce0;
+            cursor: default;
 
             p {
                 color: rgb(180, 161, 124);
@@ -97,6 +102,7 @@
                 border: 1px solid rgb(67, 5, 5);
                 color: wheat;
                 transition: transform 0.3s ease, filter 0.3s ease;
+                cursor: pointer;
 
                 i {
                     display: inline-block;
@@ -120,7 +126,18 @@
                 margin-left: 12px;
             }
         }
+
+        /* .wrapperTest {
+            padding: 20px;
+            background-color: orangered;
+        } */
     </style>
+
+
+
+
+
+
 
     <!-- ============================================================= -->
     <!-- NAVIGATION BAR -->
@@ -204,7 +221,40 @@
                 <li><a onclick="showLogoutDialog(true)"><i class="ph ph-sign-out"></i><span>Log out</span></a></li>
 
 
+                <button commandfor="dialog1" command="show-modal" class="cta" id="open-dialog">dialog1</button>
+                <button commandfor="dialog2" command="show-modal" class="cta" id="open-dialog">dialog2</button>
 
+                <dialog id="dialog1">
+                    <div class="wrapperTest">
+                        <button commandfor="dialog1" command="request-close" class="cta"
+                            id="open-dialog1">close1</button>
+                    </div>
+                </dialog>
+
+
+                <dialog id="dialog2">
+                    <div class="wrapperTest">
+                        <button commandfor="dialog2" command="request-close" class="cta"
+                            id="open-dialog2">close2</button>
+                    </div>
+                </dialog>
+
+
+                <script>
+                    // CLOSE ALL DIALOGS WITH .wrapperTest CLASS WHEN BACKDROP IS CLICKED
+                    const wrappers = document.querySelectorAll(".wrapperTest");
+
+                    wrappers.forEach((wrapper) => {
+                        const dialog = wrapper.closest("dialog");
+                        if (!dialog) return;
+
+                        dialog.addEventListener("click", (e) => {
+                            if (!wrapper.contains(e.target)) {
+                                dialog.close();
+                            }
+                        });
+                    });
+                </script>
 
                 <!-- <button id="openSettingsBtn" type="button"><i class="ph ph-gear-six"></i></button> -->
             </ul>
@@ -273,19 +323,21 @@
     <!-- ============================================================= -->
 
     <section id="dashboard" hidden>
-
-
+        <!-- CONTENT HERE -->
     </section>
+
 
     <!-- ============================================================= -->
     <!-- FEEDBACK SECTION -->
     <!-- ============================================================= -->
+
     <section id="feedback" hidden>
+        <!-- CONTENT HERE -->
     </section>
 
 
     <!-- ============================================================= -->
-    <!-- SETTINGS_ACCOUNT SECTION -->gyugghkhkgi
+    <!-- SETTINGS_ACCOUNT SECTION -->
     <!-- ============================================================= -->
     <section id="settings_account" hidden>
 
