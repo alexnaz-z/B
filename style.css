@@ -606,7 +606,8 @@ nav a {
     position-area: bottom;
     /* top: anchor(bottom); */
     right: anchor(right);
-    margin-top: 10px;
+    margin-top: 16px;
+    /* padding-bottom: 6px; */
 
     border-radius: 35px 10px 10px 10px;
     border: 1px solid rgb(83, 89, 62);
@@ -759,7 +760,7 @@ nav a {
             i {
                 padding: 0.08rem;
                 display: inline-block;
-                transform: scale(1.4) translateY(0.4px);
+                transform: scale(1.4) translateY(1px);
                 margin-right: 12px;
                 /* border: 1px solid pink; */
             }

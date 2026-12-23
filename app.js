@@ -489,7 +489,7 @@ async function checkSession() {
 checkSession()
 
 // ==========================================
-// 8. NAVBAR & MOBILE OVERLAY CONTROLS
+// 8. NAVBAR & BURGER MENU CONTROLS
 // ==========================================
 
 
