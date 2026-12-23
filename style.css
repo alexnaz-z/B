@@ -599,7 +599,6 @@ nav a {
 
 #burgerMenu {
     width: 240px;
-    display: flex;
     flex-direction: column;
 
     position: absolute;
@@ -621,6 +620,22 @@ nav a {
         transform 0.4s ease,
         overlay 0.4s ease allow-discrete,
         display 0.4s ease allow-discrete;
+
+    /* EFFECTS */
+    &:popover-open {
+        display: flex;
+        opacity: 1;
+        transform: none;
+
+        /* transform: translateX(20px); */
+    }
+
+    @starting-style {
+        &:popover-open {
+            opacity: 0;
+            transform: translateY(-12px) scale(0.95);
+        }
+    }
 
     /* PROFILE DETAILS */
     .dashboard-header {
@@ -769,20 +784,7 @@ nav a {
         }
     }
 
-    /* EFFECTS */
-    &:popover-open {
-        opacity: 1;
-        transform: none;
 
-        /* transform: translateX(20px); */
-    }
-
-    @starting-style {
-        &:popover-open {
-            opacity: 0;
-            transform: translateY(-12px) scale(0.95);
-        }
-    }
 }
 
 
