@@ -939,22 +939,13 @@ nav img,
 
 .burger,
 nav ul li a,
-.mobile-overlay ul li a,
+.burgerMenuLinks button,
+.burgerMenuLinks a,
 .authBtn,
 .auth-switch,
 .password-toggle,
 #saveSettingsBtn,
-#cancelSettingsBtn,
-
-
-
-.btn,
-.resume,
-#about .certificate-card,
-.postcard-form button,
-.toast-close,
-#dirMail,
-.linkedin-link {
+#cancelSettingsBtn {
     -webkit-tap-highlight-color: transparent;
 }
 
