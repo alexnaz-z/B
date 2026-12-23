@@ -508,29 +508,40 @@ wrappers.forEach((wrapper) => {
 });
 
 
-
 // BURGER BUTTON CLOSE/OPEN with BURGER MENU
-const burger = document.getElementById("menuTogglebg");
+const burger = document.getElementById("burger");
 const menu = document.getElementById("burgerMenu");
 
 function syncBurgerState(isOpen, { animateClose = false } = {}) {
-  burger.classList.toggle("active", isOpen);
-  burger.classList.toggle("closing", !isOpen && animateClose);
-  burger.setAttribute("aria-expanded", String(isOpen));
+    burger.classList.toggle("active", isOpen);
+    burger.classList.toggle("closing", !isOpen && animateClose);
+    burger.setAttribute("aria-expanded", String(isOpen));
 }
 
 menu.addEventListener("toggle", (event) => {
-  const isOpen = event.newState === "open";
-  const wasOpen = event.oldState === "open";
-  syncBurgerState(isOpen, { animateClose: !isOpen && wasOpen });
+    const isOpen = event.newState === "open";
+    const wasOpen = event.oldState === "open";
+    syncBurgerState(isOpen, { animateClose: !isOpen && wasOpen });
 });
 
 
 // Close #burgerMenu when any "a[href]" is clicked
 menu.addEventListener("click", (event) => {
-  const link = event.target.closest("a[href]");
-  if (!link) return;
+    const link = event.target.closest("a[href]");
+    if (!link) return;
 
-  // Let the browser navigate to #section, then close the popover
-  menu.hidePopover();
+    // Let the browser navigate to #section, then close the popover
+    menu.hidePopover();
 });
+
+
+// ACTIVE STATUS ON NAV LINKS
+const navItems = [...document.querySelectorAll(".burgerMenuLinks :is(a, button), nav ul li a")];
+
+function renderRoute() {
+    const activeHash = getAllowedHash();
+    Object.entries(ROUTE_SECTIONS).forEach(([h, el]) => el && (el.hidden = h !== activeHash));
+    navItems.forEach((el) => el.classList.toggle("active", el.getAttribute("href")?.toLowerCase() === activeHash));
+    activeHash === "#authentication" && resetAuthFormState();
+    activeHash === "#appointments" && populateSettingsForm();
+}

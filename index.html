@@ -19,20 +19,6 @@
 </head>
 
 <body>
-
-
-    <dialog id="logoutDialog">
-        <div class="logoutDialogWrapper dialogWrapper">
-
-            <p><i class="ph-thin ph-seal-question"></i><br>Are you sure you want to log out?</p>
-
-            <button onclick="logout()" id="logoutBtn"><i class="ph ph-check"></i>Yes, log out</button>
-
-            <button commandfor="logoutDialog" command="request-close" id="open-dialog">
-                <i class="ph ph-x"></i>No, go back</button>
-        </div>
-    </dialog>
-
     <style>
         /* FOR ALL DIALOGS */
         dialog[open] {
@@ -60,8 +46,7 @@
         }
 
         /* LOGOUT DIALOG WRAPPER ( ONLY ) */
-        .logoutDialogWrapper,
-        .dialogWrapper {
+        .logoutDialogWrapper {
             padding: 22px;
             background-color: rgb(33, 34, 34);
             border-radius: 12px;
@@ -119,13 +104,6 @@
                 margin-left: 12px;
             }
         }
-
-        /* .dialogWrapper {
-            padding: 20px;
-            background-color: orangered;
-        } */
-
-        
     </style>
 
 
@@ -135,20 +113,21 @@
     <!-- ============================================================= -->
 
     <nav>
+        <!-- ========== LOGO ========== -->
         <a href="#dashboard" class="logo-link">
             <h2 class="logo">SUPABASE<span>.</span></h2>
         </a>
 
+        <!-- ========== PRIMARY LINKS ========== -->
         <ul>
             <!-- <li><a href="#home" class="active">Home</a></li> -->
             <li><a href="#dashboard">01<span>Dashboard</span></a></li>
-            <li><a href="#settings_account">02<span>Account Settings</span></a></li>
-            <li><a href="#feedback">03<span>Send Feedback</span></a></li>
+            <li><a href="#appointments">02<span>Appointments</span></a></li>
         </ul>
 
         <!-- BURGER BUTTON -->
         <!-- ============================================================= -->
-        <button popovertarget="burgerMenu" class="burger" id="menuTogglebg">
+        <button popovertarget="burgerMenu" id="burger">
             <div class="bgLine">
                 <span class="line line1"></span>
                 <span class="line line2"></span>
@@ -165,7 +144,7 @@
         <!-- ============================================================= -->
         <div id="burgerMenu" popover>
 
-            <!-- profile header -->
+            <!-- ========== PROFILE HEADER ========== -->
             <div class="dashboard-header">
                 <div class="avatar-circle" aria-hidden="true">
                     <img id="avatarImg" alt="Profile avatar" hidden>
@@ -179,6 +158,7 @@
                 </div>
             </div>
 
+            <!-- ========== PROFILE META ========== -->
             <dl class="profile-meta">
                 <div>
                     <dt>Email</dt>
@@ -191,18 +171,33 @@
                 <p id="dashboardStatus" role="status"></p>
             </dl>
 
+            <!-- ========== PRIMARY LINKS ========== -->
             <div class="burgerMenuLinks">
                 <!-- <button popovertarget="burgerMenu" popovertargetaction="hide">close</button> -->
                 <a href="#dashboard"><i class="ph ph-house-simple"></i><span>Dashboard</span></a>
                 <a href="#appointments"><i class="ph ph-calendar-blank"></i><span>Appointments</span></a>
             </div>
 
+            <!-- ========== SYSTEM LINKS ========== -->
             <div class="burgerMenuLinks">
                 <a href="#settings_account"><i class="ph ph-user"></i><span>Account Settings</span></a>
-                <a href="#feedback"><i class="ph ph-chat"></i><span>Send Feedback</span></a>
-                <button commandfor="logoutDialog" command="show-modal" id="open-dialog">
-                    <i class="ph ph-sign-out"></i><span>Log out</span></button>
+                <a href="#feedback"><i class="ph ph-chat"></i></i><span>Send Feedback</span></a>
+                <button commandfor="logoutDialog" command="show-modal"><i class="ph ph-sign-out"></i>
+                    <span>Log out</span></button>
             </div>
+
+            <!-- ========== LOG OUT DIALOG ========== -->
+            <dialog id="logoutDialog">
+                <div class="logoutDialogWrapper dialogWrapper">
+
+                    <p><i class="ph-thin ph-seal-question"></i><br>Are you sure you want to log out?</p>
+
+                    <button onclick="logout()" id="logoutBtn"><i class="ph ph-check"></i>Yes, log out</button>
+
+                    <button commandfor="logoutDialog" command="request-close"><i class="ph ph-x"></i>No, go
+                        back</button>
+                </div>
+            </dialog>
         </div>
 
     </nav>
