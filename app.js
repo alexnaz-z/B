@@ -545,3 +545,12 @@ function renderRoute() {
     activeHash === "#authentication" && resetAuthFormState();
     activeHash === "#appointments" && populateSettingsForm();
 }
+
+
+// Set it without reloading
+const url = new URL(location);
+url.searchParams.set("section", "appointments");
+history.replaceState({}, "", url);
+
+// Read it on load
+const section = new URLSearchParams(location.search).get("section") || "dashboard";

@@ -221,25 +221,28 @@ nav {
 
 }
 
-@media (max-width: 600px) {
+/* @media (max-width: 600px) {
     nav {
         width: calc(100% - 28px);
     }
-}
-
+} */
 
 
 .logo {
+    text-decoration: none;
+
     font-size: 1.2rem;
     color: #fff;
     font-family: "Amarante";
     letter-spacing: 0.1em;
     line-height: 0;
+
+    span {
+        color: #8ea040;
+    }
+
 }
 
-.logo span {
-    color: #8ea040;
-}
 
 
 /* ========================================
@@ -247,7 +250,7 @@ nav {
 ======================================== */
 
 nav ul {
-    font-family: geistmono;
+    font-family: "geistmono", monospace;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -509,30 +512,18 @@ nav ul {
 @media (max-width: 600px) {
 
     nav {
-        /* flex-direction: column; */
         gap: 25px;
-        /* padding: 15px; */
+        width: calc(100% - 28px);
     }
 
     nav ul {
         display: none;
-        /* gap: 10px; */
     }
 
-    /* .mobile-overlay {
-        display: flex;
-    } */
-
     #burger {
-
         .bgLine {
             display: flex;
         }
-    }
-
-    .hero-container {
-        padding-inline: 0;
-        margin-inline: 20px;
     }
 }
 

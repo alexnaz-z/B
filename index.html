@@ -114,9 +114,7 @@
 
     <nav>
         <!-- ========== LOGO ========== -->
-        <a href="#dashboard" class="logo-link">
-            <h2 class="logo">SUPABASE<span>.</span></h2>
-        </a>
+        <a href="" class="logo">SUPABASE<span>.</span></a>
 
         <!-- ========== PRIMARY LINKS ========== -->
         <ul>
@@ -192,14 +190,14 @@
 
                     <p><i class="ph-thin ph-seal-question"></i><br>Are you sure you want to log out?</p>
 
-                    <button onclick="logout()" id="logoutBtn"><i class="ph ph-check"></i>Yes, log out</button>
+                    <button onclick="logout()" popovertarget="burgerMenu" popovertargetaction="hide" id="logoutBtn">
+                        <i class="ph ph-check"></i>Yes, log out</button>
 
-                    <button commandfor="logoutDialog" command="request-close"><i class="ph ph-x"></i>No, go
-                        back</button>
+                    <button commandfor="logoutDialog" command="request-close">
+                        <i class="ph ph-x"></i>No, go back</button>
                 </div>
             </dialog>
         </div>
-
     </nav>
 
     <!-- ============================================================= -->
