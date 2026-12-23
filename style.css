@@ -729,8 +729,6 @@ nav ul {
             }
         }
     }
-
-
 }
 
 
@@ -853,47 +851,6 @@ nav ul {
     }
 }
 
-/* /////////////////////////////////////////////////
-////////////////    -    //////////////////
-//////////////////////////////////////////////// */
-
-
-
-
-
-[hidden] {
-    display: none !important;
-}
-
-
-
-img {
-    -webkit-user-select: none;
-    user-select: none;
-
-    -webkit-touch-callout: none;
-
-    -webkit-user-drag: none;
-
-    pointer-events: auto;
-}
-
-/* remove blue transparent block on clickables for mobile*/
-.logo-link,
-#burger,
-nav ul li a,
-.burgerMenuLinks button,
-.burgerMenuLinks a,
-.dialogWrapper button,
-.authBtn,
-.auth-switch,
-.password-toggle,
-#saveSettingsBtn,
-#cancelSettingsBtn {
-    -webkit-tap-highlight-color: transparent;
-}
-
-
 
 /* /////////////////////////////////////////////////
 /////////////    FEDBACK SECTION    ///////////////
@@ -914,6 +871,7 @@ nav ul li a,
 /* /////////////////////////////////////////////////
 ///////////    APPOINTMENTS SECTION    /////////////
 //////////////////////////////////////////////// */
+
 #appointments {
     position: fixed;
     inset: 0;
@@ -924,4 +882,84 @@ nav ul li a,
     padding: 90px 16px 24px;
     background: radial-gradient(circle at 50% 50%, #3a431b, #11b6c8);
     overflow-y: auto;
+}
+
+
+
+
+/* /////////////////////////////////////////////////
+////////////////////////////////////////////////////
+/////////////    FOR ALL ELEMENTS    ///////////////
+////////////////////////////////////////////////////
+//////////////////////////////////////////////// */
+
+
+[hidden] {
+    display: none !important;
+}
+
+
+
+img {
+    -webkit-user-select: none;
+    user-select: none;
+
+    -webkit-touch-callout: none;
+
+    -webkit-user-drag: none;
+
+    pointer-events: auto;
+}
+
+/* ==================================================================================
+   remove blue transparent block on clickables for mobile
+================================================================================== */
+
+/*  */
+.logo-link,
+#burger,
+nav ul li a,
+.burgerMenuLinks button,
+.burgerMenuLinks a,
+.dialogWrapper button,
+.authBtn,
+.auth-switch,
+.password-toggle,
+#saveSettingsBtn,
+#cancelSettingsBtn {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+
+/* ==================================================================================
+   ALL DIALOGS
+   - apply styles on a wrapper inside the dialog
+   - add "dialogWrapper" class on all dialog wrappers to apply the
+     JS effect that closes the dialog when backdrop is clicked
+================================================================================== */
+dialog[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 15px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+
+    &::backdrop {
+        background-color: rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+    }
+
+    &>.dialogWrapper {
+        cursor: default;
+    }
 }

@@ -20,30 +20,7 @@
 
 <body>
     <style>
-        /* FOR ALL DIALOGS */
-        dialog[open] {
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            height: 100%;
-            max-width: none;
-            max-height: none;
-            margin: 0;
-            padding: 0;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            /* set cursor: default on all wrappers */
-
-
-            &::backdrop {
-                background-color: rgba(0, 0, 0, 0.45);
-                backdrop-filter: blur(6px);
-                -webkit-backdrop-filter: blur(6px);
-            }
-        }
+        
 
         /* LOGOUT DIALOG WRAPPER ( ONLY ) */
         .logoutDialogWrapper {
@@ -52,7 +29,7 @@
             border-radius: 12px;
             border: 1px solid rgb(69, 69, 69);
             box-shadow: 0px 2px 10px #3c3c3ce0;
-            cursor: default;
+            /* cursor: default; */
 
             p {
                 color: rgb(180, 161, 124);
@@ -63,10 +40,9 @@
 
                 i {
                     font-size: 4rem;
-                    padding-bottom: 16px;
+                    padding-bottom: 20px;
                     text-align: center;
                     display: inline-block;
-                    /* transform: translateY(-6px); */
                 }
             }
 
@@ -81,6 +57,7 @@
                 color: wheat;
                 transition: transform 0.3s ease, filter 0.3s ease;
                 cursor: pointer;
+                line-height: 0;
 
                 i {
                     display: inline-block;
@@ -100,7 +77,7 @@
 
             button:nth-of-type(2) {
                 background-color: transparent;
-                border: 1px solid wheat;
+                border: 1px solid rgb(180, 161, 124);
                 margin-left: 12px;
             }
         }
@@ -188,7 +165,7 @@
             <dialog id="logoutDialog">
                 <div class="logoutDialogWrapper dialogWrapper">
 
-                    <p><i class="ph-thin ph-seal-question"></i><br>Are you sure you want to log out?</p>
+                    <p><i class="ph-thin ph-sign-out"></i><br>Are you sure you want to log out?</p>
 
                     <button onclick="logout()" popovertarget="burgerMenu" popovertargetaction="hide" id="logoutBtn">
                         <i class="ph ph-check"></i>Yes, log out</button>
