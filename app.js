@@ -12,6 +12,7 @@ const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey)
 // Top-level route sections (paired with [hidden] { display: none !important; } in CSS)
 const authSection = document.getElementById("authentication")
 const dashboardSection = document.getElementById("dashboard")
+const appointmentsSection = document.getElementById("appointments")
 const feedbackSection = document.getElementById("feedback")
 const settings_accountSection = document.getElementById("settings_account")
 
@@ -59,6 +60,7 @@ const avatarTargets = [
 const ROUTE_SECTIONS = {
     "#authentication": authSection,
     "#dashboard": dashboardSection,
+    "#appointments": appointmentsSection,
     "#feedback": feedbackSection,
     "#settings_account": settings_accountSection
 }
@@ -489,69 +491,46 @@ checkSession()
 // ==========================================
 // 8. NAVBAR & MOBILE OVERLAY CONTROLS
 // ==========================================
-const menuToggle = document.getElementById("menuToggle")
 
-if (menuToggle) {
-    menuToggle.addEventListener("click", () => {
-        menuToggle.classList.toggle("active")
 
-        const isOpen = menuToggle.classList.contains("active")
-        menuToggle.setAttribute("aria-expanded", isOpen)
-        menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu")
-    })
+// CLOSE ALL DIALOG WRAPPERS WITH .dialogWrapper CLASS WHEN BACKDROP IS CLICKED
+const wrappers = document.querySelectorAll(".dialogWrapper");
+
+wrappers.forEach((wrapper) => {
+    const dialog = wrapper.closest("dialog");
+    if (!dialog) return;
+
+    dialog.addEventListener("click", (e) => {
+        if (!wrapper.contains(e.target)) {
+            dialog.close();
+        }
+    });
+});
+
+
+
+// BURGER BUTTON CLOSE/OPEN with BURGER MENU
+const burger = document.getElementById("menuTogglebg");
+const menu = document.getElementById("burgerMenu");
+
+function syncBurgerState(isOpen, { animateClose = false } = {}) {
+  burger.classList.toggle("active", isOpen);
+  burger.classList.toggle("closing", !isOpen && animateClose);
+  burger.setAttribute("aria-expanded", String(isOpen));
 }
 
-const menuTogglebg = document.getElementById("menuTogglebg")
-const mobileOverlay = document.getElementById("mobileOverlay")
+menu.addEventListener("toggle", (event) => {
+  const isOpen = event.newState === "open";
+  const wasOpen = event.oldState === "open";
+  syncBurgerState(isOpen, { animateClose: !isOpen && wasOpen });
+});
 
-let isAnimating = false
 
-function closeMobileMenu() {
-    if (!menuTogglebg.classList.contains("active")) return
+// Close #burgerMenu when any "a[href]" is clicked
+menu.addEventListener("click", (event) => {
+  const link = event.target.closest("a[href]");
+  if (!link) return;
 
-    menuTogglebg.classList.remove("active")
-    menuTogglebg.classList.add("closing")
-
-    mobileOverlay.classList.remove("active")
-
-    menuTogglebg.setAttribute("aria-expanded", "false")
-    menuTogglebg.setAttribute("aria-label", "Open menu")
-
-    isAnimating = true
-
-    setTimeout(() => {
-        menuTogglebg.classList.remove("closing")
-        isAnimating = false
-    }, 160)
-}
-
-menuTogglebg.addEventListener("click", () => {
-    if (isAnimating) return
-
-    isAnimating = true
-
-    const isOpening = !menuTogglebg.classList.contains("active")
-
-    if (isOpening) {
-        menuTogglebg.classList.add("active")
-        mobileOverlay.classList.add("active")
-
-        menuTogglebg.setAttribute("aria-expanded", "true")
-        menuTogglebg.setAttribute("aria-label", "Close menu")
-    } else {
-        closeMobileMenu()
-        return
-    }
-
-    setTimeout(() => {
-        isAnimating = false
-    }, 160)
-})
-
-const mobileLinks = mobileOverlay.querySelectorAll("ul a")
-
-mobileLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-        closeMobileMenu()
-    })
-})
+  // Let the browser navigate to #section, then close the popover
+  menu.hidePopover();
+});
