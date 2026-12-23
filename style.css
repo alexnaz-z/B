@@ -1,331 +1,979 @@
-<!DOCTYPE html>
-<html lang="en">
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="fonts.css">
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 40px;
+    overflow-x: hidden;
+}
 
-    <!-- https://fontawesome.com/ -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <!-- https://remixicon.com/ -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.9.1/remixicon.css" />
-    <!-- https://phosphoricons.com/ -->
-    <script src="https://unpkg.com/@phosphor-icons/web@2.1.2"></script>
-    <!-- https://icons.getbootstrap.com/ -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
-</head>
-
-<body>
+body {
+    background-color: #151515;
+    /* background: linear-gradient(45deg, #eab76a, #fde2ba); */
 
 
-    <dialog id="logoutDialog">
-        <div class="logoutDialogWrapper dialogWrapper">
+}
 
-            <p><i class="ph-thin ph-seal-question"></i><br>Are you sure you want to log out?</p>
+/* /////////////////////////////////////////////////
+//////////////////    LOGIN    ////////////////////
+//////////////////////////////////////////////// */
 
-            <button onclick="logout()" id="logoutBtn"><i class="ph ph-check"></i>Yes, log out</button>
+#authentication {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-inline: 15px;
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    background: radial-gradient(circle at 50% 50%, #733423, #4b1903);
+}
 
-            <button commandfor="logoutDialog" command="request-close" id="open-dialog">
-                <i class="ph ph-x"></i>No, go back</button>
-        </div>
-    </dialog>
+.auth-panel {
+    opacity: 1;
+    transition: opacity 0.25s ease;
 
-    <style>
-        /* FOR ALL DIALOGS */
-        dialog[open] {
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+    &.is-fading {
+        opacity: 0;
+    }
+}
+
+
+
+.logIn,
+.signUp {
+    display: flex;
+    flex-direction: column;
+    width: 450px;
+    max-width: 100%;
+    gap: 4px;
+
+    padding: 50px 30px;
+    background-color: #e8e4d6;
+    border-radius: 20px;
+
+    border: 3px inset #b87333;
+    box-shadow: 0px 0px 15px #b87333, 0px 0px 15px #b87333 inset;
+
+    h1 {
+        margin-bottom: 16px;
+        color: rgb(49, 49, 0);
+        font-family: Amarante;
+        text-align: center;
+    }
+
+    label {
+        font-family: "Lexend";
+        font-size: 12px;
+    }
+
+    input,
+    textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #c9b99f;
+        border-radius: 6px;
+        box-sizing: border-box;
+        font-family: "Lexend";
+        margin-bottom: 6px;
+        background-color: #e8e4d6;
+        border-color: #676767;
+        caret-color: rgb(118, 101, 9);
+
+        &:focus {
+            outline: 2px solid rgb(118, 101, 9);
+            outline-offset: 2px;
+        }
+
+        &:is(:-webkit-autofill, :-webkit-autofill:hover, :-webkit-autofill:focus, :-webkit-autofill:active) {
+            -webkit-box-shadow: 0 0 0 1000px #e8e4d6 inset !important;
+            box-shadow: 0 0 0 1000px #e8e4d6 inset !important;
+            -webkit-text-fill-color: #2b261d !important;
+        }
+    }
+
+    .password-field {
+        position: relative;
+        display: flex;
+        align-items: center;
+        margin-bottom: 6px;
+
+        input {
+            margin-bottom: 0;
+            padding-right: 42px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            margin-top: 0;
+            padding: 6px;
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            background: none;
+            border: none;
+            border-radius: 6px;
+            color: #4a4528;
+            cursor: pointer;
+
+            i {
+                transform: none;
+                font-size: 1.15rem;
+                line-height: 1;
+            }
+
+            @media (hover: hover) and (pointer: fine) {
+                &:hover {
+                    color: #242817;
+                    background-color: rgba(36, 40, 23, 0.08);
+                }
+            }
+        }
+    }
+
+    /* AUTH SWITCH */
+    .authBtn {
+        margin-top: 12px;
+        padding: 12px 20px;
+        font-family: amarante;
+        font-size: 0.9rem;
+        background: linear-gradient(45deg, #242817, #6f6e40);
+        border-radius: 50px;
+        border: 1px solid #505a29;
+        color: #ded9c7;
+        cursor: pointer;
+
+        i {
+            display: inline-block;
+            transform: scale(1.2) translateY(0.7px) translateX(-8px);
+        }
+    }
+
+    /* Switch between Login and Sign Up */
+    .auth-switch {
+        margin-top: 6px;
+        background: transparent;
+        border: none;
+        border-radius: 6px;
+        color: #3a431bc2;
+        font-family: lexend;
+        padding: 6px;
+
+        span {
+            color: #3a431b;
+            font-family: amarante;
+            font-weight: 600;
+        }
+    }
+}
+
+.Card {
+    border: 1px solid #151515;
+    border-radius: 20px;
+    padding: 20px;
+    background-color: #e8e4d6;
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+    height: max-content;
+}
+
+.title {
+    font-family: Amarante;
+}
+
+
+
+/* /////////////////////////////////////////////////
+/////////////////    NAV BAR    ///////////////////
+//////////////////////////////////////////////// */
+
+nav {
+    position: fixed;
+    top: 10px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: calc(100% - 60px);
+    max-width: 1280px;
+    z-index: 1000;
+    height: 60px;
+    background-color: rgba(33, 34, 34, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 15px;
+    border: 1px inset #474747;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 20px;
+
+    anchor-name: --burgerBtn;
+
+
+}
+
+@media (max-width: 600px) {
+    nav {
+        width: calc(100% - 28px);
+    }
+}
+
+nav img {
+    height: 40%;
+    width: auto;
+}
+
+.logo {
+    font-size: 1.2rem;
+    color: #fff;
+    font-family: "Amarante";
+    letter-spacing: 0.1em;
+    line-height: 0;
+}
+
+.logo span {
+    color: #8ea040;
+}
+
+
+/* ========================================
+   NAV - LINKS
+======================================== */
+
+nav ul,
+.mobile-overlay ul {
+    font-family: geistmono;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+
+}
+
+/* Keep desktop list layout horizontal */
+nav ul {
+    display: flex;
+    gap: 35px;
+    transform: translateY(1.6px);
+
+    li a {
+        padding-bottom: 6px;
+    }
+}
+
+/* Keep mobile overlay list vertical */
+.mobile-overlay ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    border-top: 2px dotted rgb(55, 55, 55);
+    padding-top: 16px;
+    padding-bottom: 7px;
+    width: 100%;
+
+    /* border: 1px solid cyan; */
+
+
+    li a {
+        cursor: pointer;
+        width: 100%;
+        padding-bottom: 11px;
+
+        /* border: 1px solid yellow; */
+
+    }
+
+    li i {
+        padding: 0.08rem;
+        display: inline-block;
+        transform: scale(1.4) translateY(0px);
+        margin-right: 12px;
+
+        /* border: 1px solid pink; */
+    }
+}
+
+nav a {
+    text-decoration: none;
+}
+
+/* Shared base & span styles for both navbars */
+:is(nav, .mobile-overlay) ul li a {
+    color: #777777;
+    font-size: 0.75rem;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    padding-inline: 2px;
+
+    position: relative;
+    display: inline-block;
+    /* padding-bottom: 10px;  -distance between link and underline- */
+
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 1px;
+        background-color: #505a29;
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform 0.3s ease;
+    }
+
+    span {
+        color: #777777;
+        display: inline-block;
+        transition: transform 0.3s ease, color 0.3s ease;
+        text-decoration: none;
+        margin-left: 0.4rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* Shared active state */
+:is(nav, .mobile-overlay) ul li a.active {
+    color: #ee6631;
+
+    &::after {
+        transform: scaleX(1);
+    }
+
+    span {
+        color: #ffffff;
+    }
+}
+
+/* Shared hover state (fine pointers / desktop) */
+@media (hover: hover) and (pointer: fine) {
+    :is(nav, .mobile-overlay) ul li a:hover {
+
+        &::after {
+            transform: scaleX(1);
+        }
+
+        span {
+            color: white;
+        }
+    }
+}
+
+/* Shared press/active state */
+:is(nav, .mobile-overlay) ul li a:active {
+    span {
+        transform: scale(0.95);
+        color: #a1a1a1;
+    }
+}
+
+
+
+/* ========================================
+   NAV - BURGER BTN
+======================================== */
+
+.burger {
+    display: flex;
+    align-items: center;
+    z-index: 150;
+    cursor: pointer;
+    gap: 10px;
+    background-color: transparent;
+    border: none;
+
+    /* transform: translateX(-20px); */
+    padding: 10px 20px;
+
+    .bgLine {
+        /* width: 26px; */
+        width: 26px;
+        height: 24px;
+        position: relative;
+        display: none;
+
+        /* background-color: #4e0505; */
+
+    }
+
+    .nav-avatar {
+        position: relative;
+        width: 2.2rem;
+        height: 2.2rem;
+        border-radius: 50%;
+        overflow: hidden;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        background: #b4a99a;
+
+        #navAvatarImg {
             width: 100%;
             height: 100%;
-            max-width: none;
-            max-height: none;
-            margin: 0;
-            padding: 0;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            /* set cursor: default on all wrappers */
+            object-fit: cover;
+        }
+
+        #navAvatarFallback {
+            font-family: Amarante;
+            font-size: 0.8rem;
+            color: #2b211b93;
+        }
+    }
+}
+
+.line {
+    position: absolute;
+    left: 0;
+    top: 11px;
+    /* Both lines share the exact center anchor */
+    width: 26px;
+    height: 1.8px;
+    background: #fff;
+    will-change: transform;
+    /* Keeps both lines on the GPU layer at rest */
+}
+
+.line1 {
+    transform: translateY(-4px);
+    /* Equivalent to top: 7px */
+}
+
+.line2 {
+    transform: translateY(4px);
+    /* Equivalent to top: 15px */
+}
+
+/* OPEN */
+.burger.active .line1 {
+    animation:
+        mergeTop 0.1s ease forwards,
+        rotateTop 0.1s ease 0.1s forwards;
+}
+
+.burger.active .line2 {
+    animation:
+        mergeBottom 0.1s ease forwards,
+        rotateBottom 0.1s ease 0.1s forwards;
+}
+
+@keyframes mergeTop {
+    from {
+        transform: translateY(-4px);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes mergeBottom {
+    from {
+        transform: translateY(4px);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes rotateTop {
+    from {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(0) rotate(45deg);
+    }
+}
+
+@keyframes rotateBottom {
+    from {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(0) rotate(-45deg);
+    }
+}
+
+/* CLOSE */
+.burger.closing .line1 {
+    animation:
+        resetRotateTop 0.1s ease forwards,
+        moveTopBack 0.1s ease 0.1s forwards;
+}
+
+.burger.closing .line2 {
+    animation:
+        resetRotateBottom 0.1s ease forwards,
+        moveBottomBack 0.1s ease 0.1s forwards;
+}
+
+@keyframes resetRotateTop {
+    from {
+        transform: translateY(0) rotate(45deg);
+    }
+
+    to {
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+@keyframes resetRotateBottom {
+    from {
+        transform: translateY(0) rotate(-45deg);
+    }
+
+    to {
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+@keyframes moveTopBack {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-4px);
+    }
+}
+
+@keyframes moveBottomBack {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(4px);
+    }
+}
 
 
-            &::backdrop {
-                background-color: rgba(0, 0, 0, 0.45);
-                backdrop-filter: blur(6px);
-                -webkit-backdrop-filter: blur(6px);
+
+
+
+@media (max-width: 600px) {
+
+    nav {
+        /* flex-direction: column; */
+        gap: 25px;
+        /* padding: 15px; */
+    }
+
+    nav ul {
+        display: none;
+        /* gap: 10px; */
+    }
+
+    /* .mobile-overlay {
+        display: flex;
+    } */
+
+    .burger {
+
+        .bgLine {
+            display: flex;
+        }
+    }
+
+    .hero-container {
+        padding-inline: 0;
+        margin-inline: 20px;
+    }
+}
+
+
+/* ========================================
+   NAV - BURGER MENU
+======================================== */
+
+#burgerMenu {
+    width: 240px;
+    flex-direction: column;
+
+    position: absolute;
+    position-anchor: burgerBtn;
+    position-area: bottom;
+    /* top: anchor(bottom); */
+    right: anchor(right);
+    margin-top: 10px;
+
+    border-radius: 35px 10px 10px 10px;
+    border: 1px solid rgb(83, 89, 62);
+    background-color: rgb(33, 34, 34);
+    box-shadow: 0px 2px 10px #3c3c3ce0;
+
+    opacity: 0;
+    transform: translateY(-12px) scale(0.95);
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s ease,
+        overlay 0.4s ease allow-discrete,
+        display 0.4s ease allow-discrete;
+
+    /* EFFECTS */
+    &:popover-open {
+        display: flex;
+        opacity: 1;
+        transform: none;
+
+        /* transform: translateX(20px); */
+    }
+
+    @starting-style {
+        &:popover-open {
+            opacity: 0;
+            transform: translateY(-12px) scale(0.95);
+        }
+    }
+
+    /* PROFILE DETAILS */
+    .dashboard-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 16px 0;
+
+        .avatar-circle {
+            position: relative;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            background: #b4a99a;
+            color: #2b211b;
+            font-weight: 700;
+
+            #avatarImg {
+                width: 100%;
+                height: 100%;
+                object-fit: fill;
+
+            }
+
+            #avatarFallback {
+                font-family: Amarante;
+                font-size: 1.3rem;
+                color: #2b211b93;
             }
         }
 
-        /* LOGOUT DIALOG WRAPPER ( ONLY ) */
-        .logoutDialogWrapper,
-        .dialogWrapper {
-            padding: 22px;
-            background-color: rgb(33, 34, 34);
-            border-radius: 12px;
-            border: 1px solid rgb(69, 69, 69);
-            box-shadow: 0px 2px 10px #3c3c3ce0;
-            cursor: default;
+        .dashboard-greeting {
+            display: flex;
+            flex-direction: column;
+            width: 9rem;
+            max-width: 100%;
 
-            p {
-                color: rgb(180, 161, 124);
-                font-family: geistmono;
-                font-size: 0.8rem;
-                text-align: center;
-                margin-bottom: 24px;
-
-                i {
-                    font-size: 4rem;
-                    padding-bottom: 16px;
-                    text-align: center;
-                    display: inline-block;
-                    /* transform: translateY(-6px); */
-                }
+            .profile-name {
+                font-size: 1rem;
+                line-height: 1.2;
+                font-family: amarante;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                color: #3a431b;
+                color: beige;
             }
 
-            button {
-                background-color: rgb(114, 11, 11);
+            #profileHandle {
+                margin-top: 2px;
+                color: inherit;
+                color: beige;
+                opacity: 0.6;
+                font-size: 0.9rem;
                 font-family: lexend;
-                font-size: 0.7rem;
-                padding-block: 10px;
-                width: 8rem;
-                border-radius: 6px;
-                border: 1px solid rgb(67, 5, 5);
-                color: wheat;
-                transition: transform 0.3s ease, filter 0.3s ease;
-                cursor: pointer;
+            }
+        }
+    }
 
-                i {
-                    display: inline-block;
-                    transform: scale(1.2) translateY(0.8px);
-                    margin-right: 8px;
+    /* PROFILE META - EXTRA DETAILS */
+    .profile-meta {
+        display: grid;
+        gap: 8px;
+        margin: 16px;
+        color: beige;
+        font-family: lexend;
+        position: relative;
 
-                }
+        dt {
+            font-size: 0.7rem;
+            opacity: 0.4;
+            font-weight: 400;
+        }
 
-                @media (hover: hover) and (pointer: fine) {
-                    &:hover {
-                        transform: translateY(-5px);
-                        filter: brightness(1.6);
+        dd {
+            font-size: 0.8rem;
+            opacity: 0.6;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        p {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            font-family: geistmono;
+            font-size: 0.8rem;
+            opacity: 0.4;
+        }
+    }
+
+    /* BURGER LINKS & BUTTONS */
+    .burgerMenuLinks {
+        border-top: 2px dotted rgb(55, 55, 55);
+
+        display: flex;
+        flex-direction: column;
+        padding: 6px;
+
+        button,
+        a {
+            font-family: geistmono;
+            font-size: 0.75rem;
+            margin: 0;
+            padding: 10px;
+            /* border: 1px solid green; */
+            border: none;
+            border-radius: 5px;
+            background-color: inherit;
+            text-align: start;
+            color: #777777;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+
+            i {
+                padding: 0.08rem;
+                display: inline-block;
+                transform: scale(1.4) translateY(0.4px);
+                margin-right: 12px;
+                /* border: 1px solid pink; */
+            }
+
+            span {
+                display: inline-block;
+                /* border: 1px solid pink; */
+                margin-left: 0.4rem;
+                font-size: 0.85rem;
+                transition: color 0.3s ease;
+            }
+
+            @media (hover: hover) and (pointer: fine) {
+                &:hover {
+                    background-color: rgb(47, 49, 49);
+
+                    span {
+                        color: white;
                     }
                 }
-
-            }
-
-            button:nth-of-type(2) {
-                background-color: transparent;
-                border: 1px solid wheat;
-                margin-left: 12px;
             }
         }
+    }
 
-        /* .dialogWrapper {
-            padding: 20px;
-            background-color: orangered;
-        } */
 
-        
-    </style>
+}
 
 
 
-    <!-- ============================================================= -->
-    <!-- NAVIGATION BAR -->
-    <!-- ============================================================= -->
 
-    <nav>
-        <a href="#dashboard" class="logo-link">
-            <h2 class="logo">SUPABASE<span>.</span></h2>
-        </a>
-
-        <ul>
-            <!-- <li><a href="#home" class="active">Home</a></li> -->
-            <li><a href="#dashboard">01<span>Dashboard</span></a></li>
-            <li><a href="#settings_account">02<span>Account Settings</span></a></li>
-            <li><a href="#feedback">03<span>Send Feedback</span></a></li>
-        </ul>
-
-        <!-- BURGER BUTTON -->
-        <!-- ============================================================= -->
-        <button popovertarget="burgerMenu" class="burger" id="menuTogglebg">
-            <div class="bgLine">
-                <span class="line line1"></span>
-                <span class="line line2"></span>
-            </div>
-
-            <div class="nav-avatar">
-                <img id="navAvatarImg" alt="Navbar avatar" hidden>
-                <span id="navAvatarFallback">?</span>
-            </div>
-        </button>
+/* /////////////////////////////////////////////////
+/////////////    ACCOUNT SETTINGS    ///////////////
+//////////////////////////////////////////////// */
 
 
-        <!-- BURGER MENU -->
-        <!-- ============================================================= -->
-        <div id="burgerMenu" popover>
+#settings_account {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: flex;
+    justify-content: center;
+    align-items: top;
+    padding: 90px 15px 24px;
+    /* background: linear-gradient(135deg, #22280a 0%, #515127 100%); */
+    background: radial-gradient(circle at 50% 50%, #3a431b, #c81170);
+    overflow-y: auto;
 
-            <!-- profile header -->
-            <div class="dashboard-header">
-                <div class="avatar-circle" aria-hidden="true">
-                    <img id="avatarImg" alt="Profile avatar" hidden>
-                    <span id="avatarFallback">?</span>
-                </div>
-
-                <div class="dashboard-greeting">
-                    <!-- <p class="welcome-label">Welcome back,</p> -->
-                    <h2 id="profileName" class="profile-name">Dashboard</h2>
-                    <p id="profileHandle"></p>
-                </div>
-            </div>
-
-            <dl class="profile-meta">
-                <div>
-                    <dt>Email</dt>
-                    <dd id="profileEmail"></dd>
-                </div>
-                <div>
-                    <dt>Role</dt>
-                    <dd id="profileRoleText"></dd>
-                </div>
-                <p id="dashboardStatus" role="status"></p>
-            </dl>
-
-            <div class="burgerMenuLinks">
-                <!-- <button popovertarget="burgerMenu" popovertargetaction="hide">close</button> -->
-                <a href="#dashboard"><i class="ph ph-house-simple"></i><span>Dashboard</span></a>
-                <a href="#appointments"><i class="ph ph-calendar-blank"></i><span>Appointments</span></a>
-            </div>
-
-            <div class="burgerMenuLinks">
-                <a href="#settings_account"><i class="ph ph-user"></i><span>Account Settings</span></a>
-                <a href="#feedback"><i class="ph ph-chat"></i><span>Send Feedback</span></a>
-                <button commandfor="logoutDialog" command="show-modal" id="open-dialog">
-                    <i class="ph ph-sign-out"></i><span>Log out</span></button>
-            </div>
-        </div>
-
-    </nav>
-
-    <!-- ============================================================= -->
-    <!-- LOGIN/SIGNUP SECTION (#authentication) -->
-    <!-- ============================================================= -->
-
-    <section id="authentication">
-
-        <!-- LOG IN -->
-        <!-- ============================================================= -->
-        <div class="logIn auth-panel">
-            <h1>WELCOME BACK</h1>
-            <!-- input email -->
-            <label for="loginEmail">Email</label>
-            <input id="loginEmail" type="email" placeholder="you@example.com">
-            <!-- input password -->
-            <label for="loginPassword">Password</label>
-            <div class="password-field">
-                <input id="loginPassword" type="password" placeholder="Your password...">
-                <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false"
-                    data-target="loginPassword"><i class="ph ph-eye-slash" aria-hidden="true"></i>
-                </button>
-            </div>
-            <!-- login btn -->
-            <button id="loginBtn" class="authBtn" type="button"><i class="ph ph-sign-in"></i>LOG IN</button>
-            <!-- show sign up btn -->
-            <button id="showSignupBtn" class="auth-switch" type="button">Don't have an account?
-                <span>Sign up</span></button>
-        </div>
-
-        <!-- SIGN UP -->
-        <!-- ============================================================= -->
-        <div class="signUp auth-panel" hidden>
-            <h1>CREATE ACCOUNT</h1>
-            <!-- input name -->
-            <label for="signupName">Full Name</label>
-            <input id="signupName" type="text" placeholder="Your full Name..." required>
-            <!-- input username -->
-            <label for="signupUsername">Username</label>
-            <input id="signupUsername" type="text" placeholder="Username" required>
-            <!-- input email -->
-            <label for="signupEmail">Email</label>
-            <input id="signupEmail" type="email" placeholder="you@example.com" required>
-            <!-- input password -->
-            <label for="signupPassword">Password</label>
-            <div class="password-field">
-                <input id="signupPassword" type="password" placeholder="Create a strong password..." required>
-                <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false"
-                    data-target="signupPassword"><i class="ph ph-eye-slash" aria-hidden="true"></i>
-                </button>
-            </div>
-            <!-- sign up btn -->
-            <button id="signupBtn" class="authBtn" type="button"><i class="ph ph-sign-in"></i>SIGN UP</button>
-            <!-- show login btn -->
-            <button id="showLoginBtn" class="auth-switch" type="button">Already have an account?
-                <span>Log in</span></button>
-        </div>
-    </section>
-
-    <!-- ============================================================= -->
-    <!-- DASHBOARD SECTION (#dashboard) -->
-    <!-- ============================================================= -->
-
-    <section id="dashboard" hidden>
-        <!-- CONTENT HERE -->
-    </section>
+    display: flex;
+    border: 1px dotted #151515;
+    gap: 4px;
 
 
-    <!-- ============================================================= -->
-    <!-- APPOINTMENTS SECTION (#appointments) -->
-    <!-- ============================================================= -->
+}
 
-    <section id="appointments" hidden>
-        <!-- CONTENT HERE -->
-    </section>
+.settings-panel {
+    width: 365px;
+    height: max-content;
+    padding: 30px;
+    gap: 6px;
+    border-radius: 12px;
+    border: 1px solid #77734e;
+    background-color: #e8e4d6;
 
-
-    <!-- ============================================================= -->
-    <!-- FEEDBACK SECTION -->
-    <!-- ============================================================= -->
-
-    <section id="feedback" hidden>
-        <!-- CONTENT HERE -->
-    </section>
+    display: flex;
+    flex-direction: column;
+    align-items: start;
 
 
-    <!-- ============================================================= -->
-    <!-- SETTINGS_ACCOUNT SECTION -->
-    <!-- ============================================================= -->
-    <section id="settings_account" hidden>
+    /* Back BTN */
+    .settingOption-back {
+        background-color: inherit;
+        border: none;
+        padding: 6px;
 
-        <!-- ACCOUNT SETTINGS -->
-        <!-- ============================================================= -->
-        <form id="settingsForm" class="settings-panel">
+        margin-bottom: 16px;
 
-            <button id="cancelSettingsBtn" class="settingOption-back" type="button"><i
-                    class="ph ph-arrow-left"></i>Account Settings</button>
+        display: inline-block;
 
-            <label for="editFullName">Full Name</label>
-            <input id="editFullName" type="text" required>
+        font-family: amarante;
+        font-size: 1.2rem;
+        font-weight: 600;
 
-            <label for="editUsername">Username</label>
-            <input id="editUsername" type="text" required>
+        i {
+            display: inline-block;
+            transform: scale(1.4) translateY(1px);
+            transition: transform 0.3s ease;
 
-            <label for="editAvatar">Profile Image</label>
-            <input id="editAvatar" type="file" accept="image/png,image/jpeg,image/webp,image/avif">
-
-            <label for="editPassword">New Password (optional)</label>
-            <input id="editPassword" type="password" minlength="6" placeholder="Leave blank to keep current password">
-
-            <button id="saveSettingsBtn" class="saveBtn" type="submit">Save Changes</button>
-
-            <p id="settingsStatus" role="status"></p>
-
-            </div>
-        </form>
-    </section>
+            margin-right: 15px;
 
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="app.js"></script>
-</body>
+        }
 
-</html>
+        @media (hover: hover) and (pointer: fine) {
+            &:hover i {
+                transform: scale(1.4) translateY(1px) translateX(-4px);
+            }
+        }
+    }
+
+
+    label {
+        font-family: "Amarante";
+        font-size: 12px;
+    }
+
+    input,
+    textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #c9b99f;
+        border-radius: 6px;
+        box-sizing: border-box;
+        font-family: "Amarante";
+        margin-bottom: 6px;
+        background-color: #e8e4d6;
+        border-color: #676767;
+        caret-color: rgb(118, 101, 9);
+
+        &:focus {
+            outline: 2px solid rgb(118, 101, 9);
+            outline-offset: 2px;
+        }
+
+        &:is(:-webkit-autofill, :-webkit-autofill:hover, :-webkit-autofill:focus, :-webkit-autofill:active) {
+            -webkit-box-shadow: 0 0 0 1000px #e8e4d6 inset !important;
+            box-shadow: 0 0 0 1000px #e8e4d6 inset !important;
+            -webkit-text-fill-color: #2b261d !important;
+        }
+    }
+
+    .saveBtn {
+        margin-top: 6px;
+        padding: 10px 20px;
+        border-radius: 20px;
+        border: 1px solid #505a29;
+        width: max-content;
+        font-family: amarante;
+        background: linear-gradient(45deg, #242817, #6f6e40);
+        color: #ded9c7;
+
+        i {
+            display: inline-block;
+            transform: scale(1.2) translateY(0.7px) translateX(-4px);
+        }
+    }
+}
+
+/* /////////////////////////////////////////////////
+////////////////    -    //////////////////
+//////////////////////////////////////////////// */
+
+
+
+
+
+[hidden] {
+    display: none !important;
+}
+
+
+
+img {
+    -webkit-user-select: none;
+    user-select: none;
+
+    -webkit-touch-callout: none;
+
+    -webkit-user-drag: none;
+
+    pointer-events: auto;
+}
+
+/* remove blue transparent block on clickables for mobile*/
+.logo-link,
+nav img,
+
+
+.burger,
+nav ul li a,
+.burgerMenuLinks button,
+.burgerMenuLinks a,
+.dialogWrapper button,
+.authBtn,
+.auth-switch,
+.password-toggle,
+#saveSettingsBtn,
+#cancelSettingsBtn {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+
+/* Full-screen Feedback route; [hidden] keeps it off-screen until #feedback is active */
+#feedback {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 90px 16px 24px;
+    background: radial-gradient(circle at 50% 50%, #3a431b, #c81111);
+    overflow-y: auto;
+}
+
+
+#appointments {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 90px 16px 24px;
+    background: radial-gradient(circle at 50% 50%, #3a431b, #11b6c8);
+    overflow-y: auto;
+}
