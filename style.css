@@ -103,8 +103,10 @@ body {
 
         input {
             margin-bottom: 0;
-            padding-right: 42px;
+            padding-inline: 42px;
         }
+
+
 
         .password-toggle {
             position: absolute;
@@ -122,7 +124,7 @@ body {
             border-radius: 6px;
             color: #4a4528;
             cursor: pointer;
-            transition: background-color 0.3s ease;
+            /* transition: color 0.3s ease, background-color 0.3s ease; */
 
             i {
                 transform: none;
@@ -133,15 +135,29 @@ body {
             @media (hover: hover) and (pointer: fine) {
                 &:hover {
                     color: #242817;
-                    background-color: rgba(36, 40, 23, 0.08);
+                    background-color: rgba(36, 40, 23, 0.127);
                 }
             }
 
             &:active {
                 color: #242817;
-                background-color: rgba(0, 0, 0, 0.08);
+                background-color: rgba(36, 40, 23, 0.127);
             }
         }
+    }
+
+    .authInputIcon {
+        position: absolute;
+        left: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        margin-top: 0;
+        padding: 6px;
+        width: 32px;
+        height: 32px;
+        display: grid;
+        place-items: center;
+        color: #4a4528;
     }
 
     /* AUTH SWITCH */
