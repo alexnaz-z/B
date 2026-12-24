@@ -67,21 +67,23 @@ body {
 
     label {
         font-family: "Lexend";
-        font-size: 12px;
+        font-size: 14px;
     }
 
     input,
     textarea {
         width: 100%;
-        padding: 10px 12px;
+        padding: 14px 12px;
         border: 1px solid #c9b99f;
-        border-radius: 6px;
+        border-radius: 16px;
+        corner-shape: squircle;
         box-sizing: border-box;
         font-family: "Lexend";
         margin-bottom: 6px;
         background-color: #e8e4d6;
         border-color: #676767;
         caret-color: rgb(118, 101, 9);
+        font-size: 1rem;
 
         &:focus {
             outline: 2px solid rgb(118, 101, 9);
@@ -103,32 +105,34 @@ body {
 
         input {
             margin-bottom: 0;
-            padding-inline: 42px;
+            padding-inline: 50px;
         }
 
 
 
         .password-toggle {
             position: absolute;
-            right: 8px;
+            right: 5px;
             top: 50%;
             transform: translateY(-50%);
             margin-top: 0;
             padding: 6px;
-            width: 32px;
-            height: 32px;
+            width: 40px;
+            height: 40px;
             display: grid;
             place-items: center;
             background: none;
             border: none;
-            border-radius: 6px;
+
+            border-radius: 12px;
+            corner-shape: squircle;
+
             color: #4a4528;
             cursor: pointer;
-            /* transition: color 0.3s ease, background-color 0.3s ease; */
 
             i {
                 transform: none;
-                font-size: 1.15rem;
+                font-size: 1.5rem;
                 line-height: 1;
             }
 
@@ -148,16 +152,17 @@ body {
 
     .authInputIcon {
         position: absolute;
-        left: 8px;
+        left: 5px;
         top: 50%;
         transform: translateY(-50%);
         margin-top: 0;
         padding: 6px;
-        width: 32px;
-        height: 32px;
+        width: 40px;
+        height: 40px;
         display: grid;
         place-items: center;
         color: #4a4528;
+        font-size: 1.3rem;
     }
 
     /* AUTH SWITCH */
@@ -190,8 +195,8 @@ body {
 
         span {
             color: #3a431b;
-            font-family: amarante;
-            font-weight: 600;
+            /* font-family: amarante; */
+            font-weight: 900;
         }
     }
 }
