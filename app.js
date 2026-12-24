@@ -545,3 +545,30 @@ function renderRoute() {
     activeHash === "#authentication" && resetAuthFormState();
     activeHash === "#appointments" && populateSettingsForm();
 }
+
+
+// animate page transition
+function renderRoute() {
+    const applyRoute = () => {
+        const activeHash = getAllowedHash();
+        Object.entries(ROUTE_SECTIONS).forEach(([h, el]) => {
+            if (el) el.hidden = h !== activeHash;
+        });
+        navItems.forEach((el) => {
+            el.classList.toggle("active", el.getAttribute("href")?.toLowerCase() === activeHash);
+        });
+        if (activeHash === "#authentication") resetAuthFormState();
+        if (activeHash === "#appointments") populateSettingsForm();
+    };
+
+    if (!document.startViewTransition) {
+        applyRoute();
+        return;
+    }
+
+    document.startViewTransition(applyRoute);
+}
+
+
+
+

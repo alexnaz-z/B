@@ -122,6 +122,7 @@ body {
             border-radius: 6px;
             color: #4a4528;
             cursor: pointer;
+            transition: background-color 0.3s ease;
 
             i {
                 transform: none;
@@ -134,6 +135,11 @@ body {
                     color: #242817;
                     background-color: rgba(36, 40, 23, 0.08);
                 }
+            }
+
+            &:active {
+                color: #242817;
+                background-color: rgba(0, 0, 0, 0.08);
             }
         }
     }
@@ -208,24 +214,17 @@ nav {
     background-color: rgba(33, 34, 34, 0.65);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    border-radius: 15px;
-    border: 1px inset #474747;
+    border-radius: 25px;
+    border: 1px solid #3c3c3c;
+    corner-shape: squircle;
 
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding-left: 20px;
-
     anchor-name: --burgerBtn;
-
-
 }
 
-/* @media (max-width: 600px) {
-    nav {
-        width: calc(100% - 28px);
-    }
-} */
 
 
 .logo {
@@ -853,7 +852,7 @@ nav ul {
 
 
 /* /////////////////////////////////////////////////
-/////////////    FEDBACK SECTION    ///////////////
+/////////////    FEEDBACK SECTION    ///////////////
 //////////////////////////////////////////////// */
 
 #feedback {
@@ -883,6 +882,34 @@ nav ul {
     background: radial-gradient(circle at 50% 50%, #3a431b, #11b6c8);
     overflow-y: auto;
 }
+
+
+
+/* /////////////////////////////////////////////////
+///////////    DASHBOARD SECTION    /////////////
+//////////////////////////////////////////////// */
+
+#dashboard {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: flex;
+    justify-content: center;
+    /* align-items: center; */
+    padding: 90px 16px 24px;
+    background: radial-gradient(circle at 50% 50%, #3a431b, #5d5305);
+    overflow-y: auto;
+
+    h1 {
+        color: #fdca94d4;
+        font-family: "Amarante";
+        font-size: clamp(3.3rem, 6.7vw, 6.6rem);
+        line-height: 1.1;
+        margin-bottom: 25px;
+    }
+}
+
+
 
 
 
@@ -962,4 +989,20 @@ dialog[open] {
     &>.dialogWrapper {
         cursor: default;
     }
+}
+
+
+
+
+#dashboard,
+#authentication,
+#appointments,
+#feedback,
+#settings_account {
+    view-transition-name: route-view;
+}
+
+/* Keep navbar and popover out of the section swap */
+nav {
+    view-transition-name: main-nav;
 }
