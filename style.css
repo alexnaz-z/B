@@ -25,11 +25,12 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding-inline: 15px;
+    padding-inline: 10px;
     position: fixed;
     inset: 0;
     margin: auto;
     background: radial-gradient(circle at 50% 50%, #733423, #4b1903);
+    background-color: #e8e4d6;
 }
 
 .auth-panel {
@@ -51,7 +52,7 @@ body {
     max-width: 100%;
     gap: 4px;
 
-    padding: 50px 30px;
+    padding: 30px 20px;
     background-color: #e8e4d6;
     border-radius: 20px;
 
