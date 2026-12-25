@@ -187,17 +187,25 @@
         <div class="logIn auth-panel">
             <h1>WELCOME BACK</h1>
             <!-- input email -->
-            <label for="loginEmail">Email</label>
-            <input id="loginEmail" type="email" placeholder="you@example.com">
+            <div class="authInput">
+                <i class="ph-bold ph-envelope-simple authIcon"></i>
+                <input id="loginEmail" type="email" placeholder="" required>
+                <label for="loginEmail">Email</label>
+            </div>
+
+            <!-- <label for="loginEmail">Email</label>
+            <input id="loginEmail" type="email" placeholder="you@example.com"> -->
+
             <!-- input password -->
-            <label for="loginPassword">Password</label>
-            <div class="password-field">
-                <i class="ph-bold ph-lock-simple authInputIcon"></i>
-                <input id="loginPassword" type="password" placeholder="Your password...">
+            <div class="authInput">
+                <i class="ph-bold ph-lock-simple authIcon"></i>
+                <input id="loginPassword" type="password" placeholder="" required>
+                <label for="loginPassword">Password</label>
                 <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false"
                     data-target="loginPassword"><i class="ph ph-eye-slash" aria-hidden="true"></i>
                 </button>
             </div>
+
             <!-- login btn -->
             <button id="loginBtn" class="authBtn" type="button"><i class="ph ph-sign-in"></i>LOG IN</button>
             <!-- show sign up btn -->
@@ -205,33 +213,179 @@
                 <span>Sign up</span></button>
         </div>
 
-        <!-- SIGN UP -->
-        <!-- ============================================================= -->
-        <div class="signUp auth-panel" hidden>
-            <h1>CREATE ACCOUNT</h1>
-            <!-- input name -->
-            <label for="signupName">Full Name</label>
-            <input id="signupName" type="text" placeholder="Your full Name..." required>
-            <!-- input username -->
-            <label for="signupUsername">Username</label>
-            <input id="signupUsername" type="text" placeholder="Username" required>
-            <!-- input email -->
-            <label for="signupEmail">Email</label>
-            <input id="signupEmail" type="email" placeholder="you@example.com" required>
-            <!-- input password -->
-            <label for="signupPassword">Password</label>
-            <div class="password-field">
-                <input id="signupPassword" type="password" placeholder="Create a strong password..." required>
-                <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false"
-                    data-target="signupPassword"><i class="ph ph-eye-slash" aria-hidden="true"></i>
-                </button>
+        <style>
+            .authInput {
+                position: relative;
+                /* width: 100%; */
+                height: 60px;
+                background-color: #242426;
+                border: 1px solid #525255;
+                border-radius: 25px;
+                corner-shape: squircle;
+                display: flex;
+                align-items: center;
+                justify-content: start;
+                transition: border-color 0.3s ease;
+                font-family: lexend;
+                overflow: hidden;
+
+                &:focus-within {
+                    border-color: #8e8e93;
+                }
+
+                .authIcon {
+                    color: #606060;
+                    /* background-color: #fff; */
+                    position: absolute;
+                    width: 45px;
+                    text-align: center;
+                    font-size: 1.2rem;
+                    transform: translateY(1px);
+                    pointer-events: none;
+                }
+
+                input {
+                    width: 100%;
+                    height: 100%;
+                    background: transparent;
+                    border: none;
+                    outline: none;
+                    color: #ffffff;
+                    font-size: 1rem;
+                    padding: 22px 16px 6px 45px;
+                    caret-color: rgb(118, 101, 9);
+
+                    /* Move label up (still inside the box) when focused OR when text is entered */
+                    &:focus+label,
+                    &:not(:placeholder-shown)+label,
+                    &:-webkit-autofill+label {
+                        top: 16px;
+                        font-size: 11px;
+                        color: olive;
+                        transform: translateY(-50%);
+                    }
+
+                    /* remove autofill style */
+                    &:-webkit-autofill,
+                    &:-webkit-autofill:hover,
+                    &:-webkit-autofill:focus,
+                    &:-webkit-autofill:active {
+                        -webkit-box-shadow: 0 0 0 1000px #242426 inset !important;
+                        -webkit-text-fill-color: #ffffff !important;
+                        caret-color: rgb(118, 101, 9);
+                        transition: background-color 5000s ease-in-out 0s;
+                    }
+                }
+
+                #loginPassword,
+                #signupPassword {
+                    padding: 22px 60px 6px 45px;
+                }
+
+                label {
+                    position: absolute;
+                    left: 45px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    color: #a1a1a1;
+                    font-size: 1rem;
+                    pointer-events: none;
+                    transition: all 0.3s ease;
+                    pointer-events: none;
+
+                }
+
+                .password-toggle {
+                    position: absolute;
+                    right: 7px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    margin-top: 0;
+                    padding: 6px;
+                    width: 45px;
+                    height: 45px;
+                    display: grid;
+                    place-items: center;
+                    background: none;
+                    border: none;
+
+                    border-radius: 16px;
+                    corner-shape: squircle;
+
+                    color: #a1a1a1;
+                    cursor: pointer;
+
+                    i {
+                        transform: none;
+                        font-size: 1.5rem;
+                        line-height: 1;
+                    }
+
+                    @media (hover: hover) and (pointer: fine) {
+                        &:hover {
+                            color: #a1a1a1;
+                            background-color: #525252;
+                        }
+                    }
+
+                    &:active {
+                        color: #a1a1a1;
+                        background-color: #525252;
+                    }
+                }
+            }
+        </style>
+        </head>
+
+        <body>
+
+
+
+            <!-- SIGN UP -->
+            <!-- ============================================================= -->
+            <div class="signUp auth-panel" hidden>
+                <h1>CREATE ACCOUNT</h1>
+                <!-- input name -->
+                <div class="authInput">
+                    <i class="ph-bold ph-user authIcon"></i>
+                    <input id="signupName" type="text" placeholder="" required>
+                    <label for="signupName">Full Name</label>
+                </div>
+
+                <!-- input username -->
+                <div class="authInput">
+                    <i class="ph-bold ph-at authIcon"></i>
+                    <input id="signupUsername" type="text" placeholder="" required>
+                    <label for="signupUsername">Username</label>
+                </div>
+
+                <!-- input email -->
+                <div class="authInput">
+                    <i class="ph-bold ph-envelope-simple authIcon"></i>
+                    <input id="signupEmail" type="email" placeholder="" required>
+                    <label for="signupEmail">Email</label>
+                </div>
+
+                <!-- input password -->
+                <div class="authInput">
+                    <i class="ph-bold ph-lock-simple authIcon"></i>
+                    <input id="signupPassword" type="password" placeholder="" required>
+                    <label for="signupPassword">Password</label>
+                    <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false"
+                        data-target="signupPassword"><i class="ph ph-eye-slash" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+
+                <!-- <div class="password-field">
+
+                </div> -->
+                <!-- sign up btn -->
+                <button id="signupBtn" class="authBtn" type="button"><i class="ph ph-sign-in"></i>SIGN UP</button>
+                <!-- show login btn -->
+                <button id="showLoginBtn" class="auth-switch" type="button">Already have an account?
+                    <span>Log in</span></button>
             </div>
-            <!-- sign up btn -->
-            <button id="signupBtn" class="authBtn" type="button"><i class="ph ph-sign-in"></i>SIGN UP</button>
-            <!-- show login btn -->
-            <button id="showLoginBtn" class="auth-switch" type="button">Already have an account?
-                <span>Log in</span></button>
-        </div>
     </section>
 
     <!-- ============================================================= -->
