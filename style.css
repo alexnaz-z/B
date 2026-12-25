@@ -65,7 +65,7 @@ body {
 
     h1 {
         margin-bottom: 16px;
-        color: rgb(49, 49, 0);
+        color: rgb(94, 94, 10);
         font-family: Amarante;
         text-align: center;
     }
@@ -175,7 +175,7 @@ body {
         }
     } */
 
-    .password-field {
+    /* .password-field {
         position: relative;
         display: flex;
         align-items: center;
@@ -184,11 +184,11 @@ body {
         input {
             margin-bottom: 0;
             padding-inline: 50px;
-        }
+        } */
 
 
 
-        /* .password-toggle {
+    /* .password-toggle {
             position: absolute;
             right: 5px;
             top: 50%;
@@ -226,58 +226,70 @@ body {
                 background-color: rgba(36, 40, 23, 0.127);
             }
         } */
-    }
+}
 
-    .authInputIcon {
+.authInputIcon {
+    position: absolute;
+    left: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-top: 0;
+    padding: 6px;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    color: #4a4528;
+    font-size: 1.3rem;
+}
+
+/* AUTH SWITCH */
+.authBtn {
+    margin-top: 12px;
+    padding: 12px 24px;
+    font-family: amarante;
+    font-size: 1rem;
+    background: linear-gradient(45deg, #242817, #6f6e40);
+    border-radius: 50px;
+    border: 1px solid #505a29;
+    color: #ded9c7;
+    cursor: pointer;
+    position: relative;
+
+    i {
+        display: inline-block;
         position: absolute;
-        left: 5px;
-        top: 50%;
-        transform: translateY(-50%);
-        margin-top: 0;
-        padding: 6px;
-        width: 40px;
-        height: 40px;
-        display: grid;
-        place-items: center;
-        color: #4a4528;
-        font-size: 1.3rem;
+        right: 20px;
+        transform: scale(1.2) translateY(0.7px) translateX(-12px);
+        transition: transform 0.3s ease;
     }
 
-    /* AUTH SWITCH */
-    .authBtn {
-        margin-top: 12px;
-        padding: 12px 20px;
-        font-family: amarante;
-        font-size: 0.9rem;
-        background: linear-gradient(45deg, #242817, #6f6e40);
-        border-radius: 50px;
-        border: 1px solid #505a29;
-        color: #ded9c7;
-        cursor: pointer;
-
-        i {
-            display: inline-block;
-            transform: scale(1.2) translateY(0.7px) translateX(-8px);
-        }
-    }
-
-    /* Switch between Login and Sign Up */
-    .auth-switch {
-        margin-top: 6px;
-        background: transparent;
-        border: none;
-        border-radius: 6px;
-        color: #3a431bc2;
-        font-family: lexend;
-        padding: 6px;
-
-        span {
-            color: #3a431b;
-            /* font-family: amarante; */
-            font-weight: 900;
+    @media (hover: hover) and (pointer: fine) {
+        &:hover i {
+            transform: scale(1.4) translateY(0.7px) translateX(0px);
         }
     }
 }
+
+/* Switch between Login and Sign Up */
+.auth-switch {
+    margin-top: 6px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: rgb(88, 88, 72);
+    font-family: lexend;
+    font-size: 1rem;
+    padding: 6px;
+    font-family: amarante;
+
+
+    span {
+        color: rgb(88, 88, 11);
+        font-weight: 900;
+    }
+}
+
 
 .Card {
     border: 1px solid #151515;

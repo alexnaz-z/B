@@ -197,7 +197,7 @@
             <input id="loginEmail" type="email" placeholder="you@example.com"> -->
 
             <!-- input password -->
-            <div class="authInput">
+            <div class="authInput password-field">
                 <i class="ph-bold ph-lock-simple authIcon"></i>
                 <input id="loginPassword" type="password" placeholder="" required>
                 <label for="loginPassword">Password</label>
@@ -207,10 +207,10 @@
             </div>
 
             <!-- login btn -->
-            <button id="loginBtn" class="authBtn" type="button"><i class="ph ph-sign-in"></i>LOG IN</button>
+            <button id="loginBtn" class="authBtn" type="button">LOG IN<i class="ph ph-arrow-right"></i></button>
             <!-- show sign up btn -->
             <button id="showSignupBtn" class="auth-switch" type="button">Don't have an account?
-                <span>Sign up</span></button>
+                <span>SIGN UP</span></button>
         </div>
 
         <style>
@@ -218,8 +218,8 @@
                 position: relative;
                 /* width: 100%; */
                 height: 60px;
-                background-color: #242426;
-                border: 1px solid #525255;
+                background-color: #23221f;
+                border: 1.5px solid #454131;
                 border-radius: 25px;
                 corner-shape: squircle;
                 display: flex;
@@ -230,11 +230,11 @@
                 overflow: hidden;
 
                 &:focus-within {
-                    border-color: #8e8e93;
+                    border-color: #d2c69b;
                 }
 
                 .authIcon {
-                    color: #606060;
+                    color: #6e6647;
                     /* background-color: #fff; */
                     position: absolute;
                     width: 45px;
@@ -250,7 +250,7 @@
                     background: transparent;
                     border: none;
                     outline: none;
-                    color: #ffffff;
+                    color: #e8e4d6;
                     font-size: 1rem;
                     padding: 22px 16px 6px 45px;
                     caret-color: rgb(118, 101, 9);
@@ -279,7 +279,7 @@
 
                 #loginPassword,
                 #signupPassword {
-                    padding: 22px 60px 6px 45px;
+                    padding: 22px 58px 6px 45px;
                 }
 
                 label {
@@ -287,23 +287,23 @@
                     left: 45px;
                     top: 50%;
                     transform: translateY(-50%);
-                    color: #a1a1a1;
+                    color: #d2c69b;
                     font-size: 1rem;
                     pointer-events: none;
                     transition: all 0.3s ease;
                     pointer-events: none;
-
                 }
 
+                /* for password inputs only */
                 .password-toggle {
                     position: absolute;
-                    right: 7px;
+                    right: 9px;
                     top: 50%;
                     transform: translateY(-50%);
                     margin-top: 0;
                     padding: 6px;
-                    width: 45px;
-                    height: 45px;
+                    width: 40px;
+                    height: 40px;
                     display: grid;
                     place-items: center;
                     background: none;
@@ -312,25 +312,23 @@
                     border-radius: 16px;
                     corner-shape: squircle;
 
-                    color: #a1a1a1;
+                    color: #d2c69b;
                     cursor: pointer;
 
                     i {
                         transform: none;
-                        font-size: 1.5rem;
+                        font-size: 1.4rem;
                         line-height: 1;
                     }
 
                     @media (hover: hover) and (pointer: fine) {
                         &:hover {
-                            color: #a1a1a1;
-                            background-color: #454545;
+                            background-color: #454131;
                         }
                     }
 
                     &:active {
-                        color: #a1a1a1;
-                        background-color: #353535;
+                        background-color: #383528;
                     }
                 }
             }
@@ -367,7 +365,7 @@
                 </div>
 
                 <!-- input password -->
-                <div class="authInput">
+                <div class="authInput password-field">
                     <i class="ph-bold ph-lock-simple authIcon"></i>
                     <input id="signupPassword" type="password" placeholder="" required>
                     <label for="signupPassword">Password</label>
@@ -376,15 +374,11 @@
                     </button>
                 </div>
 
-
-                <!-- <div class="password-field">
-
-                </div> -->
                 <!-- sign up btn -->
                 <button id="signupBtn" class="authBtn" type="button"><i class="ph ph-sign-in"></i>SIGN UP</button>
                 <!-- show login btn -->
                 <button id="showLoginBtn" class="auth-switch" type="button">Already have an account?
-                    <span>Log in</span></button>
+                    <span>LOG IN</span></button>
             </div>
     </section>
 
