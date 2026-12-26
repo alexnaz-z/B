@@ -169,7 +169,7 @@ body {
             background: none;
             border: none;
 
-            border-radius: 16px;
+            border-radius: 14px;
             corner-shape: squircle;
 
             color: #ccc4a9;
@@ -368,17 +368,26 @@ body {
 
 /* AUTH SWITCH */
 .authBtn {
+    position: relative;
+    display: inline-block;
     margin-top: 12px;
     padding: 14px 24px 12px;
     font-family: amarante;
     font-size: 1rem;
+    font-weight: bold;
+    text-shadow: 1px 1px 4px #272727af;
     letter-spacing: 0.02rem;
-    background: linear-gradient(45deg, #242817, #6f6e40);
+
+    background: radial-gradient(circle at 50% 50%, #e4d5b4, #9d825d);
     border-radius: 50px;
     border: 1px solid #505a29;
     color: #ded9c7;
     cursor: pointer;
     position: relative;
+    filter: drop-shadow(2px 4px 5px rgba(61, 61, 0, 0.705));
+    overflow: hidden;
+    z-index: 1;
+    transition: transform 0.3s ease, color 0.3s ease, border-color 0.3s ease, text-shadow 0.3s ease;
 
     i {
         display: inline-block;
@@ -388,9 +397,33 @@ body {
         transition: transform 0.3s ease;
     }
 
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(45deg, #242817, #6f6e40);
+        opacity: 1;
+        z-index: -1;
+        transition: opacity 0.3s ease;
+    }
+
     @media (hover: hover) and (pointer: fine) {
-        &:hover i {
-            transform: scale(1.4) translateY(0.7px) translateX(0px);
+        &:hover {
+            color: #593f07;
+            border-color: #9d825d;
+            transform: translateY(-5px);
+            text-shadow: none;
+            /* text-shadow: 0px 2px 6px #4e4231;
+            text-shadow: 0 1px 2px rgba(62, 42, 18, 0.85), 0 0 1px rgba(62, 42, 18, 0.6); */
+
+            i {
+                transform: scale(1.4) translateY(0.7px) translateX(0px);
+            }
+
+            &::before {
+                /* Fade out top gradient on hover to reveal base background */
+                opacity: 0;
+            }
         }
     }
 }
@@ -407,6 +440,7 @@ body {
     font-weight: 400;
     padding: 6px;
     font-family: lexend;
+    cursor: pointer;
 
 
     span {
@@ -470,7 +504,6 @@ nav {
     font-size: 1.2rem;
     color: #fff;
     font-family: "Amarante";
-    letter-spacing: 0.1em;
     line-height: 0;
 
     span {
