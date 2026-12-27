@@ -516,7 +516,7 @@ wrappers.forEach((wrapper) => {
 });
 
 
-// BURGER BUTTON CLOSE/OPEN with BURGER MENU
+// BURGER BUTTON ANIMATE CLOSE/OPEN with BURGER MENU 
 const burger = document.getElementById("burger");
 const menu = document.getElementById("burgerMenu");
 
@@ -538,7 +538,7 @@ menu.addEventListener("click", (event) => {
     const link = event.target.closest("a[href]");
     if (!link) return;
 
-    // Let the browser navigate to #section, then close the popover
+    // Let the browser navigate to the selected section/page, then close the popover
     menu.hidePopover();
 });
 
