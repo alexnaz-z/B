@@ -824,7 +824,7 @@ nav ul {
             i {
                 padding: 0.08rem;
                 display: inline-block;
-                transform: scale(1.4) translateY(0.2px);
+                transform: scale(1.5) translateY(0.2px);
                 margin-right: 12px;
             }
 
@@ -832,7 +832,7 @@ nav ul {
                 display: inline-block;
                 /* border: 1px solid pink; */
                 margin-left: 0.4rem;
-                font-size: 0.85rem;
+                font-size: 0.9rem;
                 transition: color 0.3s ease;
             }
 
