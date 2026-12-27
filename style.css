@@ -225,7 +225,7 @@ main{
     text-shadow: 1px 1px 4px #272727af;
     letter-spacing: 0.02rem;
 
-    background: radial-gradient(circle at 50% 50%, #e4d5b4, #9d825d);
+    background: radial-gradient(circle at 50% 50%, #6f6e40, #242817);
     border-radius: 50px;
     border: 1px solid #505a29;
     color: #ded9c7;
@@ -256,12 +256,12 @@ main{
 
     @media (hover: hover) and (pointer: fine) {
         &:hover {
-            color: #593f07;
+            /* color: #593f07; */
             border-color: #9d825d;
             transform: translateY(-5px);
             text-shadow: none;
-            /* text-shadow: 0px 2px 6px #4e4231;
-            text-shadow: 0 1px 2px rgba(62, 42, 18, 0.85), 0 0 1px rgba(62, 42, 18, 0.6); */
+            text-shadow: 0px 2px 6px #4e4231;
+            text-shadow: 0 1px 2px rgba(62, 42, 18, 0.85), 0 0 1px rgba(62, 42, 18, 0.6);
 
             i {
                 transform: scale(1.4) translateY(0.7px) translateX(0px);
@@ -272,6 +272,10 @@ main{
                 opacity: 0;
             }
         }
+    }
+
+    &:active{
+        transform: scaleX(0.97) scaleY(0.8);
     }
 }
 
