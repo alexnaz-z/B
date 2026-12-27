@@ -880,7 +880,8 @@ nav ul {
     justify-content: center;
     overflow-y: auto;
     background: radial-gradient(circle at 50% 50%, #3a431b, #c81170);
-    background: #e9dccb;
+    background: #e8e4d6;
+    background: linear-gradient(180deg, #ede9dc 0%, #e3dbc7 100%);
 
 
 
@@ -896,7 +897,7 @@ nav ul {
     gap: 14px;
     border-radius: 18px;
     border: 1px solid rgba(119, 115, 78, 0.55);
-    background: linear-gradient(180deg, #e8e4d6 0%, #e3dbc7 100%);
+    background: linear-gradient(180deg, #ede9dc 0%, #e3dbc7 100%);
     background: #e8e4d6;
     box-shadow:
         0 18px 40px rgba(0, 0, 0, 0.32),
@@ -1102,7 +1103,8 @@ nav ul {
 
 
     background: radial-gradient(circle at 50% 50%, #3a431b, #11b6c8);
-    background: #e9dccb;
+    background: #ece7d8;
+    background: linear-gradient(180deg, #ede9dc 0%, #e3dbc7 100%);
     overflow-y: auto;
 
     .content {
