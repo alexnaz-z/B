@@ -876,6 +876,7 @@ nav ul {
     padding: 90px 15px 24px;
     /* background: linear-gradient(135deg, #22280a 0%, #515127 100%); */
     background: radial-gradient(circle at 50% 50%, #3a431b, #c81170);
+    background: #aea791;
     overflow-y: auto;
 
     display: flex;
@@ -1096,7 +1097,7 @@ nav ul {
 
 
     background: radial-gradient(circle at 50% 50%, #3a431b, #11b6c8);
-    background: #e8e4d6;
+    background: #e9dccb;
     overflow-y: auto;
 
     .content {
