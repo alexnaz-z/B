@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FEEDBACK</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="fonts.css">
+
+    <!-- https://fontawesome.com/ -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <!-- https://remixicon.com/ -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.9.1/remixicon.css" />
+    <!-- https://phosphoricons.com/ -->
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.2"></script>
+    <!-- https://icons.getbootstrap.com/ -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+    <!-- ============================================================= -->
+    <!-- FEEDBACK PAGE -->
+    <!-- ============================================================= -->
+
+    <section id="feedback">
+        <!-- CONTENT HERE -->
+        <h1>Hi, I'm ALEX JR. OPEÑA NAZ</h1>
+
+        <button id="feedbackBackBtn">BACK TO DASHBOARD</button>
+    </section>
+
+
+    <script>
+        // Track the last internal route before entering #feedback
+        let previousAllowedHash = null
+        let activeHash = null
+
+        function renderRoute() {
+            const nextHash = getAllowedHash()
+
+            if (activeHash && activeHash !== nextHash) {
+                previousAllowedHash = activeHash
+            }
+            activeHash = nextHash
+
+            // ...existing section hiding, navItems, resetAuthFormState, populateSettingsForm...
+        }
+
+
+
+
+        const feedbackBackBtn = document.getElementById("feedbackBackBtn")
+
+        feedbackBackBtn?.addEventListener("click", () => {
+            // 1. If they came from another route inside this app during this session, go back there
+            if (previousAllowedHash && previousAllowedHash !== "#feedback") {
+                navigateToHash(previousAllowedHash)
+                return
+            }
+
+            // 2. Otherwise (typed #feedback directly or opened in a new tab), use auth-aware fallback
+            if (currentUser) {
+                navigateToHash("#dashboard")
+                return
+            }
+
+            // 3. Optional: if referred from another page on your own origin, go back in browser history
+            if (document.referrer && window.history.length > 1) {
+                try {
+                    const refUrl = new URL(document.referrer)
+                    if (refUrl.origin === window.location.origin) {
+                        window.history.back()
+                        return
+                    }
+                } catch {
+                    // Ignore malformed referrer
+                }
+            }
+
+            navigateToHash("#authentication")
+        })
+    </script>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -13,7 +13,7 @@ const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey)
 const authSection = document.getElementById("authentication")
 const dashboardSection = document.getElementById("dashboard")
 const appointmentsSection = document.getElementById("appointments")
-const feedbackSection = document.getElementById("feedback")
+// const feedbackSection = document.getElementById("feedback")
 const settings_accountSection = document.getElementById("settings_account")
 
 // Auth panels & switch buttons
@@ -61,13 +61,16 @@ const ROUTE_SECTIONS = {
     "#authentication": authSection,
     "#dashboard": dashboardSection,
     "#appointments": appointmentsSection,
-    "#feedback": feedbackSection,
+    // "#feedback": feedbackSection,
     "#settings_account": settings_accountSection
 }
 
 let currentUser = null
 let currentProfile = null
 let isSwitchingAuthPanel = false
+
+// ACTIVE STATUS ON NAV LINKS (initialized after DOM elements are declared)
+const navLinks = [...document.querySelectorAll(".burgerMenuLinks :is(a, button), nav ul li a")]
 
 // Extracts the primary hash (e.g. "#feedback") and applies auth rules
 function getAllowedHash() {
@@ -77,7 +80,7 @@ function getAllowedHash() {
 
     // Allow #feedback whether signed in or out; guard #dashboard behind auth
     if (!currentUser) {
-        return normalized === "#feedback" ? "#feedback" : "#authentication"
+        return /* normalized === "#feedback" ? "#feedback" : */ "#authentication"
     }
 
     if (ROUTE_SECTIONS[normalized]) {
@@ -94,6 +97,11 @@ function renderRoute() {
     Object.entries(ROUTE_SECTIONS).forEach(([hash, sectionEl]) => {
         if (!sectionEl) return
         sectionEl.hidden = hash !== activeHash
+    })
+
+    // active state for nav links
+    navLinks.forEach((el) => {
+        el.classList.toggle("active", el.getAttribute("href")?.toLowerCase() === activeHash)
     })
 
     // Reset auth form state whenever returning to #authentication
@@ -181,7 +189,7 @@ document.querySelectorAll(".password-toggle").forEach((toggleBtn) => {
 
 // Resets panels and password fields when leaving the logged-in views for #authentication
 function resetAuthFormState() {
-    settingsForm.hidden = true
+    // settingsForm.hidden = true
     loginPanel.hidden = false
     loginPanel.classList.remove("is-fading")
     signupPanel.hidden = true
@@ -269,7 +277,7 @@ async function renderDashboard(user) {
     currentProfile = profile
 
     // Section 4: inside renderDashboard(user), right after currentProfile = profile
-    if (window.location.hash.toLowerCase() === "#settings_account") {
+    if (getAllowedHash() === "#settings_account") {
         populateSettingsForm()
     }
 
@@ -302,36 +310,24 @@ window.addEventListener("DOMContentLoaded", renderRoute)
 // 5. SETTINGS PANEL
 // ==========================================
 
-// openSettingsBtn.addEventListener("click", (event) => {
-//     event.preventDefault()
-//     if (!currentUser) return
-
-//     const metadata = currentUser.user_metadata || {}
-//     document.getElementById("editFullName").value = pickFirst(currentProfile?.full_name, metadata.full_name)
-//     document.getElementById("editUsername").value = pickFirst(currentProfile?.username, metadata.username)
-//     document.getElementById("editAvatar").value = ""
-//     document.getElementById("editPassword").value = ""
-
-//     settingsStatusEl.innerText = ""
-//     navigateToHash("#dashboard")
-//     settingsForm.hidden = false
-// })
 
 // Section 5: helper to prefill inputs from currentProfile / metadata
 function populateSettingsForm() {
-    if (!currentUser) return
+    if (!currentUser || !settingsForm) return
 
     const metadata = currentUser.user_metadata || {}
-    document.getElementById("editFullName").value = pickFirst(currentProfile?.full_name, metadata.full_name)
-    document.getElementById("editUsername").value = pickFirst(currentProfile?.username, metadata.username)
-    document.getElementById("editAvatar").value = ""
-    document.getElementById("editPassword").value = ""
-    settingsStatusEl.innerText = ""
+    const fullNameInput = settingsForm.querySelector("#editFullName")
+    const usernameInput = settingsForm.querySelector("#editUsername")
+    const avatarInput = settingsForm.querySelector("#editAvatar")
+    const passwordInput = settingsForm.querySelector("#editPassword")
+
+    if (fullNameInput) fullNameInput.value = pickFirst(currentProfile?.full_name, metadata.full_name)
+    if (usernameInput) usernameInput.value = pickFirst(currentProfile?.username, metadata.username)
+    if (avatarInput) avatarInput.value = ""
+    if (passwordInput) passwordInput.value = ""
+    if (settingsStatusEl) settingsStatusEl.innerText = ""
 }
 
-cancelSettingsBtn.addEventListener("click", () => {
-    settingsForm.hidden = true
-})
 
 async function uploadAvatarIfSelected(userId, file) {
     if (!file) {
@@ -402,7 +398,7 @@ settingsForm.addEventListener("submit", async (event) => {
         const { error: authError } = await supabaseClient.auth.updateUser(authUpdates)
         if (authError) throw authError
 
-        settingsForm.hidden = true
+        // settingsForm.hidden = true
         await renderDashboard(currentUser)
         alert("Settings updated!")
     } catch (err) {
@@ -469,9 +465,21 @@ logoutBtn.addEventListener("click", async () => {
         return
     }
 
+    clearAuthInputs()
     navigateToHash("#authentication")
     await renderDashboard(null)
 })
+
+
+function clearAuthInputs() {
+    document
+        .querySelectorAll("#authentication input")
+        .forEach((input) => {
+            if (input.type !== "file") {
+                input.value = ""
+            }
+        })
+}
 
 // ==========================================
 // 7. SESSION SYNC ON PAGE LOAD / REFRESH
@@ -535,40 +543,27 @@ menu.addEventListener("click", (event) => {
 });
 
 
-// ACTIVE STATUS ON NAV LINKS
-const navItems = [...document.querySelectorAll(".burgerMenuLinks :is(a, button), nav ul li a")];
-
-function renderRoute() {
-    const activeHash = getAllowedHash();
-    Object.entries(ROUTE_SECTIONS).forEach(([h, el]) => el && (el.hidden = h !== activeHash));
-    navItems.forEach((el) => el.classList.toggle("active", el.getAttribute("href")?.toLowerCase() === activeHash));
-    activeHash === "#authentication" && resetAuthFormState();
-    activeHash === "#appointments" && populateSettingsForm();
-}
-
-
-// animate page transition
-function renderRoute() {
-    const applyRoute = () => {
-        const activeHash = getAllowedHash();
-        Object.entries(ROUTE_SECTIONS).forEach(([h, el]) => {
-            if (el) el.hidden = h !== activeHash;
-        });
-        navItems.forEach((el) => {
-            el.classList.toggle("active", el.getAttribute("href")?.toLowerCase() === activeHash);
-        });
-        if (activeHash === "#authentication") resetAuthFormState();
-        if (activeHash === "#appointments") populateSettingsForm();
-    };
-
-    if (!document.startViewTransition) {
-        applyRoute();
-        return;
-    }
-
-    document.startViewTransition(applyRoute);
-}
 
 
 
+// // animate page transition
+// function renderRoute() {
+//     const applyRoute = () => {
+//         const activeHash = getAllowedHash();
+//         Object.entries(ROUTE_SECTIONS).forEach(([h, el]) => {
+//             if (el) el.hidden = h !== activeHash;
+//         });
+//         navItems.forEach((el) => {
+//             el.classList.toggle("active", el.getAttribute("href")?.toLowerCase() === activeHash);
+//         });
+//         if (activeHash === "#authentication") resetAuthFormState();
+//         if (activeHash === "#appointments") populateSettingsForm();
+//     };
 
+//     if (!document.startViewTransition) {
+//         applyRoute();
+//         return;
+//     }
+
+//     document.startViewTransition(applyRoute);
+// }
