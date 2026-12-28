@@ -18,7 +18,7 @@ body {
     min-height: 100dvh;
 }
 
-main{
+main {
     flex: 1 0 auto;
     display: flex;
     flex-direction: column;
@@ -226,6 +226,7 @@ main{
     letter-spacing: 0.02rem;
 
     background: radial-gradient(circle at 50% 50%, #6f6e40, #242817);
+    /* background: linear-gradient(45deg, #242817, #6f6e40); */
     border-radius: 50px;
     border: 1px solid #505a29;
     color: #ded9c7;
@@ -249,6 +250,7 @@ main{
         position: absolute;
         inset: 0;
         background: linear-gradient(45deg, #242817, #6f6e40);
+        /* background: radial-gradient(circle at 50% 50%, #6f6e40, #242817); */
         opacity: 1;
         z-index: -1;
         transition: opacity 0.3s ease;
@@ -257,7 +259,7 @@ main{
     @media (hover: hover) and (pointer: fine) {
         &:hover {
             /* color: #593f07; */
-            border-color: #9d825d;
+            /* border-color: #9d825d; */
             transform: translateY(-5px);
             text-shadow: none;
             text-shadow: 0px 2px 6px #4e4231;
@@ -274,7 +276,7 @@ main{
         }
     }
 
-    &:active{
+    &:active {
         transform: scaleX(0.97) scaleY(0.8);
     }
 }
@@ -675,6 +677,8 @@ nav ul {
     border-radius: 35px 10px 10px 10px;
     border: 1px solid rgb(83, 89, 62);
     background-color: rgb(33, 34, 34);
+    background-color: #252321;
+    background-color: #19191a;
     box-shadow: 0px 2px 10px #3c3c3ce0;
 
     opacity: 0;
@@ -819,7 +823,7 @@ nav ul {
         a {
             display: flex;
             align-items: center;
-            font-family: geistmono;
+            font-family: lexend;
             font-size: 0.75rem;
             margin: 0;
             padding: 10px;
@@ -828,7 +832,7 @@ nav ul {
             border-radius: 5px;
             background-color: inherit;
             text-align: start;
-            color: #777777;
+            color: #6e6957;
             text-decoration: none;
             transition: background-color 0.3s ease;
             cursor: pointer;
@@ -850,20 +854,32 @@ nav ul {
 
             @media (hover: hover) and (pointer: fine) {
                 &:hover {
-                    background-color: rgb(55, 55, 55);
+                    background-color: #353230;
 
                     span {
-                        color: white;
+                        color: #e8e4d6;
                     }
                 }
             }
 
             &.active {
-                color: #7b724e;
-                background-color: rgb(45, 45, 45);
+                background-color: #292726;
+
+                i {
+                    /* color: #7b724e;
+                    color: #e8e4d6; */
+
+
+                    background: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+                    display: inline-block;
+                    -webkit-background-clip: text;
+                    background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    color: transparent;
+                }
 
                 span {
-                    color: #ffffff;
+                    color: #e8e4d6;
                 }
             }
         }
@@ -1168,7 +1184,7 @@ nav ul {
         max-width: 1280px;
         margin: 90px 15px 40px;
         padding-inline: 5px;
-        
+
 
         h1 {
             color: #fdca94d4;
