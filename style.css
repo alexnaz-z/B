@@ -829,13 +829,15 @@ nav ul {
             padding: 10px;
             /* border: 1px solid green; */
             border: none;
-            border-radius: 5px;
+            border-radius: 16px;
+            corner-shape: squircle;
             background-color: inherit;
             text-align: start;
             color: #6e6957;
             text-decoration: none;
             transition: background-color 0.3s ease;
             cursor: pointer;
+            transition: transform 0.3s ease;
 
             i {
                 padding: 0.08rem;
@@ -855,21 +857,18 @@ nav ul {
             @media (hover: hover) and (pointer: fine) {
                 &:hover {
                     background-color: #353230;
+                    background-color: #383736;
 
                     span {
-                        color: #e8e4d6;
+                        color: #fff;
                     }
                 }
             }
 
             &.active {
-                background-color: #292726;
+                background-color: #282726;
 
                 i {
-                    /* color: #7b724e;
-                    color: #e8e4d6; */
-
-
                     background: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
                     display: inline-block;
                     -webkit-background-clip: text;
@@ -881,6 +880,10 @@ nav ul {
                 span {
                     color: #e8e4d6;
                 }
+            }
+
+            &:active {
+                transform: scaleX(0.97) scaleY(0.8);
             }
         }
     }
