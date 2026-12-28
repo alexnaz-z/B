@@ -567,3 +567,45 @@ menu.addEventListener("click", (event) => {
 
 //     document.startViewTransition(applyRoute);
 // }
+
+
+
+const forgotPwDialog = document.getElementById('forgotPwDialog');
+const forgotPwForm = document.getElementById('forgotPwForm');
+const forgotPwEmailInput = document.getElementById('forgotPwEmail');
+const confirmForgotPwBtn = document.getElementById('confirmForgotPwBtn');
+
+const REDIRECT_URL = 'http://127.0.0.1:5500/feedback.html';
+
+forgotPwForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const email = forgotPwEmailInput.value.trim();
+    if (!email) return;
+
+    const originalBtnHtml = confirmForgotPwBtn.innerHTML;
+    confirmForgotPwBtn.disabled = true;
+    confirmForgotPwBtn.innerHTML = '<i class="ph ph-spinner"></i>Sending...';
+
+    try {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+            redirectTo: REDIRECT_URL,
+        });
+
+        if (error) {
+            console.error('Reset password error:', error.message);
+            alert(error.message);
+            return;
+        }
+
+        alert('Reset link sent. Check your inbox (and spam folder).');
+        forgotPwForm.reset();
+        forgotPwDialog.close();
+    } catch (err) {
+        console.error('Unexpected error:', err);
+        alert('Could not send reset email. Please try again.');
+    } finally {
+        confirmForgotPwBtn.disabled = false;
+        confirmForgotPwBtn.innerHTML = originalBtnHtml;
+    }
+});

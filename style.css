@@ -68,18 +68,19 @@ main {
 
     h1 {
         color: rgb(94, 94, 15);
-        /* color: #ccc4a9; */
+        color: #6f6e40;
         font-family: Amarante;
         text-align: center;
     }
 
-    p{
+    p {
         color: #ccc4a9;
         font-family: lexend;
         font-size: 0.9rem;
         font-weight: 400;
         text-align: center;
         margin-bottom: 20px;
+        padding-inline: 30px;
         text-wrap: pretty;
     }
 
@@ -104,7 +105,7 @@ main {
 
         .authIcon {
             /* color: #6e6647; */
-            color: #7b724e;
+            color: #6f6e40;
             /* background-color: #fff; */
             position: absolute;
             width: 45px;
@@ -206,6 +207,21 @@ main {
         }
     }
 
+}
+
+/* FORGOT PASSWORD BTN */
+#authForgotPW {
+    background-color: transparent;
+    width: max-content;
+    align-self: end;
+    border: none;
+    color: #ccc4a99a;
+    font-family: lexend;
+    font-size: 0.8rem;
+    text-align: start;
+    padding-inline: 0.5rem;
+    /* width: max-content; */
+    cursor: pointer;
 }
 
 /* AUTH BUTTON */
@@ -829,9 +845,8 @@ nav ul {
             text-align: start;
             color: #6e6957;
             text-decoration: none;
-            transition: background-color 0.3s ease;
+            transition: background-color 0.3s ease, transform 0.3s ease;
             cursor: pointer;
-            transition: transform 0.3s ease;
 
             i {
                 padding: 0.08rem;

@@ -134,9 +134,7 @@
             <!-- ============================================================= -->
             <div class="logIn auth-panel">
                 <h1>WELCOME BACK</h1>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique quas cum mollitia nobis, velit
-                    amet?
-                </p>
+                <p>Enter your email and password to securely access your account and manage your services</p>
 
                 <div class="authInput">
                     <i class="ph-bold ph-envelope-simple authIcon"></i>
@@ -153,6 +151,109 @@
                     </button>
                 </div>
 
+                <button id="authForgotPW" commandfor="forgotPwDialog" command="show-modal">Forgot password?</button>
+                <dialog id="forgotPwDialog">
+                    <div class="forgotPwDialogWrapper dialogWrapper">
+
+                        <h2>FORGOT PASSWORD</h2>
+                        <p>Enter your email to receive a reset link from
+                            Supabase and regain access to your account</p>
+
+                        <form action="forgotPwForm" method="dialog">
+                            <div class="authInput">
+                                <i class="ph-bold ph-envelope-simple authIcon"></i>
+                                <input id="forgotPwEmail" type="email" placeholder="" required autocomplete="email">
+                                <label for="forgotPwEmail">Email</label>
+                            </div>
+
+                            <button id="confirmForgotPwBtn" type="submit">
+                                <i class="ph ph-check"></i>Confirm email
+                            </button>
+                        </form>
+                        <!-- <button commandfor="forgotPwDialog" command="request-close">
+                            <i class="ph ph-x"></i>Cancel, go back</button> -->
+                    </div>
+                </dialog>
+
+                <style>
+                    /* forgotPwDialogWrapper ( ONLY ) */
+                    .forgotPwDialogWrapper {
+                        padding: 40px 20px;
+                        background-color: #19191a;
+                        border-radius: 22px;
+                        border: 1px solid rgb(69, 69, 69);
+                        box-shadow: 0px 2px 10px #3c3c3ce0;
+                        display: flex;
+                        flex-direction: column;
+                        width: 450px;
+                        max-width: 100%;
+                        gap: 1rem;
+
+                        h2 {
+                            color: rgb(94, 94, 15);
+                            color: #6f6e40;
+                            font-family: Amarante;
+                            text-align: center;
+                        }
+
+                        p {
+                            color: #ccc4a9;
+                            font-family: lexend;
+                            font-size: 0.9rem;
+                            font-weight: 400;
+                            text-align: center;
+                            margin-bottom: 20px;
+                            /* padding-inline: 15px; */
+                            /* text-wrap: pretty; */
+                        }
+
+
+                        button {
+                            background: linear-gradient(45deg, #242817, #6f6e40);
+                            margin-top: 10px;
+                            padding: 14px 24px 12px;
+                            font-family: lexend;
+                            font-size: 0.8rem;
+                            font-weight: 600;
+                            text-shadow: 1px 1px 4px #272727af;
+                            /* letter-spacing: 0.05rem; */
+                            /* width: 8rem; */
+                            border-radius: 50px;
+                            border: 1px solid #505a29;
+                            color: #ded9c7;
+                            transition: transform 0.3s ease, filter 0.3s ease;
+                            cursor: pointer;
+                            /* line-height: 0; */
+
+                            i {
+                                display: inline-block;
+                                transform: scale(1.2) translateY(0.8px);
+                                margin-right: 8px;
+
+                            }
+
+                            @media (hover: hover) and (pointer: fine) {
+                                &:hover {
+                                    transform: translateY(-5px);
+                                    filter: brightness(1.6);
+                                }
+                            }
+
+                            &:active {
+                                transform: scaleX(0.97) scaleY(0.8);
+                            }
+
+                        }
+
+                        button:nth-of-type(2) {
+                            background-color: transparent;
+                            border: 1px solid rgb(180, 161, 124);
+                            margin-left: 12px;
+                        }
+                    }
+                </style>
+
+
                 <button id="loginBtn" class="authBtn" type="button">LOG IN<i class="ph ph-arrow-right"></i></button>
                 <!-- show sign up btn -->
                 <button id="showSignupBtn" class="auth-switch" type="button">Don't have an account?
@@ -164,9 +265,7 @@
             <!-- ============================================================= -->
             <div class="signUp auth-panel" hidden>
                 <h1>CREATE ACCOUNT</h1>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique quas cum mollitia nobis, velit
-                    amet?
-                </p>
+                <p>Create a new account to get started and enjoy seamless access to your features</p>
 
                 <div class="authInput">
                     <i class="ph-bold ph-user authIcon"></i>
