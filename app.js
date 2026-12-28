@@ -575,37 +575,39 @@ const forgotPwForm = document.getElementById('forgotPwForm');
 const forgotPwEmailInput = document.getElementById('forgotPwEmail');
 const confirmForgotPwBtn = document.getElementById('confirmForgotPwBtn');
 
-const REDIRECT_URL = 'http://127.0.0.1:5500/feedback.html';
+// const REDIRECT_URL = 'http://127.0.0.1:5500/index.html#settings_account';
 
-forgotPwForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
+const REDIRECT_URL = "https://alexnaz-z.github.io/B/feedback.html"
 
-    const email = forgotPwEmailInput.value.trim();
-    if (!email) return;
+forgotPwForm.addEventListener("submit", async (event) => {
+    event.preventDefault()
 
-    const originalBtnHtml = confirmForgotPwBtn.innerHTML;
-    confirmForgotPwBtn.disabled = true;
-    confirmForgotPwBtn.innerHTML = '<i class="ph ph-spinner"></i>Sending...';
+    const email = forgotPwEmailInput.value.trim()
+    if (!email) return
+
+    const originalBtnHtml = confirmForgotPwBtn.innerHTML
+    confirmForgotPwBtn.disabled = true
+    confirmForgotPwBtn.innerHTML = '<i class="ph ph-spinner"></i>Sending...'
 
     try {
-        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
             redirectTo: REDIRECT_URL,
-        });
+        })
 
         if (error) {
-            console.error('Reset password error:', error.message);
-            alert(error.message);
-            return;
+            console.error("Reset password error:", error.message)
+            alert(error.message)
+            return
         }
 
-        alert('Reset link sent. Check your inbox (and spam folder).');
-        forgotPwForm.reset();
-        forgotPwDialog.close();
+        alert("Reset link sent. Check your inbox (and spam folder).")
+        forgotPwForm.reset()
+        forgotPwDialog.close()
     } catch (err) {
-        console.error('Unexpected error:', err);
-        alert('Could not send reset email. Please try again.');
+        console.error("Unexpected error:", err)
+        alert("Could not send reset email. Please try again.")
     } finally {
-        confirmForgotPwBtn.disabled = false;
-        confirmForgotPwBtn.innerHTML = originalBtnHtml;
+        confirmForgotPwBtn.disabled = false
+        confirmForgotPwBtn.innerHTML = originalBtnHtml
     }
-});
+})
