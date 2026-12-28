@@ -67,10 +67,20 @@ main {
     /* box-shadow: 0px 0px 15px #b87333, 0px 0px 15px #b87333 inset; */
 
     h1 {
-        margin-bottom: 16px;
-        color: rgb(124, 124, 18);
+        color: rgb(94, 94, 15);
+        /* color: #ccc4a9; */
         font-family: Amarante;
         text-align: center;
+    }
+
+    p{
+        color: #ccc4a9;
+        font-family: lexend;
+        font-size: 0.9rem;
+        font-weight: 400;
+        text-align: center;
+        margin-bottom: 20px;
+        text-wrap: pretty;
     }
 
     .authInput {
@@ -198,34 +208,19 @@ main {
 
 }
 
-.authInputIcon {
-    position: absolute;
-    left: 5px;
-    top: 50%;
-    transform: translateY(-50%);
-    margin-top: 0;
-    padding: 6px;
-    width: 40px;
-    height: 40px;
-    display: grid;
-    place-items: center;
-    color: #4a4528;
-    font-size: 1.3rem;
-}
-
-/* AUTH SWITCH */
+/* AUTH BUTTON */
 .authBtn {
     position: relative;
     display: inline-block;
-    margin-top: 12px;
+    margin-top: 10px;
     padding: 14px 24px 12px;
     font-family: amarante;
     font-size: 1rem;
     font-weight: bold;
     text-shadow: 1px 1px 4px #272727af;
-    letter-spacing: 0.02rem;
+    letter-spacing: 0.05rem;
 
-    background: radial-gradient(circle at 50% 50%, #6f6e40, #242817);
+    background: radial-gradient(circle at 60% 50%, #6f6e40 30%, #242817 100%);
     /* background: linear-gradient(45deg, #242817, #6f6e40); */
     border-radius: 50px;
     border: 1px solid #505a29;
@@ -262,8 +257,7 @@ main {
             /* border-color: #9d825d; */
             transform: translateY(-5px);
             text-shadow: none;
-            text-shadow: 0px 2px 6px #4e4231;
-            text-shadow: 0 1px 2px rgba(62, 42, 18, 0.85), 0 0 1px rgba(62, 42, 18, 0.6);
+            text-shadow: 1px 1px 4px #272727;
 
             i {
                 transform: scale(1.4) translateY(0.7px) translateX(0px);
@@ -283,7 +277,7 @@ main {
 
 /* Switch between Login and Sign Up */
 .auth-switch {
-    margin-top: 6px;
+    margin-top: 14px;
     background: transparent;
     border: none;
     border-radius: 6px;
