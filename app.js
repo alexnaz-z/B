@@ -577,7 +577,7 @@ const confirmForgotPwBtn = document.getElementById('confirmForgotPwBtn');
 
 // const REDIRECT_URL = 'http://127.0.0.1:5500/index.html#settings_account';
 
-const REDIRECT_URL = "https://alexnaz-z.github.io/B/feedback.html"
+const REDIRECT_URL = "https://alexnaz-z.github.io/B/#settings_account"
 
 forgotPwForm.addEventListener("submit", async (event) => {
     event.preventDefault()

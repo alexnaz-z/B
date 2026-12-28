@@ -204,52 +204,59 @@
                             text-align: center;
                             margin-bottom: 20px;
                             /* padding-inline: 15px; */
-                            /* text-wrap: pretty; */
+                            text-wrap: pretty;
                         }
 
 
-                        button {
-                            background: linear-gradient(45deg, #242817, #6f6e40);
-                            margin-top: 10px;
-                            padding: 14px 24px 12px;
-                            font-family: lexend;
-                            font-size: 0.8rem;
-                            font-weight: 600;
-                            text-shadow: 1px 1px 4px #272727af;
-                            /* letter-spacing: 0.05rem; */
-                            /* width: 8rem; */
-                            border-radius: 50px;
-                            border: 1px solid #505a29;
-                            color: #ded9c7;
-                            transition: transform 0.3s ease, filter 0.3s ease;
-                            cursor: pointer;
-                            /* line-height: 0; */
+                        form {
+                            /* background-color: #fff; */
+                            display: flex;
+                            flex-direction: column;
+                            gap: 1rem;
+                            button {
+                                background: linear-gradient(45deg, #242817, #6f6e40);
+                                margin-top: 10px;
+                                padding: 14px 24px;
+                                font-family: lexend;
+                                font-size: 0.8rem;
+                                font-weight: 600;
+                                text-shadow: 1px 1px 4px #272727af;
+                                /* letter-spacing: 0.05rem; */
+                                /* width: 8rem; */
+                                border-radius: 50px;
+                                border: 1px solid #505a29;
+                                color: #ded9c7;
+                                transition: transform 0.3s ease, filter 0.3s ease;
+                                cursor: pointer;
+                                /* line-height: 0; */
 
-                            i {
-                                display: inline-block;
-                                transform: scale(1.2) translateY(0.8px);
-                                margin-right: 8px;
+                                i {
+                                    display: inline-block;
+                                    transform: scale(1.2) translateY(0.8px);
+                                    margin-right: 8px;
 
-                            }
-
-                            @media (hover: hover) and (pointer: fine) {
-                                &:hover {
-                                    transform: translateY(-5px);
-                                    filter: brightness(1.6);
                                 }
+
+                                @media (hover: hover) and (pointer: fine) {
+                                    &:hover {
+                                        transform: translateY(-5px);
+                                        filter: brightness(1.6);
+                                    }
+                                }
+
+                                &:active {
+                                    transform: scaleX(0.97) scaleY(0.8);
+                                }
+
                             }
 
-                            &:active {
-                                transform: scaleX(0.97) scaleY(0.8);
+                            button:nth-of-type(2) {
+                                background-color: transparent;
+                                border: 1px solid rgb(180, 161, 124);
+                                margin-left: 12px;
                             }
-
                         }
 
-                        button:nth-of-type(2) {
-                            background-color: transparent;
-                            border: 1px solid rgb(180, 161, 124);
-                            margin-left: 12px;
-                        }
                     }
                 </style>
 
