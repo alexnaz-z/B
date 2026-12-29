@@ -68,6 +68,7 @@ const ROUTE_SECTIONS = {
 let currentUser = null
 let currentProfile = null
 let isSwitchingAuthPanel = false
+let isPasswordRecovery = false
 
 // ACTIVE STATUS ON NAV LINKS (initialized after DOM elements are declared)
 const navLinks = [...document.querySelectorAll(".burgerMenuLinks :is(a, button), nav ul li a")]
@@ -397,6 +398,7 @@ settingsForm.addEventListener("submit", async (event) => {
 
         const { error: authError } = await supabaseClient.auth.updateUser(authUpdates)
         if (authError) throw authError
+        isPasswordRecovery = false
 
         // settingsForm.hidden = true
         await renderDashboard(currentUser)
@@ -429,7 +431,7 @@ loginBtn.addEventListener("click", async () => {
 
 signupBtn.addEventListener("click", async () => {
     const fullName = document.getElementById("signupName").value.trim()
-    const username = document.getElementById("signupUsername").value.trim().toLowerCase()
+    // const username = document.getElementById("signupUsername").value.trim().toLowerCase()
     const email = document.getElementById("signupEmail").value.trim()
     const password = document.getElementById("signupPassword").value
 
@@ -437,7 +439,7 @@ signupBtn.addEventListener("click", async () => {
         email,
         password,
         options: {
-            data: { full_name: fullName, username: username }
+            data: { full_name: fullName /* , username: username */ }
         }
     })
 
@@ -485,10 +487,28 @@ function clearAuthInputs() {
 // 7. SESSION SYNC ON PAGE LOAD / REFRESH
 // ==========================================
 
-supabaseClient.auth.onAuthStateChange((_event, session) => {
+// Listen for live auth changes (sign-in, sign-out, token refresh, password recovery)
+supabaseClient.auth.onAuthStateChange(async (event, session) => {
+    // Flag recovery mode and route straight to the password-update section
+    if (event === "PASSWORD_RECOVERY") {
+        isPasswordRecovery = true
+        currentUser = session?.user ?? null
+        navigateToHash("#settings_account")
+        await renderDashboard(session?.user ?? null)
+
+        // Set after renderDashboard so populateSettingsForm() doesn't wipe the notice
+        if (settingsStatusEl) {
+            settingsStatusEl.innerText = "Recovery link verified. Enter a new password below."
+        }
+        document.getElementById("editPassword")?.focus()
+        return
+    }
+
+    // Sync UI for all other auth state events
     renderDashboard(session?.user ?? null)
 })
 
+// Run an initial session check on page load/refresh
 async function checkSession() {
     const { data: { session } } = await supabaseClient.auth.getSession()
     await renderDashboard(session?.user ?? null)
@@ -575,7 +595,6 @@ const forgotPwForm = document.getElementById('forgotPwForm');
 const forgotPwEmailInput = document.getElementById('forgotPwEmail');
 const confirmForgotPwBtn = document.getElementById('confirmForgotPwBtn');
 
-// const REDIRECT_URL = 'http://127.0.0.1:5500/index.html#settings_account';
 
 const REDIRECT_URL = "https://alexnaz-z.github.io/B/#settings_account"
 
