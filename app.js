@@ -489,14 +489,19 @@ function clearAuthInputs() {
 
 // Listen for live auth changes (sign-in, sign-out, token refresh, password recovery)
 supabaseClient.auth.onAuthStateChange(async (event, session) => {
-    // Flag recovery mode and route straight to the password-update section
     if (event === "PASSWORD_RECOVERY") {
         isPasswordRecovery = true
         currentUser = session?.user ?? null
-        navigateToHash("#settings_account")
+
+        const targetHash = sessionStorage.getItem("postRecoveryHash") || "#settings_account"
+        sessionStorage.removeItem("postRecoveryHash")
+
+        // Clean the #access_token=... fragment from the address bar after Supabase reads it
+        history.replaceState(null, "", `${window.location.pathname}${targetHash}`)
+
+        navigateToHash(targetHash)
         await renderDashboard(session?.user ?? null)
 
-        // Set after renderDashboard so populateSettingsForm() doesn't wipe the notice
         if (settingsStatusEl) {
             settingsStatusEl.innerText = "Recovery link verified. Enter a new password below."
         }
@@ -504,7 +509,6 @@ supabaseClient.auth.onAuthStateChange(async (event, session) => {
         return
     }
 
-    // Sync UI for all other auth state events
     renderDashboard(session?.user ?? null)
 })
 
@@ -596,7 +600,7 @@ const forgotPwEmailInput = document.getElementById('forgotPwEmail');
 const confirmForgotPwBtn = document.getElementById('confirmForgotPwBtn');
 
 
-const REDIRECT_URL = "https://alexnaz-z.github.io/B/#settings_account"
+const REDIRECT_URL = "https://alexnaz-z.github.io/B/"
 
 forgotPwForm.addEventListener("submit", async (event) => {
     event.preventDefault()
