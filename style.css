@@ -29,8 +29,8 @@ main {
     /* default color scheme */
     color-scheme: dark;
 
-    --base: light-dark(#b4a99a, #19191a);
-    --baseV4: light-dark(#e8e4d6, #292726);
+    --base: light-dark(#e2d7c7, #19191a);
+    --baseV4: light-dark(#e2d7c7, #292726);
     --baseV9: light-dark(#a69d7e, #4e4c44);
     --headV1: light-dark(#444e28, #6f6e40);
     --headV2: light-dark(#444e28, #908e3b);
@@ -64,9 +64,10 @@ main {
 
 
 
-:root[data-theme="light"] * {
+:root[data-theme="light"] {
     color-scheme: light;
     /* --fw500: 900; */
+    font-weight: bold;
 
     
 }
@@ -74,7 +75,7 @@ main {
 :root[data-theme="dark"] * {
     color-scheme: dark;
     
-    /* font-weight: 600; */
+    
     /* --fw500: 900; */
 }
 
@@ -144,7 +145,7 @@ main {
         height: 60px;
         /* background-color: #1f1e1c; */
         background-color: var(--baseV4);
-        border: 1px solid var(--baseV9);
+        border: 1.6px solid var(--baseV9);
         border-radius: 25px;
         corner-shape: squircle;
         display: flex;
