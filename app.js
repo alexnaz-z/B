@@ -634,3 +634,39 @@ forgotPwForm.addEventListener("submit", async (event) => {
         confirmForgotPwBtn.innerHTML = originalBtnHtml
     }
 })
+
+
+
+
+
+
+// theme
+const THEME_STORAGE_KEY = "theme";
+const root = document.documentElement;
+const themeSwitch = document.getElementById("themeSwitch");
+
+function getSystemTheme() {
+    return window.matchMedia("(prefers-color-scheme: light)").matches
+        ? "light"
+        : "dark";
+}
+
+function applyTheme(theme) {
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
+
+    if (themeSwitch) {
+        themeSwitch.setAttribute("aria-pressed", String(theme === "light"));
+    }
+}
+
+// Initialize from saved preference or OS setting
+const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+applyTheme(savedTheme === "light" || savedTheme === "dark" ? savedTheme : getSystemTheme());
+
+themeSwitch?.addEventListener("click", () => {
+    const current = root.dataset.theme === "light" ? "light" : "dark";
+    const next = current === "dark" ? "light" : "dark";
+    localStorage.setItem(THEME_STORAGE_KEY, next);
+    applyTheme(next);
+});
