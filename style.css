@@ -2,7 +2,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    /* transition: all 0.5s ease; */
+    transition: all 0.3s ease;
 }
 
 html {
@@ -29,7 +29,8 @@ main {
     /* default color scheme */
     color-scheme: dark;
 
-    --base: light-dark(#e2d7c7, #19191a);
+    /* #e2d7c7 */
+    --base: light-dark(#e6e1cf, #19191a);
     --baseV4: light-dark(#e8e4d6, #292726);
     --baseV9: light-dark(#a69d7e, #4e4c44);
     --headV1: light-dark(#444e28, #6f6e40);
