@@ -29,18 +29,18 @@ main {
     /* default color scheme */
     color-scheme: dark;
 
-    --base: light-dark(#19191a, #ccc4a9);
-    --baseV4: light-dark(#292726, #e8e4d6);
-    --baseV9: light-dark(#4e4c44, #a69d7e);
-    --headV1: light-dark(#6f6e40, #444e28);
-    --headV2: light-dark(#908e3b, #444e28);
-    --pV04: light-dark(#ccc4a99a, #19191a);
-    --pV01: light-dark(#d2c69b, #19191a);
-    --pV0: light-dark(#b4a99a, #19191a);
-    --pV1: light-dark(#ccc4a9, #19191a);
-    --pV2: light-dark(#e8e4d6, #3a431b);
-    --pv6: light-dark(white, black);
-    --navBg: light-dark(rgba(33, 34, 34, 0.767), rgba(232, 228, 214, 0.85));
+    --base: light-dark(#b4a99a, #19191a);
+    --baseV4: light-dark(#e8e4d6, #292726);
+    --baseV9: light-dark(#a69d7e, #4e4c44);
+    --headV1: light-dark(#444e28, #6f6e40);
+    --headV2: light-dark(#444e28, #908e3b);
+    --pV04: light-dark(#19191a, #ccc4a99a);
+    --pV01: light-dark(#19191a, #d2c69b);
+    --pV0: light-dark(#19191a, #b4a99a);
+    --pV1: light-dark(#19191a, #ccc4a9);
+    --pV2: light-dark(#3a431b, #e8e4d6);
+    --pv6: light-dark(black, white);
+    --navBg: light-dark(rgba(232, 228, 214, 0.85), rgba(33, 34, 34, 0.767));
     --navBorder: 1px solid #3c3c3c;
 
     /* --inputBg */
