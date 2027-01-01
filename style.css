@@ -35,7 +35,7 @@ main {
     --baseV2: light-dark(#e8e4d6, #19191a);
     --baseV4: light-dark(#e8e4d6, #292726);
     --baseV9: light-dark(#a69d7e, #4e4c44);
-    --headV1: light-dark(#666406, #6f6e40);
+    --headV1: light-dark(#5d5c20, #6f6e40);
     --headV2: light-dark(#6f6e40, #908e3b);
     /* --pV04: light-dark(#19191a9a, #ccc4a99a); */
     --pV01: light-dark(#19191a, #d2c69b);
@@ -47,8 +47,11 @@ main {
 
     /* special cases */
     --navBg: light-dark(rgba(232, 228, 214, 0.85), rgba(33, 34, 34, 0.767));
-    --navLinkCol: light-dark(#524d3d, #ccc4a99a);
-    --navLinkColHov: light-dark(#19191a, #e8e4d6);
+    --navTxt: light-dark(#524d3d, #ccc4a99a);
+    --navLinkCol: light-dark(#797768, #ccc4a99a);
+    --navIcon: light-dark(#19191a, #6f6e40);
+    --navLinkColHov: light-dark(#454132, #e8e4d6);
+    --navLinkColAct: light-dark(#454132, #e8e4d6);
     --navLinkHov: light-dark(#ddd6c9, #383736);
     --navLinkAct: light-dark(#cfc9be, #282726);
     --authEyeAct: light-dark(#c7beb0, #33322d);
@@ -136,7 +139,6 @@ main {
         color: var(--headV1);
         font-family: Amarante;
         text-align: center;
-        /* color: #5b563f; */
     }
 
     p {
@@ -834,7 +836,7 @@ nav ul {
                 margin-top: 2px;
                 color: inherit;
                 color: beige;
-                color: var(--navLinkCol);
+                color: var(--navTxt);
                 font-size: 0.9rem;
                 font-family: lexend;
                 font-weight: 500;
@@ -858,7 +860,7 @@ nav ul {
             font-size: 0.7rem;
             opacity: 0.6;
             font-weight: 600;
-            color: var(--navLinkCol);
+            color: var(--navTxt);
         }
 
         dd {
@@ -868,7 +870,7 @@ nav ul {
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            color: var(--navLinkCol);
+            color: var(--navTxt);
         }
 
         /* #profileRoleText{
@@ -886,7 +888,7 @@ nav ul {
             font-family: geistmono;
             font-size: 0.8rem;
             /* opacity: 0.8; */
-            color: var(--navLinkCol);
+            color: var(--navTxt);
         }
     }
 
@@ -949,16 +951,18 @@ nav ul {
                 background-color: var(--navLinkAct);
 
                 i {
-                    background: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
-                    display: inline-block;
-                    -webkit-background-clip: text;
-                    background-clip: text;
-                    -webkit-text-fill-color: transparent;
-                    color: transparent;
+                    /* background: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C); */
+                    /* display: inline-block; */
+                    /* -webkit-background-clip: text; */
+                    /* background-clip: text; */
+                    /* -webkit-text-fill-color: transparent; */
+                    /* color: transparent; */
+                    color: #19191a;
+                    color: var(--navIcon);
                 }
 
                 span {
-                    color: var(--navLinkColHov);
+                    color: var(--navLinkColAct);
                 }
             }
 
@@ -981,7 +985,7 @@ nav ul {
     display: inline-block;
 }
 
-#burgerMenu #themeSwitch .ph-sun-dim {
+#burgerMenu #themeSwitch .ph-sun {
     display: none;
 }
 
@@ -990,7 +994,7 @@ nav ul {
     display: none;
 }
 
-:root[data-theme="light"] #burgerMenu #themeSwitch .ph-sun-dim {
+:root[data-theme="light"] #burgerMenu #themeSwitch .ph-sun {
     display: inline-block;
 }
 
