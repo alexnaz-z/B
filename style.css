@@ -188,7 +188,7 @@ main {
             outline: none;
             color: var(--pV2);
             font-family: lexend;
-            font-weight: 450;
+            font-weight: 500;
             font-size: 1rem;
             padding: 22px 16px 6px 45px;
             caret-color: var(--pV01);
@@ -1251,7 +1251,7 @@ nav ul {
             font-family: amarante;
             color: #4f2d01;
             color: var(--headV1);
-            color: #5b563f;
+            /* color: #5b563f; */
         }
 
         p {
