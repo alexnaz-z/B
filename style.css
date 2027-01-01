@@ -32,15 +32,16 @@ main {
     /* #e2d7c7 */
     /* regular */
     --base: light-dark(#e6e1cf, #19191a);
+    --baseV2: light-dark(#e8e4d6, #19191a);
     --baseV4: light-dark(#e8e4d6, #292726);
     --baseV9: light-dark(#a69d7e, #4e4c44);
     --headV1: light-dark(#666406, #6f6e40);
     --headV2: light-dark(#6f6e40, #908e3b);
-    --pV04: light-dark(#19191a9a, #ccc4a99a);
+    /* --pV04: light-dark(#19191a9a, #ccc4a99a); */
     --pV01: light-dark(#19191a, #d2c69b);
     --pV0: light-dark(#19191a, #b4a99a);
     --pV1: light-dark(#524d3d, #ccc4a9);
-    --pV2: light-dark(#3a431b, #e8e4d6);
+    --pV2: light-dark(#524d3d, #e8e4d6);
     --pv6: light-dark(#19191a, #e8e4d6);
     --navBorder: 1px solid #3c3c3c;
 
@@ -142,7 +143,7 @@ main {
         color: var(--pV1);
         font-family: lexend;
         font-size: 0.9rem;
-        font-weight: 400;
+        font-weight: 500;
         text-align: center;
         margin-bottom: 20px;
         text-wrap: pretty;
@@ -280,13 +281,24 @@ main {
     width: max-content;
     align-self: end;
     border: none;
-    color: var(--pV04);
+    /* filter: brightness(0.6); */
+    opacity: 0.7;
+    color: var(--pV1);
     font-family: lexend;
     font-size: 0.8rem;
+    font-weight: 500;
     text-align: start;
     padding-inline: 0.5rem;
     /* width: max-content; */
     cursor: pointer;
+    transition: opacity 0.3s ease;
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+    #authForgotPW:hover {
+        opacity: 1;
+    }
 }
 
 /* AUTH BUTTON */
@@ -739,7 +751,7 @@ nav ul {
     border: 1px solid rgb(83, 89, 62);
     /* background-color: rgb(33, 34, 34);
     background-color: #252321; */
-    background-color: var(--base);
+    background-color: var(--baseV2);
     box-shadow: 0px 2px 10px #3c3c3ce0;
 
     opacity: 0;
@@ -823,9 +835,9 @@ nav ul {
                 color: inherit;
                 color: beige;
                 color: var(--navLinkCol);
-                opacity: 0.8;
                 font-size: 0.9rem;
                 font-family: lexend;
+                font-weight: 500;
                 white-space: nowrap;
                 overflow: hidden;
                 text-overflow: ellipsis;
@@ -845,13 +857,14 @@ nav ul {
         dt {
             font-size: 0.7rem;
             opacity: 0.6;
-            font-weight: 400;
+            font-weight: 600;
             color: var(--navLinkCol);
         }
 
         dd {
             font-size: 0.8rem;
             /* opacity: 0.6; */
+            font-weight: 500;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -933,7 +946,7 @@ nav ul {
             }
 
             &.active {
-                background-color: var(--navLinkAct);
+                background-color: var(--navLinkHov);
 
                 i {
                     background: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
@@ -1344,6 +1357,7 @@ nav ul li a,
 .burgerMenuLinks button,
 .burgerMenuLinks a,
 .dialogWrapper button,
+#authForgotPW,
 .authBtn,
 .auth-switch,
 .password-toggle,
