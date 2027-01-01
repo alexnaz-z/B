@@ -2,7 +2,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    transition: all 0.3s ease-in;
+    /* transition: all 0.3s ease-in; */
 }
 
 html {
@@ -30,19 +30,29 @@ main {
     color-scheme: dark;
 
     /* #e2d7c7 */
+    /* regular */
     --base: light-dark(#e6e1cf, #19191a);
     --baseV4: light-dark(#e8e4d6, #292726);
     --baseV9: light-dark(#a69d7e, #4e4c44);
-    --headV1: light-dark(#444e28, #6f6e40);
-    --headV2: light-dark(#908e3b, #908e3b);
-    --pV04: light-dark(#19191a, #ccc4a99a);
+    --headV1: light-dark(#666406, #6f6e40);
+    --headV2: light-dark(#6f6e40, #908e3b);
+    --pV04: light-dark(#19191a9a, #ccc4a99a);
     --pV01: light-dark(#19191a, #d2c69b);
     --pV0: light-dark(#19191a, #b4a99a);
-    --pV1: light-dark(#19191a, #ccc4a9);
+    --pV1: light-dark(#524d3d, #ccc4a9);
     --pV2: light-dark(#3a431b, #e8e4d6);
-    --pv6: light-dark(black, white);
-    --navBg: light-dark(rgba(232, 228, 214, 0.85), rgba(33, 34, 34, 0.767));
+    --pv6: light-dark(#19191a, #e8e4d6);
     --navBorder: 1px solid #3c3c3c;
+
+    /* special cases */
+    --navBg: light-dark(rgba(232, 228, 214, 0.85), rgba(33, 34, 34, 0.767));
+    --navLinkCol: light-dark(#292726, #ccc4a99a);
+    --navLinkColHov: light-dark(#19191a, #e8e4d6);
+    --navLinkHov: light-dark(#d6cdbc, #383736);
+    --navLinkAct: light-dark(#c7beb0, #282726);
+    --authEyeAct: light-dark(#c7beb0, #33322d);
+
+    /* : light-dark(); */
 
     /* --inputBg */
     /* --inputBorder: light-dark(white, black); */
@@ -56,10 +66,6 @@ main {
 
 
 
-/* :root[data-theme="light"] {
-    color-scheme: light;
-    --fw-500: 800;
-} */
 
 
 
@@ -68,15 +74,15 @@ main {
 :root[data-theme="light"] {
     color-scheme: light;
     /* --fw500: 900; */
-    font-weight: bold;
+    /* font-weight: bold; */
 
-    
+
 }
 
 :root[data-theme="dark"] * {
     color-scheme: dark;
-    
-    
+
+
     /* --fw500: 900; */
 }
 
@@ -129,6 +135,7 @@ main {
         color: var(--headV1);
         font-family: Amarante;
         text-align: center;
+        /* color: #5b563f; */
     }
 
     p {
@@ -178,7 +185,7 @@ main {
             outline: none;
             color: var(--pV2);
             font-family: lexend;
-            font-weight: 20px;
+            font-weight: 500;
             font-size: 1rem;
             padding: 22px 16px 6px 45px;
             caret-color: var(--pV01);
@@ -218,6 +225,7 @@ main {
             transform: translateY(-50%);
             color: var(--pV2);
             font-size: 0.9rem;
+            font-weight: 500;
             pointer-events: none;
             transition: all 0.3s ease;
             pointer-events: none;
@@ -253,11 +261,13 @@ main {
             @media (hover: hover) and (pointer: fine) {
                 &:hover {
                     background-color: #3d3c35;
+                    background-color: var(--navLinkHov);
                 }
             }
 
             &:active {
                 background-color: #302f29;
+                background-color: var(--authEyeAct);
             }
         }
     }
@@ -287,9 +297,9 @@ main {
     padding: 14px 24px 12px;
     font-family: amarante;
     font-size: 1rem;
-    font-weight: bold;
+    /* font-weight: bold; */
     text-shadow: 1px 1px 4px #272727af;
-    letter-spacing: 0.05rem;
+    letter-spacing: 0.04rem;
 
     background: radial-gradient(circle at 60% 50%, #6f6e40 30%, #242817 100%);
     /* background: linear-gradient(45deg, #242817, #6f6e40); */
@@ -409,6 +419,7 @@ nav {
     color: var(--pV2);
     font-family: "Amarante";
     line-height: 0;
+    font-weight: 900;
 
     span {
         color: var(--headV1);
@@ -533,6 +544,7 @@ nav ul {
         display: grid;
         place-items: center;
         background: #b4a99a;
+        box-shadow: 0 0 8px 1px var(--baseV9);
 
         #navAvatarImg {
             width: 100%;
@@ -772,6 +784,8 @@ nav ul {
             place-items: center;
             background: #b4a99a;
             font-weight: 700;
+            box-shadow: 0 0 12px 2px var(--baseV9);
+
 
             #avatarImg {
                 width: 100%;
@@ -808,7 +822,8 @@ nav ul {
                 margin-top: 2px;
                 color: inherit;
                 color: beige;
-                opacity: 0.6;
+                color: var(--navLinkCol);
+                opacity: 0.8;
                 font-size: 0.9rem;
                 font-family: lexend;
                 white-space: nowrap;
@@ -829,16 +844,18 @@ nav ul {
 
         dt {
             font-size: 0.7rem;
-            opacity: 0.4;
+            opacity: 0.6;
             font-weight: 400;
+            color: var(--navLinkCol);
         }
 
         dd {
             font-size: 0.8rem;
-            opacity: 0.6;
+            /* opacity: 0.6; */
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            color: var(--navLinkCol);
         }
 
         /* #profileRoleText{
@@ -855,7 +872,8 @@ nav ul {
             bottom: 0;
             font-family: geistmono;
             font-size: 0.8rem;
-            opacity: 0.4;
+            /* opacity: 0.8; */
+            color: var(--navLinkCol);
         }
     }
 
@@ -882,7 +900,7 @@ nav ul {
             background-color: inherit;
             text-align: start;
             color: #6e6957;
-            color: var(--pV04);
+            color: var(--navLinkCol);
             text-decoration: none;
             transition: background-color 0.3s ease, transform 0.3s ease;
             cursor: pointer;
@@ -906,16 +924,16 @@ nav ul {
             @media (hover: hover) and (pointer: fine) {
                 &:hover {
                     background-color: #353230;
-                    background-color: #383736;
+                    background-color: var(--navLinkHov);
 
                     span {
-                        color: var(--pv6);
+                        color: var(--navLinkColHov);
                     }
                 }
             }
 
             &.active {
-                background-color: #282726;
+                background-color: var(--navLinkAct);
 
                 i {
                     background: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
@@ -927,7 +945,7 @@ nav ul {
                 }
 
                 span {
-                    color: var(--pV2);
+                    color: var(--navLinkColHov);
                 }
             }
 
@@ -993,7 +1011,7 @@ nav ul {
     border-radius: 18px;
     border: 1px solid rgba(119, 115, 78, 0.55);
     background: linear-gradient(180deg, #ede9dc 0%, #e3dbc7 100%);
-    background: var(--pV2);
+    background: var(--baseV4);
     box-shadow:
         0 18px 40px rgba(0, 0, 0, 0.32),
         inset 0 1px 0 rgba(255, 255, 255, 0.55);
@@ -1015,6 +1033,7 @@ nav ul {
         gap: 12px;
 
         color: #26251c;
+        color: var(--headV1);
         font-family: "Amarante", serif;
         font-size: 1.25rem;
         font-weight: 600;
@@ -1025,13 +1044,13 @@ nav ul {
         i {
             display: inline-block;
             font-size: 1.15rem;
-            color: #873f2b;
+            /* color: #873f2b; */
             transition: transform 0.25s ease;
         }
 
         @media (hover: hover) and (pointer: fine) {
             &:hover {
-                color: #873f2b;
+                /* color: #873f2b; */
 
                 i {
                     transform: translateX(-4px);
@@ -1063,7 +1082,7 @@ nav ul {
     textarea {
         width: 100%;
         padding: 11px 13px;
-        border: 1px solid #aba084;
+        border: 2px solid #aba084;
         border-radius: 20px;
         corner-shape: squircle;
         box-sizing: border-box;
@@ -1197,9 +1216,10 @@ nav ul {
     /* align-items: top; */
 
 
-    background: radial-gradient(circle at 50% 50%, #3a431b, #11b6c8);
-    background: #ece7d8;
-    background: linear-gradient(180deg, #ede9dc 0%, #e3dbc7 100%);
+    /* background: radial-gradient(circle at 50% 50%, #3a431b, #11b6c8); */
+    /* background: #ece7d8; */
+    /* background: linear-gradient(180deg, #ede9dc 0%, #e3dbc7 100%); */
+    background-color: var(--base);
     overflow-y: auto;
 
     .content {
@@ -1213,12 +1233,15 @@ nav ul {
         h1 {
             font-family: amarante;
             color: #4f2d01;
+            color: var(--headV1);
+            color: #5b563f;
         }
 
         p {
             font-family: lexend;
             font-size: 1rem;
             color: #371f00;
+            color: var(--pV1);
         }
     }
 }
