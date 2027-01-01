@@ -49,11 +49,11 @@ main {
     --navBg: light-dark(rgba(232, 228, 214, 0.85), rgba(33, 34, 34, 0.767));
     --navTxt: light-dark(#524d3d, #ccc4a99a);
     --navLinkCol: light-dark(#797768, #ccc4a99a);
-    --navIcon: light-dark(#19191a, #6f6e40);
+    --navIcon: light-dark(#454132, #6f6e40);
     --navLinkColHov: light-dark(#454132, #e8e4d6);
     --navLinkColAct: light-dark(#454132, #e8e4d6);
     --navLinkHov: light-dark(#ddd6c9, #383736);
-    --navLinkAct: light-dark(#cfc9be, #282726);
+    --navLinkAct: light-dark(#ddd6c9, #282726);
     --authEyeAct: light-dark(#c7beb0, #33322d);
 
     /* : light-dark(); */
