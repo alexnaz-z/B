@@ -47,10 +47,10 @@ main {
 
     /* special cases */
     --navBg: light-dark(rgba(232, 228, 214, 0.85), rgba(33, 34, 34, 0.767));
-    --navLinkCol: light-dark(#292726, #ccc4a99a);
+    --navLinkCol: light-dark(#524d3d, #ccc4a99a);
     --navLinkColHov: light-dark(#19191a, #e8e4d6);
-    --navLinkHov: light-dark(#d6cdbc, #383736);
-    --navLinkAct: light-dark(#c7beb0, #282726);
+    --navLinkHov: light-dark(#ddd6c9, #383736);
+    --navLinkAct: light-dark(#cfc9be, #282726);
     --authEyeAct: light-dark(#c7beb0, #33322d);
 
     /* : light-dark(); */
@@ -912,7 +912,7 @@ nav ul {
             corner-shape: squircle;
             background-color: inherit;
             text-align: start;
-            color: #6e6957;
+            /* color: #6e6957; */
             color: var(--navLinkCol);
             text-decoration: none;
             transition: background-color 0.3s ease, transform 0.3s ease;
@@ -930,7 +930,7 @@ nav ul {
                 /* border: 1px solid pink; */
                 margin-left: 0.4rem;
                 font-size: 0.9rem;
-                font-weight: 450;
+                font-weight: 500;
                 transition: color 0.3s ease;
             }
 
@@ -946,7 +946,7 @@ nav ul {
             }
 
             &.active {
-                background-color: var(--navLinkHov);
+                background-color: var(--navLinkAct);
 
                 i {
                     background: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
