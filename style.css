@@ -53,7 +53,7 @@ main {
     --navLinkColHov: light-dark(#454132, #e8e4d6);
     --navLinkColAct: light-dark(#454132, #e8e4d6);
     --navLinkHov: light-dark(#ddd6c9, #383736);
-    --navLinkAct: light-dark(#ddd6c9, #282726);
+    --navLinkAct: light-dark(#cfc9be, #282726);
     --authEyeAct: light-dark(#c7beb0, #33322d);
 
     /* : light-dark(); */
