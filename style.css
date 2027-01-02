@@ -1021,11 +1021,11 @@ nav ul {
 }
 
 .settings-panel {
-    width: min(900px, 100%);
+    width: min(700px, 100%);
     height: 100%;
     margin: 90px 15px 40px;
     /* padding: 28px 26px 26px;  */
-    padding-inline: clamp(5px, 8vw, 160px);
+    /* padding-inline: clamp(5px, 8vw, 160px); */
     gap: 0.6rem;
     border-radius: 18px;
     border: 1px solid rgba(119, 115, 78, 0.55);
@@ -1041,6 +1041,9 @@ nav ul {
     display: flex;
     flex-direction: column;
     align-items: stretch;
+
+    background-color: none;
+    padding-inline: 5px;
 
     h1 {
         color: var(--headV1);
