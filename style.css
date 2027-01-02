@@ -37,6 +37,7 @@ main {
     --baseV9: light-dark(#a69d7e, #4e4c44);
     --headV1: light-dark(#5d5c20, #6f6e40);
     --headV2: light-dark(#6f6e40, #908e3b);
+    --headV3: light-dark(#5d5c20, #5b563f);
     /* --pV04: light-dark(#19191a9a, #ccc4a99a); */
     --pV01: light-dark(#19191a, #d2c69b);
     --pV0: light-dark(#19191a, #b4a99a);
@@ -762,7 +763,8 @@ nav ul {
         opacity 0.4s ease,
         transform 0.4s ease,
         overlay 0.4s ease allow-discrete,
-        display 0.4s ease allow-discrete;
+        display 0.4s ease allow-discrete,
+        background-color 0.4s ease;
 
     /* EFFECTS */
     &:popover-open {
@@ -932,7 +934,7 @@ nav ul {
                 /* border: 1px solid pink; */
                 margin-left: 0.4rem;
                 font-size: 0.9rem;
-                /* font-weight: 500; */
+                font-weight: 500;
                 transition: color 0.3s ease;
             }
 
@@ -1022,20 +1024,28 @@ nav ul {
     width: min(900px, 100%);
     height: 100%;
     margin: 90px 15px 40px;
-    padding: 28px 26px 26px;
+    /* padding: 28px 26px 26px;  */
     padding-inline: clamp(5px, 8vw, 160px);
-    gap: 14px;
+    gap: 0.6rem;
     border-radius: 18px;
     border: 1px solid rgba(119, 115, 78, 0.55);
+    border: none;
     background: linear-gradient(180deg, #ede9dc 0%, #e3dbc7 100%);
-    background: var(--baseV4);
+    background: none;
     box-shadow:
         0 18px 40px rgba(0, 0, 0, 0.32),
         inset 0 1px 0 rgba(255, 255, 255, 0.55);
 
+    box-shadow: none;
+
     display: flex;
     flex-direction: column;
     align-items: stretch;
+
+    h1 {
+        color: var(--headV1);
+        font-family: Amarante;
+    }
 
     /* Back BTN */
     .settingOption-back {
@@ -1098,29 +1108,37 @@ nav ul {
     input,
     textarea {
         width: 100%;
-        padding: 11px 13px;
+        padding: 12px 18px;
+        margin-bottom: 0.8rem;
         border: 2px solid #aba084;
-        border-radius: 20px;
+        background-color: var(--baseV4);
+        border: 1.8px solid var(--baseV9);
+        border-radius: 25px;
         corner-shape: squircle;
         box-sizing: border-box;
         font-family: "Lexend", sans-serif;
+        font-weight: 500;
         font-size: 1rem;
-        color: #242119;
-        background-color: rgba(255, 252, 244, 0.62);
-        caret-color: #873f2b;
-        transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        color: var(--pV2);
+        caret-color: var(--pV01);
+        transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
 
         &::placeholder {
-            color: #8a826c;
+            color: var(--pV2);
             font-size: 0.82rem;
+            opacity: 0.8;
         }
 
         &:focus {
             outline: none;
-            background-color: #fbf9f2;
-            border-color: #873f2b;
-            box-shadow: 0 0 0 3px rgba(135, 63, 43, 0.16);
+            /* background-color: #fbf9f2; */
+            border-color: var(--pV01);
+            box-shadow: 0 0 0 3px rgba(70, 68, 0, 0.16);
         }
+
+        /* &:focus-within {
+            border-color: var(--pV01);
+        } */
 
         &:is(:-webkit-autofill, :-webkit-autofill:hover, :-webkit-autofill:focus, :-webkit-autofill:active) {
             -webkit-box-shadow: 0 0 0 1000px #f3efe3 inset !important;
@@ -1131,16 +1149,19 @@ nav ul {
 
     input[type="file"] {
         padding: 7px 10px;
-        font-size: 0.78rem;
-        color: #5b563f;
+        font-size: 0.8rem;
+        /* opacity: 0.2; */
 
         &::file-selector-button {
             margin-right: 12px;
             padding: 6px 12px;
             border: 1px solid #505a29;
+            border: 1px solid var(--headV3);
             border-radius: 8px;
-            background: linear-gradient(135deg, #2d331b, #65663b);
-            color: #ece7d8;
+            /* background: linear-gradient(135deg, #242817, #242817); */
+            background: none;
+            background: rgba(92, 89, 10, 0.16);
+            color: var(--pV2);
             font-family: "Lexend", sans-serif;
             font-size: 0.75rem;
             font-weight: 500;
