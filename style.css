@@ -1031,8 +1031,9 @@ nav ul {
 }
 
 .settings-panel {
-    width: min(700px, 100% - 80px);
+    width: min(700px, 100% - 70px);
     margin: 120px auto 40px;
+    padding-inline: 10px;
 
     gap: 0.6rem;
     display: flex;
@@ -1047,6 +1048,7 @@ nav ul {
         font-family: Amarante;
         font-size: 1.7rem;
         margin-bottom: 1rem;
+        padding-inline: 6px;
 
         span {
             flex: 1 1 auto;
@@ -1168,7 +1170,8 @@ nav ul {
             margin-right: 12px;
             padding: 6px 12px;
             border: 1px solid var(--headV3);
-            border-radius: 8px;
+            border-radius: 16px;
+            corner-shape: squircle;
             background: rgba(92, 89, 10, 0.127);
             /* background: #3939022d; */
             background: #85850927;
@@ -1241,7 +1244,7 @@ nav ul {
 
 @media (max-width: 600px) {
     .settings-panel {
-        width: min(1280px, 100% - 40px);
+        width: min(1280px, 100% - 30px);
         margin: 120px auto 40px;
 
         h2 {
@@ -1294,8 +1297,9 @@ nav ul {
     flex: 1 0 auto;
 
     .content {
-        width: min(1280px, 100% - 80px);
+        width: min(1280px, 100% - 70px);
         margin: 120px auto 40px;
+        padding-inline: 10px;
 
         h2 {
             display: flex;
@@ -1327,10 +1331,7 @@ nav ul {
 @media (max-width: 600px) {
 
     #appointments .content {
-        /* gap: 25px;
-        width: calc(100% - 28px); */
-
-        width: min(1280px, 100% - 40px);
+        width: min(1280px, 100% - 30px);
         margin: 120px auto 40px;
     }
 }
