@@ -1045,6 +1045,7 @@ nav ul {
     h1 {
         color: var(--headV1);
         font-family: Amarante;
+        margin-bottom: 1rem;
     }
 
     /* Back BTN */
@@ -1090,11 +1091,11 @@ nav ul {
         }
     }
 
-    .settings-field {
+    /* .settings-field {
         display: flex;
         flex-direction: column;
         gap: 6px;
-    }
+    } */
 
     label {
         font-family: "Lexend", sans-serif;
@@ -1108,7 +1109,9 @@ nav ul {
     input,
     textarea {
         width: 100%;
-        padding: 12px 18px;
+        height: 55px;
+        /* padding: 16px 26px; */
+        padding-inline: 16px;
         margin-bottom: 0.8rem;
         border: 2px solid #aba084;
         background-color: var(--baseV4);
@@ -1148,18 +1151,14 @@ nav ul {
     }
 
     input[type="file"] {
-        padding: 7px 10px;
         font-size: 0.8rem;
-        /* opacity: 0.2; */
+        align-content: center;
 
         &::file-selector-button {
             margin-right: 12px;
             padding: 6px 12px;
-            border: 1px solid #505a29;
             border: 1px solid var(--headV3);
             border-radius: 8px;
-            /* background: linear-gradient(135deg, #242817, #242817); */
-            background: none;
             background: rgba(92, 89, 10, 0.16);
             color: var(--pV2);
             font-family: "Lexend", sans-serif;
@@ -1171,7 +1170,7 @@ nav ul {
 
         @media (hover: hover) and (pointer: fine) {
             &::file-selector-button:hover {
-                filter: brightness(1.08);
+                filter: brightness(1.2);
             }
         }
     }
