@@ -2,7 +2,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    transition: background-color 0.3s ease, color 0.3s ease, border 0.3s ease;
+    transition: background 0.3s ease, background-color 0.3s ease, color 0.3s ease, border 0.3s ease, box-shadow 0.3s ease;
 }
 
 html {
@@ -164,9 +164,10 @@ main {
         display: flex;
         align-items: center;
         justify-content: start;
-        transition: border-color 0.3s ease;
+        /* transition: border-color 2s ease; */
         font-family: "Lexend";
         overflow: hidden;
+        transition: background-color 0.3s ease, border 0.3s ease;
 
         &:focus-within {
             border-color: var(--pV01);
@@ -180,6 +181,7 @@ main {
             font-size: 1.1rem;
             transform: translateY(1px);
             pointer-events: none;
+            transition: color 0.3s ease;
         }
 
         input {
@@ -194,6 +196,7 @@ main {
             font-size: 1rem;
             padding: 22px 16px 6px 45px;
             caret-color: var(--pV01);
+            /* transition: color 0.3s ease; */
 
             /* Move label up (still inside the box) when focused OR when text is entered */
             &:focus+label,
@@ -214,7 +217,7 @@ main {
                 /* -webkit-box-shadow: 0 0 0 1000px #2e2c2a inset !important; */
                 -webkit-box-shadow: 0 0 0 1000px var(--baseV4) inset !important;
                 -webkit-text-fill-color: var(--pV2) !important;
-                transition: background-color 5000s ease-in-out 0s;
+                transition: background 5s ease;
             }
         }
 
@@ -1135,7 +1138,7 @@ nav ul {
         font-size: 1rem;
         color: var(--pV2);
         caret-color: var(--pV01);
-        transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+        transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
 
         &::placeholder {
             color: var(--pV2);
@@ -1164,24 +1167,29 @@ nav ul {
     input[type="file"] {
         font-size: 0.8rem;
         align-content: center;
+        cursor: pointer;
 
         &::file-selector-button {
             margin-right: 12px;
             padding: 6px 12px;
             border: 1px solid var(--headV3);
             border-radius: 8px;
-            background: rgba(92, 89, 10, 0.16);
+            background: rgba(92, 89, 10, 0.127);
+            /* background: #3939022d; */
+            background: #85850927;
+            /* background: #38371c; */
+
             color: var(--pV2);
             font-family: "Lexend", sans-serif;
             font-size: 0.75rem;
             font-weight: 500;
-            cursor: pointer;
-            transition: filter 0.2s ease, transform 0.2s ease;
+            transition: color 0.3s ease, filter 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
         }
 
         @media (hover: hover) and (pointer: fine) {
             &::file-selector-button:hover {
-                filter: brightness(1.2);
+                /* filter: brightness(1.6); */
+                opacity: 0.8;
             }
         }
     }
