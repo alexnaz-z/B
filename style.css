@@ -37,7 +37,7 @@ main {
     --baseV9: light-dark(#a69d7e, #4e4c44);
     --headV1: light-dark(#5d5c20, #6f6e40);
     --headV2: light-dark(#6f6e40, #908e3b);
-    --headV3: light-dark(#5d5c20, #5b563f);
+    --headV3: light-dark(#5d5c20, #ccc4a99a);
     /* --pV04: light-dark(#19191a9a, #ccc4a99a); */
     --pV01: light-dark(#19191a, #d2c69b);
     --pV0: light-dark(#19191a, #b4a99a);
@@ -47,7 +47,7 @@ main {
     --navBorder: 1px solid #3c3c3c;
 
     /* special cases */
-    --navBg: light-dark(rgba(232, 228, 214, 0.85), rgba(33, 34, 34, 0.767));
+    --navBg: light-dark(rgba(232, 228, 214, 0.245), rgba(33, 34, 34, 0.41));
     --navTxt: light-dark(#524d3d, #ccc4a99a);
     --navLinkCol: light-dark(#524d3d, #ccc4a99a);
     --navIcon: light-dark(#524d3d, #6f6e40);
@@ -452,7 +452,7 @@ nav {
 ======================================== */
 
 nav ul {
-    font-family: "geistmono", monospace;
+    font-family: geistmono;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -462,7 +462,9 @@ nav ul {
 
     li a {
         color: #777777;
+        color: var(--navLinkCol);
         font-size: 0.75rem;
+        font-weight: 600;
         text-decoration: none;
         transition: color 0.3s ease;
         padding-inline: 2px;
@@ -472,7 +474,7 @@ nav ul {
         padding-bottom: 6px;
 
         span {
-            color: #777777;
+            /* color: #777777; */
             display: inline-block;
             transition: transform 0.3s ease, color 0.3s ease;
             text-decoration: none;
@@ -488,13 +490,14 @@ nav ul {
             width: 100%;
             height: 1px;
             background-color: #7a8d2d;
+            background-color: var(--headV1);
             transform: scaleX(0);
             transform-origin: center;
             transition: transform 0.3s ease;
         }
 
         &.active {
-            color: #fff;
+            /* color: #fff; */
 
             &::after {
                 transform: scaleX(1);
@@ -502,6 +505,7 @@ nav ul {
 
             span {
                 color: #ffffff;
+                color: var(--navLinkColHov);
             }
         }
 
@@ -513,6 +517,7 @@ nav ul {
 
                 span {
                     color: white;
+                    color: var(--navLinkColHov);
                 }
             }
         }
@@ -761,6 +766,7 @@ nav ul {
     background-color: #252321; */
     background-color: var(--baseV2);
     box-shadow: 0px 2px 10px #3c3c3ce0;
+    box-shadow: 0px 2px 10px rgb(83, 89, 62);
 
     opacity: 0;
     transform: translateY(-12px) scale(0.95);
@@ -856,10 +862,11 @@ nav ul {
 
     /* PROFILE META - EXTRA DETAILS */
     .profile-meta {
-        display: grid;
+        display: flex;
+        flex-direction: column;
         gap: 8px;
         margin: 16px;
-        color: beige;
+        color: var(--navTxt);
         font-family: lexend;
         position: relative;
 
@@ -867,7 +874,6 @@ nav ul {
             font-size: 0.7rem;
             opacity: 0.6;
             font-weight: 600;
-            color: var(--navTxt);
         }
 
         dd {
@@ -877,7 +883,6 @@ nav ul {
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            color: var(--navTxt);
         }
 
         /* #profileRoleText{
@@ -1057,9 +1062,20 @@ nav ul {
     padding-inline: 5px;
 
     h2 {
+        display: flex;
+        align-items: center;
+        gap: 1.4rem;
         color: var(--headV1);
         font-family: Amarante;
         margin-bottom: 1rem;
+
+        span {
+            flex: 1 1 auto;
+            min-width: 40px;
+            height: 1px;
+            background-color: var(--headV1);
+            opacity: 0.4;
+        }
     }
 
     /* Back BTN */
@@ -1204,9 +1220,9 @@ nav ul {
 
     .saveBtn {
         padding: 11px 22px;
+        margin-top: 1rem;
         border-radius: 999px;
         border: 1px solid #4d5827;
-        width: fit-content;
         font-family: "Amarante", serif;
         font-size: 0.95rem;
         letter-spacing: 0.02em;
@@ -1243,6 +1259,16 @@ nav ul {
     }
 }
 
+
+@media (max-width: 600px) {
+    .settings-panel h2 {
+        gap: 0;
+
+        span {
+            display: none;
+        }
+    }
+}
 
 /* /////////////////////////////////////////////////
 /////////////    FEEDBACK PAGE    ///////////////
