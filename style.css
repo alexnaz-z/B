@@ -1045,7 +1045,7 @@ nav ul {
     background-color: none;
     padding-inline: 5px;
 
-    h1 {
+    h2 {
         color: var(--headV1);
         font-family: Amarante;
         margin-bottom: 1rem;
@@ -1270,11 +1270,12 @@ nav ul {
         margin: 90px 15px 40px;
         padding-inline: 5px;
 
-        h1 {
+        h2 {
             font-family: amarante;
             color: #4f2d01;
             color: var(--headV1);
             /* color: #5b563f; */
+            margin-bottom: 1rem;
         }
 
         p {
